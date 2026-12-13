@@ -133,6 +133,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-clock',
     keywords: ['epoch', 'unix time', 'posix', 'date', 'time zone', 'iso 8601', 'utc', 'milliseconds'],
     component: () => import('../components/tools/TimestampTool.vue')
+  },
+  {
+    id: 'date-calculator',
+    name: 'Date calculator',
+    description: 'Days between two dates, add or subtract days, weeks and months, and find ISO calendar weeks.',
+    category: 'time',
+    icon: 'i-lucide-calendar-range',
+    keywords: ['days between', 'date difference', 'add days', 'business days', 'weekdays', 'calendar week', 'iso week', 'duration'],
+    component: () => import('../components/tools/DateTool.vue')
   }
 ]
 

@@ -1,3 +1,5 @@
+import { isLeapYear } from './date'
+
 export type TimestampUnit = 'seconds' | 'milliseconds' | 'microseconds' | 'nanoseconds'
 
 const UNIT_FACTOR_NS: Record<TimestampUnit, bigint> = {
@@ -192,10 +194,6 @@ function parseOffset(zone: string): number {
   const minutes = Number(m[2]) * 60 + Number(m[3])
   if (Number(m[2]) > 23 || Number(m[3]) > 59) throw new Error('The offset must be between -23:59 and +23:59.')
   return m[1] === '-' ? -minutes : minutes
-}
-
-export function isLeapYear(year: number): boolean {
-  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0
 }
 
 export interface TimestampValues {

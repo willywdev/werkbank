@@ -30,7 +30,7 @@
 | 6 | JWT decoder | Encoding & Hashing | [x] | [x] | [x] |
 | 7 | JSON format, validate, minify | Development | [x] | [x] | [x] |
 | 8 | Regex tester | Development | [x] | [x] | [x] |
-| 9 | Text diff | Development | [ ] | [ ] | [ ] |
+| 9 | Text diff | Development | [x] | [x] | [x] |
 | 10 | Color converter with WCAG contrast | Development | [ ] | [ ] | [ ] |
 | 11 | Cron expression explainer | Development | [ ] | [ ] | [ ] |
 | 12 | Text tools | Text | [ ] | [ ] | [ ] |

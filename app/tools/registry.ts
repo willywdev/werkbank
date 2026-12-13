@@ -88,6 +88,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-regex',
     keywords: ['regex', 'regexp', 'regular expression', 'pattern', 'match', 'capture group'],
     component: () => import('../components/tools/RegexTool.vue')
+  },
+  {
+    id: 'diff',
+    name: 'Text Diff',
+    description: 'Compare two texts line by line or word by word and see what was added or removed.',
+    category: 'development',
+    icon: 'i-lucide-git-compare',
+    keywords: ['diff', 'compare', 'difference', 'changes', 'patch', 'merge'],
+    component: () => import('../components/tools/DiffTool.vue')
   }
 ]
 

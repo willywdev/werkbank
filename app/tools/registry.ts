@@ -106,6 +106,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-palette',
     keywords: ['color', 'colour', 'hex', 'rgb', 'hsl', 'contrast', 'wcag', 'accessibility', 'a11y'],
     component: () => import('../components/tools/ColorTool.vue')
+  },
+  {
+    id: 'cron',
+    name: 'Cron Explainer',
+    description: 'Translate cron expressions into plain English and list the next run times.',
+    category: 'development',
+    icon: 'i-lucide-timer',
+    keywords: ['cron', 'crontab', 'schedule', 'job', 'scheduler', 'next run'],
+    component: () => import('../components/tools/CronTool.vue')
   }
 ]
 

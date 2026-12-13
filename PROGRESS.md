@@ -21,7 +21,7 @@
 
 | # | Tool | Kategorie | Logik + Tests | UI | Status |
 |---|------|-----------|---------------|----|--------|
-| 1 | Passwort- und Passphrasen-Generator | Generatoren | [ ] | [ ] | [ ] |
+| 1 | Passwort- und Passphrasen-Generator | Generatoren | [x] | [x] | [x] |
 | 2 | UUID-/ULID-Generator | Generatoren | [ ] | [ ] | [ ] |
 | 3 | Hash-Generator | Kodieren & Hashen | [ ] | [ ] | [ ] |
 | 4 | Base64 | Kodieren & Hashen | [ ] | [ ] | [ ] |

@@ -16,7 +16,17 @@ export const categories: ToolCategory[] = [
   { id: 'geo', label: 'Geo', icon: 'i-lucide-map', color: 'success' }
 ]
 
-export const tools: ToolDefinition[] = []
+export const tools: ToolDefinition[] = [
+  {
+    id: 'passwort',
+    name: 'Passwort-Generator',
+    description: 'Sichere Passwörter und Passphrasen mit kryptografischem Zufall erzeugen.',
+    category: 'generatoren',
+    icon: 'i-lucide-key-round',
+    keywords: ['password', 'passphrase', 'kennwort', 'zufall', 'random', 'sicherheit'],
+    component: () => import('../components/tools/PasswordTool.vue')
+  }
+]
 
 export function findTool(id: string): ToolDefinition | undefined {
   return tools.find(tool => tool.id === id)

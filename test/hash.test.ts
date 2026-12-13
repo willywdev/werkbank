@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { bytesToBase64, bytesToHex, digest, findMatchingHash, hashAll, hashText } from '../app/utils/hash'
+import { bytesToBase64 } from '../app/utils/base64'
+import { bytesToHex, digest, findMatchingHash, hashAll, hashText } from '../app/utils/hash'
 
 // Test vectors from FIPS 180-4 / NIST examples
 const ABC = {

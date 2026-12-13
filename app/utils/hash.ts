@@ -1,3 +1,5 @@
+import { bytesToBase64 } from './base64'
+
 export const HASH_ALGORITHMS = ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'] as const
 export type HashAlgorithm = typeof HASH_ALGORITHMS[number]
 
@@ -6,14 +8,6 @@ export const HASH_MAX_FILE_BYTES = 200 * 1024 * 1024
 
 export function bytesToHex(bytes: Uint8Array): string {
   return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
-}
-
-export function bytesToBase64(bytes: Uint8Array): string {
-  let binary = ''
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
-  }
-  return btoa(binary)
 }
 
 export async function digest(algorithm: HashAlgorithm, data: Uint8Array): Promise<Uint8Array> {

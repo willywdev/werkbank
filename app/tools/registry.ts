@@ -43,6 +43,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-hash',
     keywords: ['sha', 'sha256', 'sha512', 'checksum', 'digest', 'verify', 'web crypto'],
     component: () => import('../components/tools/HashTool.vue')
+  },
+  {
+    id: 'base64',
+    name: 'Base64 Encoder & Decoder',
+    description: 'Encode and decode Base64 for text and files, including URL-safe Base64 and data URLs.',
+    category: 'encoding',
+    icon: 'i-lucide-file-code',
+    keywords: ['base64', 'encode', 'decode', 'data url', 'base64url', 'rfc 4648'],
+    component: () => import('../components/tools/Base64Tool.vue')
   }
 ]
 

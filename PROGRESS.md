@@ -46,4 +46,9 @@
 
 - [x] Dependabot, CodeQL, `SECURITY.md`
 - [x] `README.md`
-- [ ] Definition of Done fully verified
+- [x] Definition of Done verified: clean `pnpm install --frozen-lockfile`, `pnpm lint`,
+  `pnpm test` (259 tests), `pnpm generate` and `pnpm audit` pass; the `/werkbank/` build
+  serves the home page and all 19 tool pages on direct access and reload; no requests
+  to other origins than the OpenStreetMap tiles; workflows pass actionlint.
+  The deploy workflow itself runs on the first push to `main`
+  (requires Settings → Pages → Source: GitHub Actions).

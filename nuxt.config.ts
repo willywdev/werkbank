@@ -1,6 +1,4 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { tools } from './app/tools/registry'
-
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui'],
 
@@ -39,9 +37,8 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       failOnError: true,
-      // Jede Tool-Route wird vorgerendert, damit Direktaufruf und Reload
-      // auf GitHub Pages ohne 404 funktionieren.
-      routes: ['/', ...tools.map(tool => `/tools/${tool.id}`)]
+      // Die Tool-Routen ergänzt modules/tool-routes.ts aus der Registry.
+      routes: ['/']
     }
   },
 

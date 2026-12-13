@@ -1,0 +1,28 @@
+# Abhängigkeiten
+node_modules
+
+# Nuxt-Build-Ausgaben
+.output
+.nuxt
+.nitro
+.cache
+.data
+dist
+
+# Logs
+logs
+*.log
+
+# Umgebungsvariablen und lokale Secrets
+.env
+.env.*
+
+# Tests
+coverage
+
+# Editor und Betriebssystem
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.swp

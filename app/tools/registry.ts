@@ -197,6 +197,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-images',
     keywords: ['png', 'jpg', 'jpeg', 'webp', 'svg', 'gif', 'bmp', 'ico', 'avif', 'resize', 'compress', 'exif', 'batch', 'zip'],
     component: () => import('../components/tools/ImageConverterTool.vue')
+  },
+  {
+    id: 'data-converter',
+    name: 'Data Converter',
+    description: 'Convert between JSON, YAML, CSV and TSV, including nested objects and spreadsheet exports.',
+    category: 'files',
+    icon: 'i-lucide-file-spreadsheet',
+    keywords: ['json', 'yaml', 'yml', 'csv', 'tsv', 'excel', 'spreadsheet', 'table', 'convert', 'export'],
+    component: () => import('../components/tools/DataConverterTool.vue')
   }
 ]
 

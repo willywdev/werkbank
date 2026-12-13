@@ -9,6 +9,13 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # typescript-eslint and vue-tsc do not support TypeScript 7 yet; upgrade together with them.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      # Type definitions follow the Node.js major used in CI (engines in package.json).
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /

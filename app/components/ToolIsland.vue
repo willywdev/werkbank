@@ -9,6 +9,7 @@ const islandClass: Record<ToolColor, string> = {
   primary: 'bg-primary/5 ring-primary/20',
   secondary: 'bg-secondary/5 ring-secondary/20',
   tertiary: 'bg-tertiary/5 ring-tertiary/20',
+  quaternary: 'bg-quaternary/5 ring-quaternary/20',
   accent: 'bg-accent/5 ring-accent/20',
   info: 'bg-info/5 ring-info/20',
   success: 'bg-success/5 ring-success/20',
@@ -19,6 +20,7 @@ const iconClass: Record<ToolColor, string> = {
   primary: 'text-primary',
   secondary: 'text-secondary',
   tertiary: 'text-tertiary',
+  quaternary: 'text-quaternary',
   accent: 'text-accent',
   info: 'text-info',
   success: 'text-success',
@@ -30,7 +32,7 @@ const iconClass: Record<ToolColor, string> = {
   <UCard
     as="section"
     variant="subtle"
-    :aria-labelledby="`kategorie-${group.category.id}`"
+    :aria-labelledby="`category-${group.category.id}`"
     :ui="{ root: islandClass[group.category.color] }"
   >
     <template #header>
@@ -40,7 +42,7 @@ const iconClass: Record<ToolColor, string> = {
           :class="['size-5', iconClass[group.category.color]]"
         />
         <h2
-          :id="`kategorie-${group.category.id}`"
+          :id="`category-${group.category.id}`"
           class="font-semibold text-highlighted"
         >
           {{ group.category.label }}

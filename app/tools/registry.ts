@@ -13,6 +13,7 @@ export const categories: ToolCategory[] = [
   { id: 'text', label: 'Text', icon: 'i-lucide-type', color: 'accent' },
   { id: 'time', label: 'Date & Time', icon: 'i-lucide-calendar-clock', color: 'warning' },
   { id: 'calculators', label: 'Calculators & Converters', icon: 'i-lucide-calculator', color: 'tertiary' },
+  { id: 'files', label: 'File Converters', icon: 'i-lucide-file-cog', color: 'quaternary' },
   { id: 'geo', label: 'Geo', icon: 'i-lucide-map', color: 'success' }
 ]
 
@@ -187,6 +188,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-arrow-left-right',
     keywords: ['epsg', 'proj4', 'crs', 'utm', 'gauss-krüger', 'gauss-kruger', 'etrs89', 'wgs84', '25832', '25833', '3857', '31467', 'dhdn', 'reproject', 'csv'],
     component: () => import('../components/tools/TransformTool.vue')
+  },
+  {
+    id: 'image-converter',
+    name: 'Image Converter',
+    description: 'Convert images to PNG, JPEG or WebP, resize them and remove metadata, many at once.',
+    category: 'files',
+    icon: 'i-lucide-images',
+    keywords: ['png', 'jpg', 'jpeg', 'webp', 'svg', 'gif', 'bmp', 'ico', 'avif', 'resize', 'compress', 'exif', 'batch', 'zip'],
+    component: () => import('../components/tools/ImageConverterTool.vue')
   }
 ]
 

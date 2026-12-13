@@ -26,7 +26,7 @@ export default defineNuxtConfig({
     fonts: false,
     theme: {
       // Additional color aliases for the colored category tiles
-      colors: ['primary', 'secondary', 'tertiary', 'accent', 'info', 'success', 'warning', 'error']
+      colors: ['primary', 'secondary', 'tertiary', 'quaternary', 'accent', 'info', 'success', 'warning', 'error']
     }
   },
 

@@ -7,6 +7,7 @@ export type ToolCategoryId
     | 'text'
     | 'time'
     | 'calculators'
+    | 'files'
     | 'geo'
 
 /** Theme colors from app.config.ts that a category can use. */
@@ -14,6 +15,7 @@ export type ToolColor
   = | 'primary'
     | 'secondary'
     | 'tertiary'
+    | 'quaternary'
     | 'accent'
     | 'info'
     | 'success'

@@ -52,6 +52,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-file-code',
     keywords: ['base64', 'encode', 'decode', 'data url', 'base64url', 'rfc 4648'],
     component: () => import('../components/tools/Base64Tool.vue')
+  },
+  {
+    id: 'url',
+    name: 'URL Encoder & Parser',
+    description: 'Percent-encode and decode text, and split URLs into their parts with a query parameter table.',
+    category: 'encoding',
+    icon: 'i-lucide-link',
+    keywords: ['url', 'uri', 'percent encoding', 'query string', 'parameters', 'urlencode', 'urldecode'],
+    component: () => import('../components/tools/UrlTool.vue')
   }
 ]
 

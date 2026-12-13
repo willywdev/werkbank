@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui'],
+  modules: ['@nuxt/eslint', '@nuxt/ui'],
 
   devtools: { enabled: false },
 
@@ -15,6 +15,15 @@ export default defineNuxtConfig({
 
   typescript: {
     strict: true
+  },
+
+  eslint: {
+    config: {
+      stylistic: {
+        commaDangle: 'never',
+        braceStyle: '1tbs'
+      }
+    }
   },
 
   // Icons werden ausschließlich aus dem lokal installierten Iconify-Set

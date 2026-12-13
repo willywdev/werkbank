@@ -142,6 +142,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-calendar-range',
     keywords: ['days between', 'date difference', 'add days', 'business days', 'weekdays', 'calendar week', 'iso week', 'duration'],
     component: () => import('../components/tools/DateTool.vue')
+  },
+  {
+    id: 'unit-converter',
+    name: 'Unit converter',
+    description: 'Convert length, weight, temperature, data sizes, area, volume, speed and time.',
+    category: 'calculators',
+    icon: 'i-lucide-ruler',
+    keywords: ['convert', 'metric', 'imperial', 'celsius', 'fahrenheit', 'kilogram', 'pound', 'mile', 'kilometre', 'megabyte', 'mebibyte', 'gigabyte'],
+    component: () => import('../components/tools/UnitTool.vue')
   }
 ]
 

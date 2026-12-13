@@ -12,7 +12,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "lint": "eslint .",
+    "lint": "eslint . && nuxt typecheck",
     "lint:fix": "eslint . --fix",
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
@@ -28,6 +28,8 @@
   },
   "devDependencies": {
     "@nuxt/eslint": "1.17.0",
+    "@nuxt/kit": "4.7.1",
+    "@types/node": "^22.20.8",
     "eslint": "10.17.0",
     "typescript": "^6.0.3",
     "vitest": "5.1.2",

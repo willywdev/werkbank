@@ -23,7 +23,7 @@
 | # | Tool | Category | Logic + tests | UI | Done |
 |---|------|----------|---------------|----|------|
 | 1 | Password and passphrase generator | Generators | [x] | [x] | [x] |
-| 2 | UUID/ULID generator | Generators | [ ] | [ ] | [ ] |
+| 2 | UUID/ULID generator | Generators | [x] | [x] | [x] |
 | 3 | Hash generator | Encoding & Hashing | [ ] | [ ] | [ ] |
 | 4 | Base64 | Encoding & Hashing | [ ] | [ ] | [ ] |
 | 5 | URL encoder/decoder and URL parser | Encoding & Hashing | [ ] | [ ] | [ ] |

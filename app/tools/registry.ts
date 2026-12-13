@@ -25,6 +25,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-key-round',
     keywords: ['passphrase', 'diceware', 'random', 'secret', 'security'],
     component: () => import('../components/tools/PasswordTool.vue')
+  },
+  {
+    id: 'uuid',
+    name: 'UUID & ULID Generator',
+    description: 'Generate UUID v4, UUID v7 and ULID identifiers and inspect existing ones.',
+    category: 'generators',
+    icon: 'i-lucide-fingerprint',
+    keywords: ['guid', 'ulid', 'identifier', 'unique id', 'rfc 9562', 'v4', 'v7'],
+    component: () => import('../components/tools/IdTool.vue')
   }
 ]
 

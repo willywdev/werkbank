@@ -44,6 +44,6 @@
 
 ## Wrap-up
 
-- [ ] Dependabot, CodeQL, `SECURITY.md`
+- [x] Dependabot, CodeQL, `SECURITY.md`
 - [ ] `README.md`
 - [ ] Definition of Done fully verified

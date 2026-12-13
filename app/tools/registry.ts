@@ -118,7 +118,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'text',
-    name: 'Text tools',
+    name: 'Text Tools',
     description: 'Count characters and words, change case (camelCase, snake_case, …), sort lines and remove duplicates.',
     category: 'text',
     icon: 'i-lucide-text-cursor-input',
@@ -127,7 +127,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'timestamp',
-    name: 'Unix timestamp converter',
+    name: 'Unix Timestamp Converter',
     description: 'Convert Unix timestamps in seconds, milliseconds or nanoseconds to dates in any time zone and back.',
     category: 'time',
     icon: 'i-lucide-clock',
@@ -136,7 +136,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'date-calculator',
-    name: 'Date calculator',
+    name: 'Date Calculator',
     description: 'Days between two dates, add or subtract days, weeks and months, and find ISO calendar weeks.',
     category: 'time',
     icon: 'i-lucide-calendar-range',
@@ -145,7 +145,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'unit-converter',
-    name: 'Unit converter',
+    name: 'Unit Converter',
     description: 'Convert length, weight, temperature, data sizes, area, volume, speed and time.',
     category: 'calculators',
     icon: 'i-lucide-ruler',
@@ -154,7 +154,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'percentage',
-    name: 'Percentage and VAT calculator',
+    name: 'Percentage & VAT Calculator',
     description: 'Percent of a value, shares, percentage change, and VAT from net to gross and back.',
     category: 'calculators',
     icon: 'i-lucide-percent',
@@ -163,7 +163,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'qr-code',
-    name: 'QR code generator',
+    name: 'QR Code Generator',
     description: 'Create QR codes for text, links or Wi-Fi access and download them as PNG or SVG.',
     category: 'generators',
     icon: 'i-lucide-qr-code',
@@ -172,7 +172,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'coordinate-picker',
-    name: 'Coordinate picker',
+    name: 'Coordinate Picker',
     description: 'Click on a map to get WGS 84 coordinates in decimal degrees and DMS, or show entered coordinates.',
     category: 'geo',
     icon: 'i-lucide-map-pin',
@@ -181,7 +181,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'coordinate-transformation',
-    name: 'Coordinate transformation',
+    name: 'Coordinate Transformation',
     description: 'Transform coordinates between WGS 84, Web Mercator, UTM (ETRS89) and Gauss-Krüger, one by one or as CSV.',
     category: 'geo',
     icon: 'i-lucide-arrow-left-right',

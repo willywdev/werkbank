@@ -26,7 +26,7 @@ describe('formatJson', () => {
   })
 
   it('accepts primitives, Unicode and a byte order mark', () => {
-    expect(formatJson('\uFEFF "Grüße 👋" ')).toBe('"Grüße 👋"')
+    expect(formatJson('\uFEFF "Café 👋" ')).toBe('"Café 👋"')
     expect(minifyJson(' 42 ')).toBe('42')
   })
 })

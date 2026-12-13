@@ -101,11 +101,11 @@ describe('diffWords', () => {
   })
 
   it('treats punctuation and Unicode letters as separate tokens', () => {
-    expect(diffWords('Grüße, Welt!', 'Grüße; Welt!')).toEqual([
-      { type: 'equal', text: 'Grüße' },
+    expect(diffWords('Café, world!', 'Café; world!')).toEqual([
+      { type: 'equal', text: 'Café' },
       { type: 'delete', text: ',' },
       { type: 'insert', text: ';' },
-      { type: 'equal', text: ' Welt!' }
+      { type: 'equal', text: ' world!' }
     ])
   })
 })

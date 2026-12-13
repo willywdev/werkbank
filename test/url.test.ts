@@ -21,7 +21,7 @@ describe('urlEncode', () => {
 
 describe('urlDecode', () => {
   it('round-trips all modes', () => {
-    const text = 'Grüße & co / 100% sicher?'
+    const text = 'Café & co / 100% sure?'
     for (const mode of ['component', 'uri', 'form'] as const) {
       expect(urlDecode(urlEncode(text, mode), mode)).toBe(text)
     }
@@ -44,7 +44,7 @@ describe('urlDecode', () => {
 
 describe('parseUrl', () => {
   it('splits a URL into its parts', () => {
-    const url = parseUrl('  https://user:p%40ss@example.com:8443/path/to?q=1&q=2&empty=&name=J%C3%BCrgen#frag ')
+    const url = parseUrl('  https://user:p%40ss@example.com:8443/path/to?q=1&q=2&empty=&name=Zo%C3%AB#frag ')
     expect(url).toMatchObject({
       protocol: 'https:',
       username: 'user',
@@ -59,7 +59,7 @@ describe('parseUrl', () => {
       { key: 'q', value: '1' },
       { key: 'q', value: '2' },
       { key: 'empty', value: '' },
-      { key: 'name', value: 'Jürgen' }
+      { key: 'name', value: 'Zoë' }
     ])
   })
 

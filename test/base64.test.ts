@@ -15,7 +15,7 @@ describe('encodeText', () => {
   })
 
   it('encodes Unicode as UTF-8', () => {
-    expect(encodeText('Grüße €')).toBe('R3LDvMOfZSDigqw=')
+    expect(encodeText('Café €')).toBe('Q2Fmw6kg4oKs')
   })
 
   it('produces URL-safe output without padding', () => {

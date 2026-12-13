@@ -40,7 +40,7 @@
 | 16 | Percentage and VAT calculator | Calculators & Converters | [x] | [x] | [x] |
 | 17 | QR code generator | Generators | [x] | [x] | [x] |
 | 18 | Coordinate picker (geo) | Geo | [x] | [x] | [x] |
-| 19 | Coordinate transformation (geo) | Geo | [ ] | [ ] | [ ] |
+| 19 | Coordinate transformation (geo) | Geo | [x] | [x] | [x] |
 
 ## Wrap-up
 

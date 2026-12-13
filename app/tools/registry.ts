@@ -178,6 +178,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-map-pin',
     keywords: ['map', 'latitude', 'longitude', 'gps', 'wgs84', 'dms', 'degrees minutes seconds', 'location', 'openstreetmap'],
     component: () => import('../components/tools/CoordinatePickerTool.vue')
+  },
+  {
+    id: 'coordinate-transformation',
+    name: 'Coordinate transformation',
+    description: 'Transform coordinates between WGS 84, Web Mercator, UTM (ETRS89) and Gauss-Krüger, one by one or as CSV.',
+    category: 'geo',
+    icon: 'i-lucide-arrow-left-right',
+    keywords: ['epsg', 'proj4', 'crs', 'utm', 'gauss-krüger', 'gauss-kruger', 'etrs89', 'wgs84', '25832', '25833', '3857', '31467', 'dhdn', 'reproject', 'csv'],
+    component: () => import('../components/tools/TransformTool.vue')
   }
 ]
 

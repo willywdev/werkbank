@@ -61,6 +61,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-link',
     keywords: ['url', 'uri', 'percent encoding', 'query string', 'parameters', 'urlencode', 'urldecode'],
     component: () => import('../components/tools/UrlTool.vue')
+  },
+  {
+    id: 'jwt',
+    name: 'JWT Decoder',
+    description: 'Decode the header and payload of a JSON Web Token. The signature is not verified.',
+    category: 'encoding',
+    icon: 'i-lucide-ticket',
+    keywords: ['json web token', 'jws', 'bearer', 'claims', 'oauth', 'openid'],
+    component: () => import('../components/tools/JwtTool.vue')
   }
 ]
 

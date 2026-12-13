@@ -27,7 +27,7 @@
 | 3 | Hash generator | Encoding & Hashing | [x] | [x] | [x] |
 | 4 | Base64 | Encoding & Hashing | [x] | [x] | [x] |
 | 5 | URL encoder/decoder and URL parser | Encoding & Hashing | [x] | [x] | [x] |
-| 6 | JWT decoder | Encoding & Hashing | [ ] | [ ] | [ ] |
+| 6 | JWT decoder | Encoding & Hashing | [x] | [x] | [x] |
 | 7 | JSON format, validate, minify | Development | [ ] | [ ] | [ ] |
 | 8 | Regex tester | Development | [ ] | [ ] | [ ] |
 | 9 | Text diff | Development | [ ] | [ ] | [ ] |

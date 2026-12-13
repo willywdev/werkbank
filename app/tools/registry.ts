@@ -169,6 +169,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-qr-code',
     keywords: ['qr', 'barcode', 'wifi', 'url', 'link', 'png', 'svg'],
     component: () => import('../components/tools/QrTool.vue')
+  },
+  {
+    id: 'coordinate-picker',
+    name: 'Coordinate picker',
+    description: 'Click on a map to get WGS 84 coordinates in decimal degrees and DMS, or show entered coordinates.',
+    category: 'geo',
+    icon: 'i-lucide-map-pin',
+    keywords: ['map', 'latitude', 'longitude', 'gps', 'wgs84', 'dms', 'degrees minutes seconds', 'location', 'openstreetmap'],
+    component: () => import('../components/tools/CoordinatePickerTool.vue')
   }
 ]
 

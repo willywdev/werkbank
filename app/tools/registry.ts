@@ -115,6 +115,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-timer',
     keywords: ['cron', 'crontab', 'schedule', 'job', 'scheduler', 'next run'],
     component: () => import('../components/tools/CronTool.vue')
+  },
+  {
+    id: 'text',
+    name: 'Text tools',
+    description: 'Count characters and words, change case (camelCase, snake_case, …), sort lines and remove duplicates.',
+    category: 'text',
+    icon: 'i-lucide-text-cursor-input',
+    keywords: ['word count', 'character count', 'case', 'camelcase', 'snake_case', 'kebab-case', 'uppercase', 'lowercase', 'sort', 'duplicates', 'lines'],
+    component: () => import('../components/tools/TextTool.vue')
   }
 ]
 

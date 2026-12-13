@@ -33,7 +33,7 @@
 | 9 | Text diff | Development | [x] | [x] | [x] |
 | 10 | Color converter with WCAG contrast | Development | [x] | [x] | [x] |
 | 11 | Cron expression explainer | Development | [x] | [x] | [x] |
-| 12 | Text tools | Text | [ ] | [ ] | [ ] |
+| 12 | Text tools | Text | [x] | [x] | [x] |
 | 13 | Unix timestamp ↔ date | Date & Time | [ ] | [ ] | [ ] |
 | 14 | Date calculator | Date & Time | [ ] | [ ] | [ ] |
 | 15 | Unit converter | Calculators & Converters | [ ] | [ ] | [ ] |

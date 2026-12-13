@@ -34,7 +34,7 @@
 | 10 | Color converter with WCAG contrast | Development | [x] | [x] | [x] |
 | 11 | Cron expression explainer | Development | [x] | [x] | [x] |
 | 12 | Text tools | Text | [x] | [x] | [x] |
-| 13 | Unix timestamp ↔ date | Date & Time | [ ] | [ ] | [ ] |
+| 13 | Unix timestamp ↔ date | Date & Time | [x] | [x] | [x] |
 | 14 | Date calculator | Date & Time | [ ] | [ ] | [ ] |
 | 15 | Unit converter | Calculators & Converters | [ ] | [ ] | [ ] |
 | 16 | Percentage and VAT calculator | Calculators & Converters | [ ] | [ ] | [ ] |

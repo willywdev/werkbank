@@ -124,6 +124,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-text-cursor-input',
     keywords: ['word count', 'character count', 'case', 'camelcase', 'snake_case', 'kebab-case', 'uppercase', 'lowercase', 'sort', 'duplicates', 'lines'],
     component: () => import('../components/tools/TextTool.vue')
+  },
+  {
+    id: 'timestamp',
+    name: 'Unix timestamp converter',
+    description: 'Convert Unix timestamps in seconds, milliseconds or nanoseconds to dates in any time zone and back.',
+    category: 'time',
+    icon: 'i-lucide-clock',
+    keywords: ['epoch', 'unix time', 'posix', 'date', 'time zone', 'iso 8601', 'utc', 'milliseconds'],
+    component: () => import('../components/tools/TimestampTool.vue')
   }
 ]
 

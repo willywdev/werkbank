@@ -2,8 +2,11 @@
 const props = withDefaults(defineProps<{
   value: string
   label?: string
+  /** Show only the icon; the label is still announced to screen readers. */
+  iconOnly?: boolean
 }>(), {
-  label: 'Copy'
+  label: 'Copy',
+  iconOnly: false
 })
 
 const toast = useToast()
@@ -32,10 +35,12 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
 <template>
   <UButton
     :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
-    :label="copied ? 'Copied' : label"
+    :label="iconOnly ? undefined : (copied ? 'Copied' : label)"
+    :aria-label="iconOnly ? (copied ? 'Copied' : label) : undefined"
     :disabled="!value"
     color="neutral"
-    variant="subtle"
+    :variant="iconOnly ? 'ghost' : 'subtle'"
+    :size="iconOnly ? 'sm' : undefined"
     @click="copy"
   />
 </template>

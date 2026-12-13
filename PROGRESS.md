@@ -31,7 +31,7 @@
 | 7 | JSON format, validate, minify | Development | [x] | [x] | [x] |
 | 8 | Regex tester | Development | [x] | [x] | [x] |
 | 9 | Text diff | Development | [x] | [x] | [x] |
-| 10 | Color converter with WCAG contrast | Development | [ ] | [ ] | [ ] |
+| 10 | Color converter with WCAG contrast | Development | [x] | [x] | [x] |
 | 11 | Cron expression explainer | Development | [ ] | [ ] | [ ] |
 | 12 | Text tools | Text | [ ] | [ ] | [ ] |
 | 13 | Unix timestamp ↔ date | Date & Time | [ ] | [ ] | [ ] |

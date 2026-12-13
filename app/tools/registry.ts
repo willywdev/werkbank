@@ -97,6 +97,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-git-compare',
     keywords: ['diff', 'compare', 'difference', 'changes', 'patch', 'merge'],
     component: () => import('../components/tools/DiffTool.vue')
+  },
+  {
+    id: 'color',
+    name: 'Color Converter',
+    description: 'Convert colors between HEX, RGB and HSL and check text contrast against WCAG 2.2.',
+    category: 'development',
+    icon: 'i-lucide-palette',
+    keywords: ['color', 'colour', 'hex', 'rgb', 'hsl', 'contrast', 'wcag', 'accessibility', 'a11y'],
+    component: () => import('../components/tools/ColorTool.vue')
   }
 ]
 

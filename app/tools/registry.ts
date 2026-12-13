@@ -151,6 +151,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-ruler',
     keywords: ['convert', 'metric', 'imperial', 'celsius', 'fahrenheit', 'kilogram', 'pound', 'mile', 'kilometre', 'megabyte', 'mebibyte', 'gigabyte'],
     component: () => import('../components/tools/UnitTool.vue')
+  },
+  {
+    id: 'percentage',
+    name: 'Percentage and VAT calculator',
+    description: 'Percent of a value, shares, percentage change, and VAT from net to gross and back.',
+    category: 'calculators',
+    icon: 'i-lucide-percent',
+    keywords: ['percent', 'percentage', 'vat', 'sales tax', 'net', 'gross', 'discount', 'markup', 'increase', 'decrease'],
+    component: () => import('../components/tools/PercentTool.vue')
   }
 ]
 

@@ -160,6 +160,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-percent',
     keywords: ['percent', 'percentage', 'vat', 'sales tax', 'net', 'gross', 'discount', 'markup', 'increase', 'decrease'],
     component: () => import('../components/tools/PercentTool.vue')
+  },
+  {
+    id: 'qr-code',
+    name: 'QR code generator',
+    description: 'Create QR codes for text, links or Wi-Fi access and download them as PNG or SVG.',
+    category: 'generators',
+    icon: 'i-lucide-qr-code',
+    keywords: ['qr', 'barcode', 'wifi', 'url', 'link', 'png', 'svg'],
+    component: () => import('../components/tools/QrTool.vue')
   }
 ]
 

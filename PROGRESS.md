@@ -38,7 +38,7 @@
 | 14 | Date calculator | Date & Time | [x] | [x] | [x] |
 | 15 | Unit converter | Calculators & Converters | [x] | [x] | [x] |
 | 16 | Percentage and VAT calculator | Calculators & Converters | [x] | [x] | [x] |
-| 17 | QR code generator | Generators | [ ] | [ ] | [ ] |
+| 17 | QR code generator | Generators | [x] | [x] | [x] |
 | 18 | Coordinate picker (geo) | Geo | [ ] | [ ] | [ ] |
 | 19 | Coordinate transformation (geo) | Geo | [ ] | [ ] | [ ] |
 

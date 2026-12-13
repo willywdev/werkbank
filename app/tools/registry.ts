@@ -34,6 +34,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-fingerprint',
     keywords: ['guid', 'ulid', 'identifier', 'unique id', 'rfc 9562', 'v4', 'v7'],
     component: () => import('../components/tools/IdTool.vue')
+  },
+  {
+    id: 'hash',
+    name: 'Hash Generator',
+    description: 'Compute SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files and verify checksums.',
+    category: 'encoding',
+    icon: 'i-lucide-hash',
+    keywords: ['sha', 'sha256', 'sha512', 'checksum', 'digest', 'verify', 'web crypto'],
+    component: () => import('../components/tools/HashTool.vue')
   }
 ]
 

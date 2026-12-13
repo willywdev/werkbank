@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { tools } from './app/tools/registry'
+
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui'],
 
@@ -23,7 +25,11 @@ export default defineNuxtConfig({
 
   // Keine Webfonts: System-Fonts verhindern Requests an Google Fonts & Co.
   ui: {
-    fonts: false
+    fonts: false,
+    theme: {
+      // Zusätzliche Farb-Aliase für die farbigen Kategorie-Kacheln
+      colors: ['primary', 'secondary', 'tertiary', 'accent', 'info', 'success', 'warning', 'error']
+    }
   },
 
   compatibilityDate: '2026-12-01',
@@ -32,7 +38,10 @@ export default defineNuxtConfig({
     preset: 'static',
     prerender: {
       crawlLinks: true,
-      failOnError: true
+      failOnError: true,
+      // Jede Tool-Route wird vorgerendert, damit Direktaufruf und Reload
+      // auf GitHub Pages ohne 404 funktionieren.
+      routes: ['/', ...tools.map(tool => `/tools/${tool.id}`)]
     }
   },
 

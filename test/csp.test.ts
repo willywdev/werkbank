@@ -1,0 +1,74 @@
+import { createHash } from 'node:crypto'
+import { describe, expect, it } from 'vitest'
+import { buildPolicy, extractInlineScripts, injectSecurityMeta, sha256Source, TILE_ORIGIN } from '../modules/csp/policy'
+
+const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{}}</script>
+<script type="module" src="/_nuxt/entry.js" crossorigin></script>
+<script>window.__NUXT__={}</script>
+<script type="application/json" id="__NUXT_DATA__">[1]</script>
+</head><body></body></html>`
+
+describe('extractInlineScripts', () => {
+  it('liefert nur ausführbare Inline-Skripte', () => {
+    expect(extractInlineScripts(page)).toEqual(['{"imports":{}}', 'window.__NUXT__={}'])
+  })
+
+  it('ignoriert externe Skripte mit src', () => {
+    expect(extractInlineScripts('<script src="a.js"></script>')).toEqual([])
+  })
+
+  it('liefert leere Liste ohne Skripte', () => {
+    expect(extractInlineScripts('<p>kein Skript</p>')).toEqual([])
+  })
+})
+
+describe('sha256Source', () => {
+  it('erzeugt eine CSP-Hash-Quelle', () => {
+    const expected = createHash('sha256').update('alert(1)').digest('base64')
+    expect(sha256Source('alert(1)')).toBe(`'sha256-${expected}'`)
+  })
+})
+
+describe('buildPolicy', () => {
+  const policy = buildPolicy([sha256Source('a'), sha256Source('a')])
+
+  it('enthält kein unsafe-eval und kein unsafe-inline für Skripte', () => {
+    expect(policy).not.toContain('unsafe-eval')
+    const scriptSrc = policy.split('; ').find(d => d.startsWith('script-src'))
+    expect(scriptSrc).toBeDefined()
+    expect(scriptSrc).not.toContain('unsafe-inline')
+  })
+
+  it('erlaubt Bilder nur von self, data:, blob: und dem Kachelserver', () => {
+    expect(policy).toContain(`img-src 'self' data: blob: ${TILE_ORIGIN};`)
+  })
+
+  it('dedupliziert Hashes', () => {
+    expect(policy.match(/sha256-/g)).toHaveLength(1)
+  })
+
+  it('setzt default-src und object-src streng', () => {
+    expect(policy).toContain('default-src \'self\';')
+    expect(policy).toContain('object-src \'none\';')
+  })
+})
+
+describe('injectSecurityMeta', () => {
+  it('fügt CSP und Referrer-Policy direkt hinter <head> ein', () => {
+    const result = injectSecurityMeta(page)
+    expect(result).toMatch(/^<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy"/)
+    expect(result).toContain('<meta name="referrer" content="no-referrer">')
+    expect(result).toContain(sha256Source('window.__NUXT__={}'))
+    expect(result).toContain(sha256Source('{"imports":{}}'))
+    expect(result).not.toContain(sha256Source('[1]'))
+  })
+
+  it('wirft ohne <head>', () => {
+    expect(() => injectSecurityMeta('<p>x</p>')).toThrow(/head/)
+  })
+
+  it('wirft bei doppelter CSP', () => {
+    expect(() => injectSecurityMeta(injectSecurityMeta(page))).toThrow(/bereits/)
+  })
+})

@@ -21,7 +21,7 @@ The site is a static Nuxt app deployed to GitHub Pages under `/werkbank/`.
 
 ## Running locally
 
-Requirements: Node.js 22.22.3 or newer and pnpm. The pnpm version is pinned
+Requirements: Node.js 26 (current LTS) and pnpm. The pnpm version is pinned
 in `package.json`; with Corepack it is picked up automatically:
 
 ```sh

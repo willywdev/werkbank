@@ -1,7 +1,8 @@
 # werkbank
 
 A collection of small everyday tools for developers and anyone who works with
-data: generators, encoders, converters, calculators and two map tools.
+data: generators, encoders, converters, calculators, file converters and two
+map tools.
 Everything runs in the browser. There is no backend, no account, no tracking,
 and input never leaves the device.
 
@@ -17,11 +18,16 @@ The site is a static Nuxt app deployed to GitHub Pages under `/werkbank/`.
 | Text | Character/word counts, case conversion, sorting and de-duplicating lines |
 | Date & Time | Unix timestamp converter with time zones, date calculator with ISO weeks |
 | Calculators & Converters | Unit converter, percentage and VAT calculator |
+| File Converters | Image converter (PNG, JPEG, WebP with resizing, batch and ZIP download), data converter (JSON, YAML, CSV, TSV) |
 | Geo | Coordinate picker on a map, coordinate transformation between EPSG systems |
+
+Audio, video and office documents are deliberately not covered: converting them
+in the browser needs WebAssembly builds of tens of megabytes (ffmpeg) and
+cross-origin isolation headers, which GitHub Pages cannot send.
 
 ## Running locally
 
-Requirements: Node.js 22.22.3 or newer and pnpm. The pnpm version is pinned
+Requirements: Node.js 26 (current LTS) and pnpm. The pnpm version is pinned
 in `package.json`; with Corepack it is picked up automatically:
 
 ```sh
@@ -162,8 +168,15 @@ map pages and only in the browser. EPSG definitions are bundled in
 - The regex tester runs every pattern in a Web Worker that is terminated
   after 1 second, so catastrophic backtracking (ReDoS) cannot freeze the page.
 - Files are read in memory only and size-limited: 200 MB for hashing, 10 MB
-  for Base64. The diff is limited to 20,000 lines or words and an edit
-  distance of 3,000.
+  for Base64 and the data converter, 50 MB per image and 50 images per batch
+  (at most 50 megapixels each). The diff is limited to 20,000 lines or words
+  and an edit distance of 3,000.
+- Image types are detected from the file content, not the name. SVGs are
+  rendered as images, where browsers neither run their scripts nor load
+  external resources. Re-encoding drops EXIF data such as GPS positions.
+- YAML is parsed with the default alias limit of the `yaml` package, which
+  stops “billion laughs” expansion. CSV export can prefix cells starting with
+  `=`, `+`, `-` or `@` so spreadsheet programs do not run them as formulas.
 - Colors in generated SVGs (QR codes) are normalised to hex before use.
 - Random values (passwords, UUIDs, ULIDs) come from `crypto.getRandomValues`
   with rejection sampling to avoid modulo bias.
@@ -174,7 +187,8 @@ the light/dark mode preference.
 **Supply chain.**
 
 - Runtime dependencies are kept small: Nuxt, Vue, Nuxt UI (with Tailwind),
-  Lucide icons, Leaflet, proj4 and uqr (QR encoding).
+  Lucide icons, Leaflet, proj4, uqr (QR encoding) and yaml. ZIP archives and
+  CSV are written in-house.
 - The lockfile is committed; CI installs with `--frozen-lockfile` and fails on
   high or critical `pnpm audit` findings. Install scripts of dependencies are
   not run (`allowBuilds` in `pnpm-workspace.yaml`).
@@ -196,4 +210,5 @@ Vulnerabilities can be reported as described in [SECURITY.md](SECURITY.md).
 - [Leaflet](https://leafletjs.com/) (BSD-2-Clause),
   [proj4js](https://github.com/proj4js/proj4js) (MIT),
   [uqr](https://github.com/unjs/uqr) (MIT),
+  [yaml](https://github.com/eemeli/yaml) (ISC),
   [Lucide](https://lucide.dev/) icons (ISC).

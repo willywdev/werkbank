@@ -5,6 +5,7 @@ export default defineAppConfig({
       primary: 'indigo',
       secondary: 'violet',
       tertiary: 'orange',
+      quaternary: 'teal',
       accent: 'pink',
       info: 'sky',
       success: 'emerald',

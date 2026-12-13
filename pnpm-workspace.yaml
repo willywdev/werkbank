@@ -1,0 +1,10 @@
+allowBuilds:
+  esbuild: false
+  vue-demi: false
+
+# Security overrides for transitive build dependencies of Nitro.
+# tar is only loaded by @mapbox/node-pre-gyp (via @vercel/nft) and is never
+# executed during the static build. Remove once upstream has updated.
+overrides:
+  tar@<8.0.2: ^8.1.8
+  readdir-glob>minimatch: ^11.0.8

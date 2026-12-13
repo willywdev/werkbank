@@ -1,12 +1,19 @@
+# Weekly update checks for npm packages (pnpm lockfile) and pinned GitHub Actions.
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 5
+      interval: weekly
+    open-pull-requests-limit: 10
     groups:
-      github-actions:
-        patterns:
-          - "*"
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

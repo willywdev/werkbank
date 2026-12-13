@@ -79,6 +79,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-braces',
     keywords: ['json', 'format', 'beautify', 'prettify', 'minify', 'validate', 'lint', 'sort keys'],
     component: () => import('../components/tools/JsonTool.vue')
+  },
+  {
+    id: 'regex',
+    name: 'Regex Tester',
+    description: 'Test JavaScript regular expressions with highlighted matches and capture groups.',
+    category: 'development',
+    icon: 'i-lucide-regex',
+    keywords: ['regex', 'regexp', 'regular expression', 'pattern', 'match', 'capture group'],
+    component: () => import('../components/tools/RegexTool.vue')
   }
 ]
 

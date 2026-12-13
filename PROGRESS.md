@@ -29,7 +29,7 @@
 | 5 | URL encoder/decoder and URL parser | Encoding & Hashing | [x] | [x] | [x] |
 | 6 | JWT decoder | Encoding & Hashing | [x] | [x] | [x] |
 | 7 | JSON format, validate, minify | Development | [x] | [x] | [x] |
-| 8 | Regex tester | Development | [ ] | [ ] | [ ] |
+| 8 | Regex tester | Development | [x] | [x] | [x] |
 | 9 | Text diff | Development | [ ] | [ ] | [ ] |
 | 10 | Color converter with WCAG contrast | Development | [ ] | [ ] | [ ] |
 | 11 | Cron expression explainer | Development | [ ] | [ ] | [ ] |

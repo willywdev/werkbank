@@ -5,66 +5,62 @@ import { groupToolsByCategory, normalizeSearchText, searchTools } from '../app/u
 const component = () => Promise.resolve({})
 
 const tools: ToolDefinition[] = [
-  { id: 'hash', name: 'Hash-Generator', description: 'SHA-Prüfsummen', category: 'kodierung', icon: 'i-lucide-hash', keywords: ['sha256', 'checksum'], component },
-  { id: 'passwort', name: 'Passwort-Generator', description: 'Sichere Zufallspasswörter', category: 'generatoren', icon: 'i-lucide-key', keywords: ['password'], component },
-  { id: 'text', name: 'Text-Werkzeuge', description: 'Groß- und Kleinschreibung', category: 'text', icon: 'i-lucide-type', keywords: ['generator für nichts'], component }
+  { id: 'hash', name: 'Hash Generator', description: 'SHA checksums', category: 'encoding', icon: 'i-lucide-hash', keywords: ['sha256', 'digest'], component },
+  { id: 'password', name: 'Password Generator', description: 'Secure random passwords', category: 'generators', icon: 'i-lucide-key', keywords: ['passphrase'], component },
+  { id: 'text', name: 'Text Tools', description: 'Upper and lower case', category: 'text', icon: 'i-lucide-type', keywords: ['generator of nothing', 'café'], component }
 ]
 
 const categories: ToolCategory[] = [
-  { id: 'generatoren', label: 'Generatoren', icon: '', color: 'primary' },
-  { id: 'kodierung', label: 'Kodieren & Hashen', icon: '', color: 'primary' },
+  { id: 'generators', label: 'Generators', icon: '', color: 'primary' },
+  { id: 'encoding', label: 'Encoding & Hashing', icon: '', color: 'primary' },
   { id: 'text', label: 'Text', icon: '', color: 'primary' }
 ]
 
 describe('normalizeSearchText', () => {
-  it('entfernt Akzente und Großschreibung', () => {
-    expect(normalizeSearchText('  Prüfsümme ÉCOLE ')).toBe('prufsumme ecole')
-  })
-
-  it('wandelt ß in ss', () => {
-    expect(normalizeSearchText('Groß')).toBe('gross')
+  it('removes diacritics and case', () => {
+    expect(normalizeSearchText('  Café ÉCOLE ')).toBe('cafe ecole')
   })
 })
 
 describe('searchTools', () => {
-  it('liefert bei leerer Anfrage alle Tools', () => {
+  it('returns all tools for an empty query', () => {
     expect(searchTools(tools, '   ')).toHaveLength(3)
   })
 
-  it('findet über Suchbegriffe', () => {
+  it('matches keywords', () => {
     expect(searchTools(tools, 'SHA256').map(t => t.id)).toEqual(['hash'])
   })
 
-  it('findet ohne Umlaute', () => {
-    expect(searchTools(tools, 'prufsummen').map(t => t.id)).toEqual(['hash'])
+  it('matches without diacritics', () => {
+    expect(searchTools(tools, 'cafe').map(t => t.id)).toEqual(['text'])
   })
 
-  it('findet über die Kategorie', () => {
-    expect(searchTools(tools, 'hashen', categories).map(t => t.id)).toEqual(['hash'])
+  it('matches the category label', () => {
+    expect(searchTools(tools, 'hashing', categories).map(t => t.id)).toEqual(['hash'])
   })
 
-  it('verlangt alle Wörter der Anfrage', () => {
-    expect(searchTools(tools, 'passwort sha')).toEqual([])
+  it('requires every word of the query', () => {
+    expect(searchTools(tools, 'password sha')).toEqual([])
   })
 
-  it('sortiert Namenstreffer nach vorn', () => {
-    expect(searchTools(tools, 'generator').map(t => t.id)).toEqual(['hash', 'passwort', 'text'])
-    expect(searchTools(tools, 'gross').map(t => t.id)).toEqual(['text'])
+  it('sorts name matches first', () => {
+    expect(searchTools(tools, 'generator').map(t => t.id)).toEqual(['hash', 'password', 'text'])
+    expect(searchTools(tools, 'lower').map(t => t.id)).toEqual(['text'])
   })
 
-  it('liefert leere Liste ohne Treffer', () => {
+  it('returns an empty list without matches', () => {
     expect(searchTools(tools, 'xyz')).toEqual([])
   })
 })
 
 describe('groupToolsByCategory', () => {
-  it('gruppiert in Kategorie-Reihenfolge und lässt leere Gruppen weg', () => {
+  it('groups in category order and drops empty groups', () => {
     const groups = groupToolsByCategory([tools[0]!, tools[1]!], categories)
-    expect(groups.map(g => g.category.id)).toEqual(['generatoren', 'kodierung'])
-    expect(groups[0]!.tools.map(t => t.id)).toEqual(['passwort'])
+    expect(groups.map(g => g.category.id)).toEqual(['generators', 'encoding'])
+    expect(groups[0]!.tools.map(t => t.id)).toEqual(['password'])
   })
 
-  it('liefert keine Gruppen ohne Tools', () => {
+  it('returns no groups without tools', () => {
     expect(groupToolsByCategory([], categories)).toEqual([])
   })
 })

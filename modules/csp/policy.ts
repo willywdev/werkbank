@@ -1,20 +1,20 @@
 import { createHash } from 'node:crypto'
 
 /**
- * Bildet die Content Security Policy für eine vorgerenderte HTML-Seite.
+ * Builds the Content Security Policy for a prerendered HTML page.
  *
- * GitHub Pages erlaubt keine eigenen HTTP-Header, deshalb wird die Policy
- * als <meta http-equiv> in jede Seite geschrieben. Inline-Skripte, die Nuxt
- * beim Vorrendern erzeugt (Importmap, Laufzeit-Config, Color-Mode), werden
- * per SHA-256-Hash freigegeben. So kommt script-src ohne 'unsafe-inline' aus.
+ * GitHub Pages does not allow custom HTTP headers, so the policy is written
+ * into every page as <meta http-equiv>. Inline scripts that Nuxt emits during
+ * prerendering (import map, runtime config, color mode) are allowed by their
+ * SHA-256 hash. This way script-src works without 'unsafe-inline'.
  */
 
-/** Kachelserver für die Karten auf den Geo-Seiten. */
+/** Tile server for the maps on the geo pages. */
 export const TILE_ORIGIN = 'https://tile.openstreetmap.org'
 
 const SCRIPT_RE = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi
 
-/** Skripttypen, die der Browser nicht ausführt und die CSP nicht betrifft. */
+/** Script types the browser does not execute; CSP does not apply to them. */
 const DATA_SCRIPT_TYPES = new Set(['application/json', 'application/ld+json', 'text/template'])
 
 function getAttribute(attributes: string, name: string): string | undefined {
@@ -25,7 +25,7 @@ function getAttribute(attributes: string, name: string): string | undefined {
   return match[2] ?? match[3] ?? match[4]
 }
 
-/** Liefert den Inhalt aller ausführbaren Inline-Skripte einer HTML-Seite. */
+/** Returns the content of every executable inline script in an HTML page. */
 export function extractInlineScripts(html: string): string[] {
   const scripts: string[] = []
   for (const match of html.matchAll(SCRIPT_RE)) {
@@ -52,8 +52,8 @@ export function buildPolicy(scriptHashes: string[]): string {
   const directives: Record<string, string[]> = {
     'default-src': ['\'self\''],
     'script-src': ['\'self\'', ...uniqueHashes],
-    // Vue, Nuxt UI und das Icon-Modul setzen Inline-Styles und <style>-Elemente
-    // zur Laufzeit. Styles können keinen Code ausführen, das Risiko ist gering.
+    // Vue, Nuxt UI and the icon module set inline styles and <style> elements
+    // at runtime. Styles cannot execute code, so the risk is low.
     'style-src': ['\'self\'', '\'unsafe-inline\''],
     'img-src': ['\'self\'', 'data:', 'blob:', TILE_ORIGIN],
     'font-src': ['\'self\''],
@@ -72,16 +72,16 @@ export function buildPolicy(scriptHashes: string[]): string {
 }
 
 /**
- * Fügt CSP- und Referrer-Meta-Tags direkt hinter <head> ein, damit sie
- * vor allen Skripten und Stylesheets greifen.
+ * Inserts the CSP and referrer meta tags right after <head> so they apply
+ * before any script or stylesheet.
  */
 export function injectSecurityMeta(html: string): string {
   if (/http-equiv=["']?Content-Security-Policy/i.test(html)) {
-    throw new Error('Seite enthält bereits eine Content Security Policy.')
+    throw new Error('The page already contains a Content Security Policy.')
   }
   const headMatch = /<head\b[^>]*>/i.exec(html)
   if (!headMatch) {
-    throw new Error('Kein <head> gefunden, CSP kann nicht eingefügt werden.')
+    throw new Error('No <head> found, cannot insert the CSP.')
   }
   const hashes = extractInlineScripts(html).map(sha256Source)
   const policy = buildPolicy(hashes)

@@ -9,8 +9,8 @@ const groups = computed(() => groupToolsByCategory(searchTools(tools, query.valu
 <template>
   <UContainer>
     <UPageHeader
-      title="werkbank"
-      description="Kleine, nützliche Werkzeuge für den Alltag. Alles läuft lokal im Browser, ohne Tracking und ohne Server."
+      title="Everyday tools"
+      description="Small, useful tools for everyday tasks. Everything runs locally in your browser, with no tracking and no server."
     />
 
     <UPageBody>
@@ -18,18 +18,18 @@ const groups = computed(() => groupToolsByCategory(searchTools(tools, query.valu
         v-model="query"
         type="search"
         icon="i-lucide-search"
-        placeholder="Werkzeug suchen, z. B. „json“, „passwort“ oder „koordinaten“"
+        placeholder="Search tools, e.g. “json”, “password” or “coordinates”"
         size="xl"
         class="w-full"
-        aria-label="Werkzeuge durchsuchen"
+        aria-label="Search tools"
         autofocus
       />
 
       <UEmpty
         v-if="groups.length === 0"
         icon="i-lucide-search-x"
-        title="Kein Werkzeug gefunden"
-        description="Versuch es mit einem anderen Suchbegriff."
+        title="No tool found"
+        description="Try a different search term."
       />
 
       <ToolIsland

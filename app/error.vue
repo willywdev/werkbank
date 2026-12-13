@@ -1,25 +1,24 @@
 <script setup lang="ts">
-import { de } from '@nuxt/ui/locale'
 import type { NuxtError } from '#app'
 
 const props = defineProps<{ error: NuxtError }>()
 
 const is404 = computed(() => props.error.statusCode === 404)
 
-useHead({ title: is404.value ? 'Seite nicht gefunden · werkbank' : 'Fehler · werkbank' })
+useHead({ title: is404.value ? 'Page not found · werkbank' : 'Error · werkbank' })
 </script>
 
 <template>
-  <UApp :locale="de">
+  <UApp>
     <UError
       :error="{
         statusCode: error.statusCode,
-        statusMessage: is404 ? 'Seite nicht gefunden' : 'Unerwarteter Fehler',
+        statusMessage: is404 ? 'Page not found' : 'Unexpected error',
         message: is404
-          ? 'Diese Seite gibt es nicht. Vielleicht hilft die Übersicht aller Werkzeuge weiter.'
-          : 'Beim Laden ist etwas schiefgegangen. Bitte lade die Seite neu.'
+          ? 'This page does not exist. The list of all tools might help.'
+          : 'Something went wrong while loading. Please reload the page.'
       }"
-      :clear="{ label: 'Zur Übersicht' }"
+      :clear="{ label: 'Back to all tools' }"
       redirect="/"
     />
   </UApp>

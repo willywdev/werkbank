@@ -4,28 +4,28 @@ export default defineNuxtConfig({
 
   devtools: { enabled: false },
 
-  // Rein statische App: `nuxt generate` rendert alle Seiten vor, zur Laufzeit
-  // gibt es keinen Server. Auf GitHub Pages liegt die App unter /werkbank/,
-  // lokal unter /. Gesteuert wird das über NUXT_APP_BASE_URL beim Build.
+  // Fully static app: `nuxt generate` prerenders every page and there is no
+  // server at runtime. On GitHub Pages the app lives under /werkbank/,
+  // locally under /. NUXT_APP_BASE_URL controls this at build time.
   app: {
     baseURL: process.env.NUXT_APP_BASE_URL || '/',
     head: {
-      htmlAttrs: { lang: 'de' },
+      htmlAttrs: { lang: 'en' },
       title: 'werkbank',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Kleine, nützliche Werkzeuge für den Alltag. Alles läuft lokal im Browser.' }
+        { name: 'description', content: 'Small, useful everyday tools. Everything runs locally in your browser.' }
       ]
     }
   },
 
   css: ['~/assets/css/main.css'],
 
-  // Keine Webfonts: System-Fonts verhindern Requests an Google Fonts & Co.
+  // No web fonts: system fonts avoid requests to Google Fonts and the like.
   ui: {
     fonts: false,
     theme: {
-      // Zusätzliche Farb-Aliase für die farbigen Kategorie-Kacheln
+      // Additional color aliases for the colored category tiles
       colors: ['primary', 'secondary', 'tertiary', 'accent', 'info', 'success', 'warning', 'error']
     }
   },
@@ -37,7 +37,7 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       failOnError: true,
-      // Die Tool-Routen ergänzt modules/tool-routes.ts aus der Registry.
+      // modules/tool-routes.ts adds every tool route from the registry.
       routes: ['/']
     }
   },
@@ -55,8 +55,8 @@ export default defineNuxtConfig({
     }
   },
 
-  // Icons werden ausschließlich aus dem lokal installierten Iconify-Set
-  // in das Client-Bundle übernommen. Kein Laufzeitabruf bei der Iconify-API.
+  // Icons are bundled into the client exclusively from the locally installed
+  // Iconify set. There is never a runtime request to the Iconify API.
   icon: {
     provider: 'none',
     fallbackToApi: false,

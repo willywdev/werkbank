@@ -3,7 +3,7 @@ const props = withDefaults(defineProps<{
   value: string
   label?: string
 }>(), {
-  label: 'Kopieren'
+  label: 'Copy'
 })
 
 const toast = useToast()
@@ -18,8 +18,8 @@ async function copy() {
     resetTimer = setTimeout(() => (copied.value = false), 1500)
   } catch {
     toast.add({
-      title: 'Kopieren nicht möglich',
-      description: 'Der Browser hat den Zugriff auf die Zwischenablage verweigert.',
+      title: 'Could not copy',
+      description: 'The browser denied access to the clipboard.',
       color: 'error',
       icon: 'i-lucide-circle-alert'
     })
@@ -32,7 +32,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
 <template>
   <UButton
     :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
-    :label="copied ? 'Kopiert' : label"
+    :label="copied ? 'Copied' : label"
     :disabled="!value"
     color="neutral"
     variant="subtle"

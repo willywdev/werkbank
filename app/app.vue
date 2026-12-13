@@ -1,9 +1,5 @@
-<script setup lang="ts">
-import { de } from '@nuxt/ui/locale'
-</script>
-
 <template>
-  <UApp :locale="de">
+  <UApp>
     <UHeader
       title="werkbank"
       to="/"
@@ -21,7 +17,7 @@ import { de } from '@nuxt/ui/locale'
     <UFooter>
       <template #left>
         <p class="text-sm text-muted">
-          Alles läuft lokal in deinem Browser. Eingaben verlassen dein Gerät nicht.
+          Everything runs locally in your browser. Your input never leaves your device.
         </p>
       </template>
     </UFooter>

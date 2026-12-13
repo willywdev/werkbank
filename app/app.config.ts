@@ -1,6 +1,6 @@
 export default defineAppConfig({
   ui: {
-    // Jede Kategorie der Startseite bekommt eine eigene Theme-Farbe.
+    // Every category on the home page gets its own theme color.
     colors: {
       primary: 'indigo',
       secondary: 'violet',

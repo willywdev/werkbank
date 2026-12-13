@@ -1,4 +1,4 @@
-/** Quelle für kryptografisch sichere Zufallsbytes, austauschbar für Tests. */
+/** Source of cryptographically secure random values, replaceable in tests. */
 export type RandomSource = (buffer: Uint32Array<ArrayBuffer>) => Uint32Array<ArrayBuffer>
 
 export const cryptoRandom: RandomSource = buffer => globalThis.crypto.getRandomValues(buffer)
@@ -6,12 +6,12 @@ export const cryptoRandom: RandomSource = buffer => globalThis.crypto.getRandomV
 const UINT32_RANGE = 2 ** 32
 
 /**
- * Gleichverteilte Ganzzahl in [0, max) aus crypto.getRandomValues.
- * Rejection Sampling verhindert den Modulo-Bias.
+ * Uniformly distributed integer in [0, max) from crypto.getRandomValues.
+ * Rejection sampling avoids modulo bias.
  */
 export function randomInt(max: number, random: RandomSource = cryptoRandom): number {
   if (!Number.isInteger(max) || max <= 0 || max > UINT32_RANGE) {
-    throw new RangeError(`Ungültige Obergrenze: ${max}`)
+    throw new RangeError(`Invalid upper bound: ${max}`)
   }
   const limit = UINT32_RANGE - (UINT32_RANGE % max)
   const buffer = new Uint32Array(1)
@@ -23,7 +23,7 @@ export function randomInt(max: number, random: RandomSource = cryptoRandom): num
   }
 }
 
-/** Mischt eine Kopie des Arrays (Fisher-Yates) mit sicherem Zufall. */
+/** Shuffles a copy of the array (Fisher–Yates) using secure randomness. */
 export function secureShuffle<T>(items: readonly T[], random: RandomSource = cryptoRandom): T[] {
   const result = [...items]
   for (let i = result.length - 1; i > 0; i--) {

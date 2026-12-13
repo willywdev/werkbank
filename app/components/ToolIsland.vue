@@ -4,7 +4,7 @@ import type { ToolGroup } from '~/utils/search'
 
 defineProps<{ group: ToolGroup }>()
 
-// Klassen als Literale, damit Tailwind sie beim Build findet.
+// Classes as literals so Tailwind finds them at build time.
 const islandClass: Record<ToolColor, string> = {
   primary: 'bg-primary/5 ring-primary/20',
   secondary: 'bg-secondary/5 ring-secondary/20',

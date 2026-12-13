@@ -1,48 +1,49 @@
-# Fortschritt werkbank v1
+# werkbank v1 progress
 
-## Neustart
+## Fresh start
 
-- [x] Bestehende Dateien geprüft, keine Secrets gefunden
-- [x] Repository geleert (eigener Commit, Historie unverändert)
+- [x] Reviewed existing files, no secrets found
+- [x] Emptied the repository (separate commit, history unchanged)
 
-## Projekt-Setup
+## Project setup
 
 - [x] `.gitignore`
-- [x] Nuxt mit TypeScript (strict)
-- [x] Nuxt UI, Icons lokal gebündelt, System-Fonts
-- [x] ESLint (inkl. Typprüfung in `pnpm lint`)
+- [x] Nuxt with TypeScript (strict)
+- [x] Nuxt UI, icons bundled locally, system fonts
+- [x] ESLint (including the type check in `pnpm lint`)
 - [x] Vitest
-- [x] Statischer Build für GitHub Pages (Base-URL, `.nojekyll`, 404-Seite)
-- [x] Content Security Policy per Meta-Tag
-- [x] Deploy-Workflow (GitHub Actions → Pages)
-- [x] Tool-Registry, Startseite mit Suche, Tool-Route
+- [x] Static build for GitHub Pages (base URL, `.nojekyll`, 404 page)
+- [x] Content Security Policy via meta tag
+- [x] Deploy workflow (GitHub Actions → Pages)
+- [x] Tool registry, home page with search, tool route
+- [x] English-only UI, routes, code and docs
 
 ## Tools
 
-| # | Tool | Kategorie | Logik + Tests | UI | Status |
-|---|------|-----------|---------------|----|--------|
-| 1 | Passwort- und Passphrasen-Generator | Generatoren | [x] | [x] | [x] |
-| 2 | UUID-/ULID-Generator | Generatoren | [ ] | [ ] | [ ] |
-| 3 | Hash-Generator | Kodieren & Hashen | [ ] | [ ] | [ ] |
-| 4 | Base64 | Kodieren & Hashen | [ ] | [ ] | [ ] |
-| 5 | URL-Encoder/-Decoder und URL-Zerleger | Kodieren & Hashen | [ ] | [ ] | [ ] |
-| 6 | JWT-Decoder | Kodieren & Hashen | [ ] | [ ] | [ ] |
-| 7 | JSON formatieren, validieren, minifizieren | Entwicklung | [ ] | [ ] | [ ] |
-| 8 | Regex-Tester | Entwicklung | [ ] | [ ] | [ ] |
-| 9 | Text-Diff | Entwicklung | [ ] | [ ] | [ ] |
-| 10 | Farbkonverter mit WCAG-Kontrast | Entwicklung | [ ] | [ ] | [ ] |
-| 11 | Cron-Ausdruck erklären | Entwicklung | [ ] | [ ] | [ ] |
-| 12 | Text-Werkzeuge | Text | [ ] | [ ] | [ ] |
-| 13 | Unix-Timestamp ↔ Datum | Datum & Zeit | [ ] | [ ] | [ ] |
-| 14 | Datumsrechner | Datum & Zeit | [ ] | [ ] | [ ] |
-| 15 | Einheitenumrechner | Rechnen & Umrechnen | [ ] | [ ] | [ ] |
-| 16 | Prozent- und MwSt-Rechner | Rechnen & Umrechnen | [ ] | [ ] | [ ] |
-| 17 | QR-Code-Generator | Generatoren | [ ] | [ ] | [ ] |
-| 18 | Koordinatenpicker (Geo) | Geo | [ ] | [ ] | [ ] |
-| 19 | Koordinatentransformation (Geo) | Geo | [ ] | [ ] | [ ] |
+| # | Tool | Category | Logic + tests | UI | Done |
+|---|------|----------|---------------|----|------|
+| 1 | Password and passphrase generator | Generators | [x] | [x] | [x] |
+| 2 | UUID/ULID generator | Generators | [ ] | [ ] | [ ] |
+| 3 | Hash generator | Encoding & Hashing | [ ] | [ ] | [ ] |
+| 4 | Base64 | Encoding & Hashing | [ ] | [ ] | [ ] |
+| 5 | URL encoder/decoder and URL parser | Encoding & Hashing | [ ] | [ ] | [ ] |
+| 6 | JWT decoder | Encoding & Hashing | [ ] | [ ] | [ ] |
+| 7 | JSON format, validate, minify | Development | [ ] | [ ] | [ ] |
+| 8 | Regex tester | Development | [ ] | [ ] | [ ] |
+| 9 | Text diff | Development | [ ] | [ ] | [ ] |
+| 10 | Color converter with WCAG contrast | Development | [ ] | [ ] | [ ] |
+| 11 | Cron expression explainer | Development | [ ] | [ ] | [ ] |
+| 12 | Text tools | Text | [ ] | [ ] | [ ] |
+| 13 | Unix timestamp ↔ date | Date & Time | [ ] | [ ] | [ ] |
+| 14 | Date calculator | Date & Time | [ ] | [ ] | [ ] |
+| 15 | Unit converter | Calculators & Converters | [ ] | [ ] | [ ] |
+| 16 | Percentage and VAT calculator | Calculators & Converters | [ ] | [ ] | [ ] |
+| 17 | QR code generator | Generators | [ ] | [ ] | [ ] |
+| 18 | Coordinate picker (geo) | Geo | [ ] | [ ] | [ ] |
+| 19 | Coordinate transformation (geo) | Geo | [ ] | [ ] | [ ] |
 
-## Abschluss
+## Wrap-up
 
 - [ ] Dependabot, CodeQL, `SECURITY.md`
 - [ ] `README.md`
-- [ ] Definition of Done vollständig geprüft
+- [ ] Definition of Done fully verified

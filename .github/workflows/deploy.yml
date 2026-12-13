@@ -1,4 +1,4 @@
-name: Build und Deploy
+name: Build and deploy
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Standardmäßig keinerlei Rechte; jeder Job fordert nur an, was er braucht.
+# No permissions by default; every job requests only what it needs.
 permissions: {}
 
 concurrency:
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    name: Installieren, prüfen, bauen
+    name: Install, check, build
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -25,34 +25,34 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: pnpm einrichten
+      - name: Set up pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - name: Node.js einrichten
+      - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: pnpm
 
-      - name: Abhängigkeiten installieren
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint und Typprüfung
+      - name: Lint and type check
         run: pnpm lint
 
-      - name: Unit-Tests
+      - name: Unit tests
         run: pnpm test
 
-      - name: Sicherheitsprüfung der Abhängigkeiten
+      - name: Audit dependencies
         run: pnpm audit --audit-level high
 
-      - name: Statischen Build erzeugen
+      - name: Generate static build
         run: pnpm generate
         env:
-          # Projektseiten liegen unter https://<user>.github.io/<repo>/
+          # Project pages are served from https://<user>.github.io/<repo>/
           NUXT_APP_BASE_URL: /${{ github.event.repository.name }}/
 
-      - name: Build als Pages-Artefakt hochladen
+      - name: Upload build as Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
@@ -60,7 +60,7 @@ jobs:
           include-hidden-files: true
 
   deploy:
-    name: Auf GitHub Pages veröffentlichen
+    name: Deploy to GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest

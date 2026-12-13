@@ -1,8 +1,8 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
-// Die Kernlogik der Tools besteht aus reinen Funktionen ohne Nuxt-Kontext.
-// Deshalb reicht eine schlanke Node-Umgebung ohne Nuxt-Runtime.
+// The core logic of every tool consists of pure functions without a Nuxt
+// context, so a lean Node environment without the Nuxt runtime is enough.
 export default defineConfig({
   resolve: {
     alias: {

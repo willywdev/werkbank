@@ -5,12 +5,12 @@ import {
   PASSPHRASE_MAX_WORDS, PASSPHRASE_MIN_WORDS, PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH,
   type CharsetName, type StrengthLevel
 } from '~/utils/password'
-import { GERMAN_WORDS } from '~/utils/wordlist-de'
+import { EFF_WORDS } from '~/utils/wordlist-eff'
 
-// Ergebnisse bleiben nur im Speicher, nichts landet im localStorage.
-const mode = ref<'passwort' | 'passphrase'>('passwort')
+// Results live in memory only; nothing is written to localStorage.
+const mode = ref<'password' | 'passphrase'>('password')
 const tabs: TabsItem[] = [
-  { label: 'Passwort', value: 'passwort', icon: 'i-lucide-key-round' },
+  { label: 'Password', value: 'password', icon: 'i-lucide-key-round' },
   { label: 'Passphrase', value: 'passphrase', icon: 'i-lucide-text-cursor-input' }
 ]
 
@@ -21,38 +21,38 @@ const excludeAmbiguous = ref(false)
 const words = ref(6)
 const separator = ref('-')
 const capitalize = ref(false)
-const appendNumber = ref(true)
+const appendNumber = ref(false)
 
 const result = ref('')
 const error = ref('')
 
 const selectedSets = computed(() => (Object.keys(sets) as CharsetName[]).filter(name => sets[name]))
 
-const entropy = computed(() => mode.value === 'passwort'
+const entropy = computed(() => mode.value === 'password'
   ? passwordEntropy({ length: length.value, sets: selectedSets.value, excludeAmbiguous: excludeAmbiguous.value })
-  : passphraseEntropy({ words: words.value, separator: separator.value, appendNumber: appendNumber.value }, GERMAN_WORDS.length))
+  : passphraseEntropy({ words: words.value, separator: separator.value, appendNumber: appendNumber.value }, EFF_WORDS.length))
 
 const strengthColor: Record<StrengthLevel, 'error' | 'warning' | 'success' | 'primary'> = {
-  'schwach': 'error',
-  'mittel': 'warning',
-  'stark': 'success',
-  'sehr stark': 'primary'
+  'weak': 'error',
+  'fair': 'warning',
+  'strong': 'success',
+  'very strong': 'primary'
 }
 const strength = computed(() => strengthLabel(entropy.value))
 
 function generate() {
   error.value = ''
   try {
-    result.value = mode.value === 'passwort'
+    result.value = mode.value === 'password'
       ? generatePassword({ length: length.value, sets: selectedSets.value, excludeAmbiguous: excludeAmbiguous.value })
-      : generatePassphrase({ words: words.value, separator: separator.value, capitalize: capitalize.value, appendNumber: appendNumber.value }, GERMAN_WORDS)
+      : generatePassphrase({ words: words.value, separator: separator.value, capitalize: capitalize.value, appendNumber: appendNumber.value }, EFF_WORDS)
   } catch (e) {
     result.value = ''
     error.value = e instanceof Error ? e.message : String(e)
   }
 }
 
-// Erst im Browser erzeugen: beim Vorrendern darf kein Passwort ins HTML gelangen.
+// Generate in the browser only: no password may end up in the prerendered HTML.
 onMounted(() => {
   generate()
   watch([mode, length, selectedSets, excludeAmbiguous, words, separator, capitalize, appendNumber], generate)
@@ -69,44 +69,44 @@ onMounted(() => {
 
     <UCard>
       <div class="space-y-6">
-        <template v-if="mode === 'passwort'">
-          <UFormField :label="`Länge: ${length} Zeichen`">
+        <template v-if="mode === 'password'">
+          <UFormField :label="`Length: ${length} characters`">
             <USlider
               v-model="length"
               :min="PASSWORD_MIN_LENGTH"
               :max="Math.min(PASSWORD_MAX_LENGTH, 128)"
             />
           </UFormField>
-          <UFormField label="Zeichenarten">
+          <UFormField label="Character sets">
             <div class="grid gap-2 sm:grid-cols-2">
               <UCheckbox
                 v-model="sets.lower"
-                label="Kleinbuchstaben (a–z)"
+                label="Lowercase (a–z)"
               />
               <UCheckbox
                 v-model="sets.upper"
-                label="Großbuchstaben (A–Z)"
+                label="Uppercase (A–Z)"
               />
               <UCheckbox
                 v-model="sets.digits"
-                label="Ziffern (0–9)"
+                label="Digits (0–9)"
               />
               <UCheckbox
                 v-model="sets.symbols"
-                label="Sonderzeichen (!#$% …)"
+                label="Symbols (!#$% …)"
               />
             </div>
           </UFormField>
           <UCheckbox
             v-model="excludeAmbiguous"
-            label="Verwechselbare Zeichen weglassen (I, l, 1, O, 0, o, |)"
+            label="Exclude ambiguous characters (I, l, 1, O, 0, o, |)"
           />
         </template>
 
         <template v-else>
           <UFormField
-            :label="`Anzahl Wörter: ${words}`"
-            :description="`Deutsche Wortliste mit ${GERMAN_WORDS.length} Wörtern`"
+            :label="`Words: ${words}`"
+            :description="`EFF wordlist with ${EFF_WORDS.length.toLocaleString('en')} words`"
           >
             <USlider
               v-model="words"
@@ -114,7 +114,7 @@ onMounted(() => {
               :max="PASSPHRASE_MAX_WORDS"
             />
           </UFormField>
-          <UFormField label="Trennzeichen">
+          <UFormField label="Separator">
             <UInput
               v-model="separator"
               maxlength="3"
@@ -124,11 +124,11 @@ onMounted(() => {
           <div class="grid gap-2 sm:grid-cols-2">
             <UCheckbox
               v-model="capitalize"
-              label="Wörter großschreiben"
+              label="Capitalize words"
             />
             <UCheckbox
               v-model="appendNumber"
-              label="Zahl anhängen"
+              label="Append a number"
             />
           </div>
         </template>
@@ -140,26 +140,26 @@ onMounted(() => {
       color="error"
       variant="subtle"
       icon="i-lucide-circle-alert"
-      title="Keine Erzeugung möglich"
+      title="Cannot generate"
       :description="error"
     />
 
     <UCard v-else>
       <div class="space-y-4">
-        <UFormField label="Ergebnis">
+        <UFormField label="Result">
           <UInput
             :model-value="result"
             readonly
             size="xl"
             class="w-full font-mono"
-            aria-label="Erzeugtes Passwort"
+            aria-label="Generated password"
           />
         </UFormField>
         <div class="flex flex-wrap items-center gap-2">
           <CopyButton :value="result" />
           <UButton
             icon="i-lucide-refresh-cw"
-            label="Neu erzeugen"
+            label="Regenerate"
             color="neutral"
             variant="outline"
             @click="generate"
@@ -167,7 +167,7 @@ onMounted(() => {
           <UBadge
             :color="strengthColor[strength]"
             variant="soft"
-            :label="`${strength} · ca. ${Math.round(entropy)} Bit`"
+            :label="`${strength} · approx. ${Math.round(entropy)} bits`"
           />
         </div>
       </div>

@@ -1,29 +1,29 @@
 import type { ToolCategory, ToolDefinition } from './types'
 
 /**
- * Zentrale Liste aller Werkzeuge. Ein neues Tool wird nur hier eingetragen:
- * Startseite, Suche, Routing und Vorrendern lesen alles aus dieser Liste.
+ * Central list of all tools. A new tool is registered here and nowhere else:
+ * the home page, search, routing and prerendering all read from this list.
  */
 
-/** Kategorien in der Reihenfolge, in der sie auf der Startseite erscheinen. */
+/** Categories in the order they appear on the home page. */
 export const categories: ToolCategory[] = [
-  { id: 'generatoren', label: 'Generatoren', icon: 'i-lucide-sparkles', color: 'primary' },
-  { id: 'kodierung', label: 'Kodieren & Hashen', icon: 'i-lucide-binary', color: 'secondary' },
-  { id: 'entwicklung', label: 'Entwicklung', icon: 'i-lucide-code', color: 'info' },
+  { id: 'generators', label: 'Generators', icon: 'i-lucide-sparkles', color: 'primary' },
+  { id: 'encoding', label: 'Encoding & Hashing', icon: 'i-lucide-binary', color: 'secondary' },
+  { id: 'development', label: 'Development', icon: 'i-lucide-code', color: 'info' },
   { id: 'text', label: 'Text', icon: 'i-lucide-type', color: 'accent' },
-  { id: 'zeit', label: 'Datum & Zeit', icon: 'i-lucide-calendar-clock', color: 'warning' },
-  { id: 'rechner', label: 'Rechnen & Umrechnen', icon: 'i-lucide-calculator', color: 'tertiary' },
+  { id: 'time', label: 'Date & Time', icon: 'i-lucide-calendar-clock', color: 'warning' },
+  { id: 'calculators', label: 'Calculators & Converters', icon: 'i-lucide-calculator', color: 'tertiary' },
   { id: 'geo', label: 'Geo', icon: 'i-lucide-map', color: 'success' }
 ]
 
 export const tools: ToolDefinition[] = [
   {
-    id: 'passwort',
-    name: 'Passwort-Generator',
-    description: 'Sichere Passwörter und Passphrasen mit kryptografischem Zufall erzeugen.',
-    category: 'generatoren',
+    id: 'password',
+    name: 'Password Generator',
+    description: 'Generate secure passwords and passphrases with cryptographic randomness.',
+    category: 'generators',
     icon: 'i-lucide-key-round',
-    keywords: ['password', 'passphrase', 'kennwort', 'zufall', 'random', 'sicherheit'],
+    keywords: ['passphrase', 'diceware', 'random', 'secret', 'security'],
     component: () => import('../components/tools/PasswordTool.vue')
   }
 ]

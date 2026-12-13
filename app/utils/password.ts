@@ -9,7 +9,7 @@ export const CHARSETS = {
 
 export type CharsetName = keyof typeof CHARSETS
 
-/** Zeichen, die sich in vielen Schriften leicht verwechseln lassen. */
+/** Characters that are easily confused in many fonts. */
 export const AMBIGUOUS = 'Il1O0o|'
 
 export const PASSWORD_MIN_LENGTH = 4
@@ -27,17 +27,17 @@ function charsetFor(name: CharsetName, excludeAmbiguous: boolean): string {
 }
 
 /**
- * Erzeugt ein Passwort aus den gewählten Zeichenklassen. Aus jeder Klasse
- * kommt mindestens ein Zeichen, danach wird sicher gemischt.
+ * Generates a password from the selected character sets. At least one
+ * character comes from each set, then everything is securely shuffled.
  */
 export function generatePassword(options: PasswordOptions, random: RandomSource = cryptoRandom): string {
   const { length, sets, excludeAmbiguous = false } = options
   if (!Number.isInteger(length) || length < PASSWORD_MIN_LENGTH || length > PASSWORD_MAX_LENGTH) {
-    throw new RangeError(`Die Länge muss zwischen ${PASSWORD_MIN_LENGTH} und ${PASSWORD_MAX_LENGTH} liegen.`)
+    throw new RangeError(`The length must be between ${PASSWORD_MIN_LENGTH} and ${PASSWORD_MAX_LENGTH}.`)
   }
   const uniqueSets = [...new Set(sets)]
   if (uniqueSets.length === 0) {
-    throw new Error('Bitte mindestens eine Zeichenart auswählen.')
+    throw new Error('Please select at least one character set.')
   }
   const charsets = uniqueSets.map(name => charsetFor(name, excludeAmbiguous))
   const pool = charsets.join('')
@@ -72,10 +72,10 @@ export function generatePassphrase(
 ): string {
   const { words, separator, capitalize = false, appendNumber = false } = options
   if (!Number.isInteger(words) || words < PASSPHRASE_MIN_WORDS || words > PASSPHRASE_MAX_WORDS) {
-    throw new RangeError(`Die Wortanzahl muss zwischen ${PASSPHRASE_MIN_WORDS} und ${PASSPHRASE_MAX_WORDS} liegen.`)
+    throw new RangeError(`The number of words must be between ${PASSPHRASE_MIN_WORDS} and ${PASSPHRASE_MAX_WORDS}.`)
   }
   if (wordlist.length < 2) {
-    throw new Error('Die Wortliste ist zu kurz.')
+    throw new Error('The wordlist is too short.')
   }
   const picked = Array.from({ length: words }, () => {
     const word = wordlist[randomInt(wordlist.length, random)]!
@@ -92,12 +92,12 @@ export function passphraseEntropy(options: PassphraseOptions, wordlistSize: numb
   return options.appendNumber ? base + Math.log2(100) : base
 }
 
-export type StrengthLevel = 'schwach' | 'mittel' | 'stark' | 'sehr stark'
+export type StrengthLevel = 'weak' | 'fair' | 'strong' | 'very strong'
 
-/** Grobe Einordnung der Entropie in Bit. */
+/** Rough classification of entropy in bits. */
 export function strengthLabel(bits: number): StrengthLevel {
-  if (bits < 50) return 'schwach'
-  if (bits < 70) return 'mittel'
-  if (bits < 100) return 'stark'
-  return 'sehr stark'
+  if (bits < 50) return 'weak'
+  if (bits < 70) return 'fair'
+  if (bits < 100) return 'strong'
+  return 'very strong'
 }

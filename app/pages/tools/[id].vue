@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { categories, findTool } from '~/tools/registry'
 
-// Beim Wechsel zwischen zwei Tools die Seite neu aufbauen.
+// Rebuild the page when navigating from one tool to another.
 definePageMeta({ key: route => route.fullPath })
 
 const route = useRoute()
 const tool = findTool(String(route.params.id))
 
 if (!tool) {
-  throw createError({ statusCode: 404, statusMessage: 'Werkzeug nicht gefunden', fatal: true })
+  throw createError({ statusCode: 404, statusMessage: 'Tool not found', fatal: true })
 }
 
 const category = categories.find(entry => entry.id === tool.category)
@@ -24,7 +24,7 @@ useSeoMeta({ description: tool.description })
       :title="tool.name"
       :description="tool.description"
       :headline="category?.label"
-      :links="[{ label: 'Alle Werkzeuge', icon: 'i-lucide-arrow-left', to: '/', color: 'neutral', variant: 'subtle' }]"
+      :links="[{ label: 'All tools', icon: 'i-lucide-arrow-left', to: '/', color: 'neutral', variant: 'subtle' }]"
     />
 
     <UPageBody>

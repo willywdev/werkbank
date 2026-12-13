@@ -2,9 +2,9 @@ import { defineNuxtModule } from '@nuxt/kit'
 import { injectSecurityMeta } from './policy'
 
 /**
- * Schreibt beim Vorrendern eine Content Security Policy in jede HTML-Seite.
- * Im Dev-Server greift die Policy nicht, weil Vite dort Inline-Skripte und
- * HMR-Verbindungen braucht. Geprüft wird sie mit `pnpm generate` + `pnpm preview`.
+ * Writes a Content Security Policy into every HTML page during prerendering.
+ * The policy is not applied in the dev server, because Vite needs inline
+ * scripts and HMR connections there. Verify it with `pnpm generate` + `pnpm preview`.
  */
 export default defineNuxtModule({
   meta: { name: 'werkbank-csp' },

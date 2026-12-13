@@ -1,7 +1,7 @@
-# Abhängigkeiten
+# Dependencies
 node_modules
 
-# Nuxt-Build-Ausgaben
+# Nuxt build output
 .output
 .nuxt
 .nitro
@@ -13,14 +13,14 @@ dist
 logs
 *.log
 
-# Umgebungsvariablen und lokale Secrets
+# Environment variables and local secrets
 .env
 .env.*
 
 # Tests
 coverage
 
-# Editor und Betriebssystem
+# Editors and operating systems
 .DS_Store
 .idea
 .vscode/*

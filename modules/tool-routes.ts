@@ -6,12 +6,12 @@ interface RegistryModule {
 }
 
 /**
- * Trägt jede Tool-Route aus der Registry zum Vorrendern ein, damit
- * Direktaufruf und Reload auf GitHub Pages ohne 404 funktionieren.
+ * Adds every tool route from the registry to the prerender list so that
+ * direct access and reloads on GitHub Pages never return a 404.
  *
- * Die Registry wird bewusst über einen berechneten Pfad geladen: So zieht die
- * Typprüfung der Build-Konfiguration nicht die Vue-Komponenten der Tools mit.
- * Deren Lazy-Imports werden beim Laden nicht ausgeführt.
+ * The registry is loaded through a computed path on purpose: this keeps the
+ * type check of the build configuration from pulling in the tools' Vue
+ * components. Their lazy imports are not executed when the registry loads.
  */
 export default defineNuxtModule({
   meta: { name: 'werkbank-tool-routes' },

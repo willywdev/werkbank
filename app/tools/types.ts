@@ -1,15 +1,15 @@
 import type { Component } from 'vue'
 
 export type ToolCategoryId
-  = | 'generatoren'
-    | 'kodierung'
-    | 'entwicklung'
+  = | 'generators'
+    | 'encoding'
+    | 'development'
     | 'text'
-    | 'zeit'
-    | 'rechner'
+    | 'time'
+    | 'calculators'
     | 'geo'
 
-/** Theme-Farben aus app.config.ts, die eine Kategorie tragen kann. */
+/** Theme colors from app.config.ts that a category can use. */
 export type ToolColor
   = | 'primary'
     | 'secondary'
@@ -27,14 +27,14 @@ export interface ToolCategory {
 }
 
 export interface ToolDefinition {
-  /** Eindeutige, URL-taugliche Kennung. Route: /tools/<id> */
+  /** Unique, URL-safe identifier. Route: /tools/<id> */
   id: string
   name: string
   description: string
   category: ToolCategoryId
   icon: string
-  /** Zusätzliche Suchbegriffe (Synonyme, englische Begriffe, Abkürzungen). */
+  /** Additional search terms (synonyms, abbreviations). */
   keywords: string[]
-  /** Lazy geladene Tool-Komponente. Wird erst auf der Tool-Seite geladen. */
+  /** Lazily loaded tool component. Only loaded on the tool page. */
   component: () => Promise<Component | { default: Component }>
 }

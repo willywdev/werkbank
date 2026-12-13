@@ -1,10 +1,9 @@
 import type { ToolCategory, ToolCategoryId, ToolDefinition } from '../tools/types'
 
-/** Kleinbuchstaben, ohne Akzente; ß wird zu ss, damit „Groß“ und „gross“ passen. */
+/** Lowercase without diacritics, so “Café” matches “cafe”. */
 export function normalizeSearchText(value: string): string {
   return value
     .toLowerCase()
-    .replace(/ß/g, 'ss')
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .trim()
@@ -15,9 +14,8 @@ function haystack(tool: ToolDefinition, categoryLabel: string): string {
 }
 
 /**
- * Filtert Tools nach einer Suchanfrage. Jedes Wort der Anfrage muss im Namen,
- * in der Beschreibung, der Kategorie oder den Suchbegriffen vorkommen.
- * Treffer im Namen werden nach vorn sortiert.
+ * Filters tools by a search query. Every word of the query must appear in the
+ * name, description, category or keywords. Name matches are sorted first.
  */
 export function searchTools(
   tools: readonly ToolDefinition[],
@@ -49,7 +47,7 @@ export interface ToolGroup {
   tools: ToolDefinition[]
 }
 
-/** Gruppiert Tools nach Kategorie in der vorgegebenen Reihenfolge; leere Gruppen entfallen. */
+/** Groups tools by category in the given order; empty groups are dropped. */
 export function groupToolsByCategory(
   tools: readonly ToolDefinition[],
   categories: readonly ToolCategory[]

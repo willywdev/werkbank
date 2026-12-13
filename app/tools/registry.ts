@@ -70,6 +70,15 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-ticket',
     keywords: ['json web token', 'jws', 'bearer', 'claims', 'oauth', 'openid'],
     component: () => import('../components/tools/JwtTool.vue')
+  },
+  {
+    id: 'json',
+    name: 'JSON Formatter',
+    description: 'Validate, pretty-print and minify JSON with precise error positions.',
+    category: 'development',
+    icon: 'i-lucide-braces',
+    keywords: ['json', 'format', 'beautify', 'prettify', 'minify', 'validate', 'lint', 'sort keys'],
+    component: () => import('../components/tools/JsonTool.vue')
   }
 ]
 

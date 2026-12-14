@@ -313,7 +313,6 @@ function inferType(analysis: Omit<Analysis, 'type' | 'confident' | 'typeReason' 
   if (only('chore')) return { type: 'chore', confident: true, reason: 'only repository settings changed' }
   if (!kinds.has('source') && !kinds.has('test') && kinds.has('build')) return { type: 'build', confident: false, reason: 'build files changed, with CI or docs alongside' }
 
-
   const code = relevant.filter(f => fileKind(f.path) === 'source' || fileKind(f.path) === 'test')
   if (code.length && code.every(f => f.status === 'renamed' && !f.added.length && !f.removed.length)) return { type: 'refactor', confident: true, reason: 'files were only moved or renamed' }
   if (code.some(f => f.status !== 'provided') && formattingOnly(code)) return { type: 'style', confident: true, reason: 'only whitespace and formatting changed' }

@@ -6,7 +6,7 @@ model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.float32)
 cases = json.load(open(sys.argv[1]))
 out = []
 for c in cases:
-    ids = tok.apply_chat_template(c['messages'], add_generation_prompt=True, return_tensors='pt')
+    ids = tok.apply_chat_template(c['messages'], add_generation_prompt=True, return_tensors='pt', return_dict=True)['input_ids']
     res = {'id': c['id'], 'prompt_tokens': ids.shape[1]}
     for label, sample in (('greedy', False), ('sample', True)):
         torch.manual_seed(1)

@@ -18,9 +18,9 @@ export type CommitWorkerResponse
     | { type: 'done', id: number, text: string }
     | { type: 'error', id?: number, message: string }
 
-/** Absolute base URL of the model files, e.g. https://werkbank.willyw.dev/llm/ */
+/** Path of the model files on this site, e.g. /llm/ */
 export function llmBase(appBase: string): string {
-  return new URL(`${appBase.replace(/\/?$/, '/')}llm/`, location.origin).href
+  return `${appBase.replace(/\/?$/, '/')}llm/`
 }
 
 /** Why the model cannot run here, or undefined when it can. */
@@ -40,7 +40,7 @@ export async function modelCached(base: string): Promise<boolean> {
   if (typeof caches === 'undefined') return false
   try {
     const cache = await caches.open('transformers-cache')
-    return !!(await cache.match(`${base}${MODEL_PATH}`))
+    return !!(await cache.match(new URL(base + MODEL_PATH, location.origin).href))
   } catch {
     return false
   }

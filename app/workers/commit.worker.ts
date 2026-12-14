@@ -6,13 +6,18 @@ const post = (message: CommitWorkerResponse) => self.postMessage(message)
 let loaded: Promise<{ tokenizer: PreTrainedTokenizer, model: PreTrainedModel }> | undefined
 const stopping = new InterruptableStoppingCriteria()
 
-/** The model is served in parts (see modules/llm-assets.ts); this joins them into one response. */
+/**
+ * The model is served in parts (see modules/llm-assets.ts); this joins them
+ * into one response and reports the download progress, which comes only once:
+ * transformers.js then keeps the model in the browser cache.
+ */
 async function joinedModel(url: string): Promise<Response> {
   const manifest = await fetch(`${url}.parts.json`)
   if (!manifest.ok) return new Response(null, { status: 404 })
   const { size, parts } = await manifest.json() as { size: number, parts: string[] }
   const dir = url.slice(0, url.lastIndexOf('/') + 1)
   let index = 0
+  let loaded = 0
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
   const body = new ReadableStream<Uint8Array>({
     async pull(controller) {
@@ -24,7 +29,11 @@ async function joinedModel(url: string): Promise<Response> {
           reader = part.body.getReader()
         }
         const { done, value } = await reader.read()
-        if (!done) return controller.enqueue(value)
+        if (!done) {
+          loaded += value.byteLength
+          post({ type: 'progress', loaded, total: size })
+          return controller.enqueue(value)
+        }
         reader = undefined
       }
     }
@@ -35,19 +44,16 @@ async function joinedModel(url: string): Promise<Response> {
 function load(base: string, model: string) {
   env.allowRemoteModels = false
   env.allowLocalModels = true
-  env.localModelPath = base + 'models/'
+  // A path, not a full URL: transformers.js only looks up local files (and their sizes) for paths.
+  env.localModelPath = `${base}models/`
   env.backends.onnx.wasm!.wasmPaths = { mjs: `${base}ort/ort-wasm-simd-threaded.asyncify.mjs`, wasm: `${base}ort/ort-wasm-simd-threaded.asyncify.wasm` }
   env.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input instanceof Request ? input.url : input)
     return url.endsWith('.onnx') ? joinedModel(url) : fetch(input, init)
   }
-  // Download progress per file; the model file dominates, so the UI shows that one.
-  const progress_callback = (info: { status: string, file?: string, loaded?: number, total?: number }) => {
-    if (info.status === 'progress' && info.file?.endsWith('.onnx')) post({ type: 'progress', loaded: info.loaded ?? 0, total: info.total ?? 0 })
-  }
   return Promise.all([
-    AutoTokenizer.from_pretrained(model, { progress_callback }),
-    AutoModelForCausalLM.from_pretrained(model, { dtype: 'q4f16', device: 'webgpu', progress_callback })
+    AutoTokenizer.from_pretrained(model),
+    AutoModelForCausalLM.from_pretrained(model, { dtype: 'q4f16', device: 'webgpu' })
   ]).then(([tokenizer, model]) => ({ tokenizer, model }))
 }
 

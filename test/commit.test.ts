@@ -245,6 +245,6 @@ describe('declarations', () => {
     expect(declarationName('const handler = async (req) => {')).toBe('handler')
     expect(declarationName('export type CommitType = string')).toBe('CommitType')
     expect(declarationName('  def __init__(self):')).toBe('__init__')
-    expect(declarationName("description: 'Rules find type and scope'")).toBeUndefined()
+    expect(declarationName('description: \'Rules find type and scope\'')).toBeUndefined()
   })
 })

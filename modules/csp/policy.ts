@@ -56,6 +56,8 @@ export function buildPolicy(scriptHashes: string[]): string {
     // at runtime. Styles cannot execute code, so the risk is low.
     'style-src': ['\'self\'', '\'unsafe-inline\''],
     'img-src': ['\'self\'', 'data:', 'blob:', TILE_ORIGIN],
+    // The video tools play files the user picked through blob: URLs.
+    'media-src': ['\'self\'', 'blob:'],
     'font-src': ['\'self\''],
     'connect-src': ['\'self\''],
     'worker-src': ['\'self\''],

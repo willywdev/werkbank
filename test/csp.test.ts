@@ -42,6 +42,7 @@ describe('buildPolicy', () => {
 
   it('allows images only from self, data:, blob: and the tile server', () => {
     expect(policy).toContain(`img-src 'self' data: blob: ${TILE_ORIGIN};`)
+    expect(policy).toContain('media-src \'self\' blob:;')
   })
 
   it('deduplicates hashes', () => {

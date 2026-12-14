@@ -91,6 +91,11 @@ async function show(id?: string) {
   }
 }
 
+function clearSearch() {
+  query.value = ''
+  search.value?.inputRef?.focus()
+}
+
 // Back and forward buttons change the route without show(): animate those too.
 watch(() => route.fullPath, () => {
   if (route.meta.key === 'home') {
@@ -100,9 +105,14 @@ watch(() => route.fullPath, () => {
 
 defineShortcuts({
   '/': () => search.value?.inputRef?.focus(),
-  'escape': () => {
-    if (active.value) {
-      show()
+  'escape': {
+    usingInput: true,
+    handler: () => {
+      if (searching.value) {
+        clearSearch()
+      } else if (active.value) {
+        show()
+      }
     }
   }
 })
@@ -136,11 +146,21 @@ defineShortcuts({
           size="xl"
           class="animate-rise mt-2 w-full max-w-2xl"
           style="animation-delay: 120ms"
-          :ui="{ base: 'h-14 border-2 border-accented bg-muted font-mono shadow-hard ring-0 focus-visible:border-primary focus-visible:ring-0', trailing: 'pe-3' }"
+          :ui="{ base: 'h-14 border-2 border-accented bg-muted font-mono shadow-hard ring-0 focus-visible:border-primary focus-visible:ring-0 [&::-webkit-search-cancel-button]:appearance-none', trailing: 'pe-3' }"
           aria-label="Search tools"
         >
           <template #trailing>
+            <UButton
+              v-if="query"
+              icon="i-lucide-x"
+              color="neutral"
+              variant="link"
+              aria-label="Clear search"
+              title="Clear search (Esc)"
+              @click="clearSearch"
+            />
             <kbd
+              v-else
               class="keycap"
               aria-hidden="true"
             >/</kbd>
@@ -156,12 +176,21 @@ defineShortcuts({
     >
       <UContainer class="py-10 sm:py-12">
         <template v-if="searching">
-          <p
-            class="mb-6 font-mono text-[13px] text-dimmed"
-            role="status"
-          >
-            {{ results.length }} {{ results.length === 1 ? 'result' : 'results' }}
-          </p>
+          <div class="mb-6 flex items-center justify-between gap-4">
+            <p
+              class="font-mono text-[13px] text-dimmed"
+              role="status"
+            >
+              {{ results.length }} {{ results.length === 1 ? 'result' : 'results' }}
+            </p>
+            <UButton
+              icon="i-lucide-arrow-left"
+              color="neutral"
+              variant="outline"
+              :label="active ? `Back to ${active.label}` : 'All categories'"
+              @click="clearSearch"
+            />
+          </div>
           <UEmpty
             v-if="results.length === 0"
             icon="i-lucide-search-x"

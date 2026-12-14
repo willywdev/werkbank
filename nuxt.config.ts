@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+const baseURL = process.env.NUXT_APP_BASE_URL || '/'
+
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui'],
 
@@ -8,7 +10,7 @@ export default defineNuxtConfig({
   // server at runtime. On GitHub Pages the app lives under /werkbank/,
   // locally under /. NUXT_APP_BASE_URL controls this at build time.
   app: {
-    baseURL: process.env.NUXT_APP_BASE_URL || '/',
+    baseURL,
     // Short fade and rise between pages (styles in main.css).
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
@@ -19,6 +21,12 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'color-scheme', content: 'dark' },
         { name: 'description', content: 'Small, useful everyday tools. Everything runs locally in your browser.' }
+      ],
+      // Head links are not prefixed with baseURL by Nuxt, so do it here.
+      link: [
+        { rel: 'icon', href: `${baseURL}favicon.ico`, sizes: '32x32' },
+        { rel: 'icon', href: `${baseURL}favicon.svg`, type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: `${baseURL}apple-touch-icon.png` }
       ]
     }
   },

@@ -47,10 +47,8 @@ jobs:
         run: pnpm audit --audit-level high
 
       - name: Generate static build
+        # Served from the root of the custom domain werkbank.willyw.dev
         run: pnpm generate
-        env:
-          # Served from the root of the custom domain werkbank.willyw.dev.
-          NUXT_APP_BASE_URL: /
 
       - name: Upload build as Pages artifact
         if: github.event_name != 'pull_request'

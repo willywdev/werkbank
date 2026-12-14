@@ -620,7 +620,8 @@ export function fitDescription(h: Header): Header {
 export function headerFromModel(raw: string, a: Pick<Analysis, 'type' | 'confident' | 'scope' | 'breaking'>): Header | undefined {
   const line = raw.split('\n').map(l => l.trim().replace(/^```\w*|```$/g, '').replace(/^(commit message|subject|message)\s*:\s*/i, '').replace(/^[-*>]\s+/, '').trim()).find(Boolean)
   if (!line) return undefined
-  const m = /^(\w+)\s*(?:\(([^)]*)\))?\s*(!)?\s*:\s*(.+)$/.exec(line.replace(/^["'`]+|["'`]+$/g, ''))
+  // Small models sometimes drop the colon ("feat add dark mode"); a type word in front still counts.
+  const m = /^(\w+)\s*(?:\(([^)]*)\))?\s*(!)?(?:\s*:\s*|\s+)(.+)$/.exec(line.replace(/^["'`]+|["'`]+$/g, ''))
   const modelType = m && (COMMIT_TYPES as readonly string[]).includes(m[1]!.toLowerCase()) ? m[1]!.toLowerCase() as CommitType : undefined
   const type = a.confident || !modelType ? a.type : modelType
   const description = cleanDescription(modelType ? m![4]! : line)
@@ -662,7 +663,7 @@ function words(name: string): string {
 export function ruleHeader(a: Analysis, note = ''): Header {
   const header = { type: a.type, scope: a.scope, breaking: a.breaking.length > 0 }
   const fromNote = cleanDescription(note.replace(/^\s*\w+(\([^)]*\))?!?:\s*/, '').split('\n')[0] ?? '')
-  if (fromNote.length >= 3) return fitDescription({ ...header, description: withVerb(fromNote, a.type) })
+  if (fromNote.length >= 3) return fitDescription({ ...header, description: fromNote })
 
   const files = a.relevant
   let description: string

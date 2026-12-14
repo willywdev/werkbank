@@ -13,8 +13,6 @@ jobs:
       matrix:
         model:
           - [onnx-community/gemma-3-270m-it-ONNX, q4]
-          - [HuggingFaceTB/SmolLM2-360M-Instruct, q4]
-          - [onnx-community/Qwen2.5-Coder-0.5B-Instruct, q4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

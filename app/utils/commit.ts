@@ -508,7 +508,10 @@ function system(language: Language): string {
     'You write the subject line of git commits in the Conventional Commits format.',
     `Reply with exactly one line: <type>: <description>. Types: ${COMMIT_TYPES.join(', ')}.`,
     'The description says what the change does for the project, in the imperative mood (add, fix, remove, show), starting with a lowercase verb.',
-    `At most 60 characters, no period at the end, no file names unless needed, no quotes.${language === 'de' ? ' Write the description in German (imperative: füge … hinzu, behebe, entferne, zeige).' : ''}`
+    'At most 60 characters, no period at the end, no file names unless needed, no quotes.',
+    language === 'de'
+      ? 'Write the description in German, in the imperative (füge … hinzu, behebe, entferne, zeige), even if the input is English.'
+      : 'Write the description in English, translate it if the input is in another language.'
   ].join(' ')
 }
 
@@ -543,12 +546,23 @@ export function buildDiffPrompt(a: Analysis, note: string, language: Language): 
   return [{ role: 'system', content: system(language) }, ...(language === 'de' ? EXAMPLE_DE : EXAMPLE), { role: 'user', content: lines.join('\n') }]
 }
 
+const draftRequest = (draft: string) => `Rewrite this commit message draft as one Conventional Commit subject line. Keep its meaning, do not invent details:\n"${draft.trim().slice(0, 600)}"`
+
+const DRAFT_EXAMPLE: ChatMessage[] = [
+  { role: 'user', content: `${draftRequest('Absturz beim Speichern von leeren Notizen behoben')}\nType hint: fix` },
+  { role: 'assistant', content: 'fix: prevent crash when saving empty notes' }
+]
+const DRAFT_EXAMPLE_DE: ChatMessage[] = [
+  { role: 'user', content: `${draftRequest('fixed crash when saving empty notes')}\nType hint: fix` },
+  { role: 'assistant', content: 'fix: verhindere Absturz beim Speichern leerer Notizen' }
+]
+
 /** Chat that improves a message the user wrote in their own words; the file list is only context. */
 export function buildDraftPrompt(a: Analysis | undefined, draft: string, language: Language): ChatMessage[] {
-  const lines = [`Rewrite this commit message draft as one Conventional Commit subject line. Keep its meaning, do not invent details:\n"${draft.trim().slice(0, 600)}"`]
+  const lines = [draftRequest(draft)]
   if (a?.files.length) lines.push('Context:', ...contextLines(a, true).slice(0, 18))
   else if (a) lines.push(`Type hint: ${a.type}`)
-  return [{ role: 'system', content: system(language) }, { role: 'user', content: lines.join('\n') }]
+  return [{ role: 'system', content: system(language) }, ...(language === 'de' ? DRAFT_EXAMPLE_DE : DRAFT_EXAMPLE), { role: 'user', content: lines.join('\n') }]
 }
 
 // ---------------------------------------------------------------- output

@@ -1,0 +1,31 @@
+name: LLM eval
+on:
+  push:
+    branches: [claude/project-thread-mq2d8n]
+    paths: [.github/llm-eval/**]
+permissions:
+  contents: read
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        model:
+          - [onnx-community/gemma-3-270m-it-ONNX, q4]
+          - [HuggingFaceTB/SmolLM2-135M-Instruct, q4]
+          - [HuggingFaceTB/SmolLM2-360M-Instruct, q4]
+          - [onnx-community/LFM2-350M-ONNX, q4]
+          - [onnx-community/Qwen2.5-0.5B-Instruct, q4]
+          - [onnx-community/Qwen2.5-Coder-0.5B-Instruct, q4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+        working-directory: .github/llm-eval
+      - run: node run.mjs ${{ matrix.model[0] }} ${{ matrix.model[1] }}
+        working-directory: .github/llm-eval

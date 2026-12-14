@@ -7,8 +7,8 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
 
   // Fully static app: `nuxt generate` prerenders every page and there is no
-  // server at runtime. On GitHub Pages the app lives under /werkbank/,
-  // locally under /. NUXT_APP_BASE_URL controls this at build time.
+  // server at runtime. The app lives under / (custom domain on GitHub Pages).
+  // NUXT_APP_BASE_URL can change this at build time.
   app: {
     baseURL,
     // Short fade and rise between pages (styles in main.css).

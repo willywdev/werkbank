@@ -49,8 +49,8 @@ jobs:
       - name: Generate static build
         run: pnpm generate
         env:
-          # Project pages are served from https://<user>.github.io/<repo>/
-          NUXT_APP_BASE_URL: /${{ github.event.repository.name }}/
+          # Served from the root of the custom domain werkbank.willyw.dev.
+          NUXT_APP_BASE_URL: /
 
       - name: Upload build as Pages artifact
         if: github.event_name != 'pull_request'

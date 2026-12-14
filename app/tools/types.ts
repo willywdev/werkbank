@@ -1,14 +1,13 @@
 import type { Component } from 'vue'
 
 export type ToolCategoryId
-  = | 'ai'
-    | 'generators'
-    | 'encoding'
-    | 'development'
+  = | 'pdf'
+    | 'images'
+    | 'privacy'
     | 'text'
-    | 'time'
-    | 'calculators'
-    | 'files'
+    | 'ai'
+    | 'development'
+    | 'convert'
     | 'geo'
 
 export interface ToolCategory {
@@ -19,6 +18,8 @@ export interface ToolCategory {
   icon: string
   /** Identity color of the category (hex), used on its tile and hover states. */
   accent: string
+  /** Tool ids listed first and shown as examples on the category card. */
+  featured: string[]
 }
 
 export interface ToolDefinition {

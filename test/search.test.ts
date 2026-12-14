@@ -5,15 +5,15 @@ import { closestTools, normalizeSearchText, searchTools } from '../app/utils/sea
 const component = () => Promise.resolve({})
 
 const tools: ToolDefinition[] = [
-  { id: 'hash', code: 'X', name: 'Hash Generator', description: 'SHA checksums', category: 'encoding', icon: 'i-pixelarticons-hash', keywords: ['sha256', 'digest'], component },
-  { id: 'password', code: 'X', name: 'Password Generator', description: 'Secure random passwords', category: 'generators', icon: 'i-pixelarticons-key', keywords: ['passphrase'], component },
+  { id: 'hash', code: 'X', name: 'Hash Generator', description: 'SHA checksums', category: 'privacy', icon: 'i-pixelarticons-hash', keywords: ['sha256', 'digest'], component },
+  { id: 'password', code: 'X', name: 'Password Generator', description: 'Secure random passwords', category: 'development', icon: 'i-pixelarticons-key', keywords: ['passphrase'], component },
   { id: 'text', code: 'X', name: 'Text Tools', description: 'Upper and lower case', category: 'text', icon: 'i-pixelarticons-text-start-t', keywords: ['generator of nothing', 'café'], component }
 ]
 
 const categories: ToolCategory[] = [
-  { id: 'generators', label: 'Generators', description: '', icon: '', accent: '#000000' },
-  { id: 'encoding', label: 'Encoding & Hashing', description: '', icon: '', accent: '#000000' },
-  { id: 'text', label: 'Text', description: '', icon: '', accent: '#000000' }
+  { id: 'development', label: 'Generators', description: '', icon: '', accent: '#000000', featured: [] },
+  { id: 'privacy', label: 'Encoding & Hashing', description: '', icon: '', accent: '#000000', featured: [] },
+  { id: 'text', label: 'Text', description: '', icon: '', accent: '#000000', featured: [] }
 ]
 
 describe('normalizeSearchText', () => {

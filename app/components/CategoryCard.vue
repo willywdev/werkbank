@@ -12,6 +12,8 @@ const emit = defineEmits<{ open: [id: string] }>()
 
 const href = useRouter().resolve(`/categories/${props.category.id}`).href
 
+const examples = computed(() => props.tools.slice(0, 3))
+
 const count = computed(() => `${props.tools.length} ${props.tools.length === 1 ? 'tool' : 'tools'}`)
 
 /** Plain clicks open the category in place; modified clicks keep the link behavior. */
@@ -57,13 +59,18 @@ function onClick(event: MouseEvent) {
         </span>
         <span class="text-sm text-muted">{{ category.description }}</span>
       </span>
-      <span class="mt-auto hidden flex-wrap gap-1.5 sm:flex">
-        <kbd
-          v-for="tool in tools"
+      <!-- A few example tools, so it is clear what is inside before opening it. -->
+      <span class="mt-auto flex flex-wrap gap-1.5">
+        <span
+          v-for="tool in examples"
           :key="tool.id"
           class="keycap"
-          :title="tool.name"
-        >{{ tool.code }}</kbd>
+        >{{ tool.name }}</span>
+        <span
+          v-if="tools.length > examples.length"
+          class="keycap"
+          :aria-label="`and ${tools.length - examples.length} more`"
+        >+{{ tools.length - examples.length }}</span>
       </span>
     </template>
   </a>

@@ -4,6 +4,7 @@ import { defineNuxtModule } from '@nuxt/kit'
 interface RegistryModule {
   tools: { id: string }[]
   categories: { id: string }[]
+  legacyCategories: Map<string, string>
 }
 
 /**
@@ -18,9 +19,11 @@ export default defineNuxtModule({
   meta: { name: 'werkbank-tool-routes' },
   async setup(_options, nuxt) {
     const registryPath = resolve(nuxt.options.srcDir, 'tools', 'registry.ts')
-    const { tools, categories } = await import(registryPath) as RegistryModule
+    const { tools, categories, legacyCategories } = await import(registryPath) as RegistryModule
     const routes = [
       ...categories.map(category => `/categories/${category.id}`),
+      // Old category links: prerendered as redirects to their new category.
+      ...[...legacyCategories.keys()].map(id => `/categories/${id}`),
       ...tools.map(tool => `/tools/${tool.id}`)
     ]
     nuxt.options.nitro.prerender ??= {}

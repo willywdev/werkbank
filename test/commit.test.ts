@@ -184,7 +184,7 @@ describe('prompt', () => {
 
   it('builds chats with the facts the rules found', () => {
     const a = analyze(parseDiff(FIX_DIFF), 'closes #12')
-    const chat = buildDiffPrompt(a, 'closes #12', 'en')
+    const chat = buildDiffPrompt(a, 'closes #12')
     const user = chat.at(-1)!.content
     expect(chat[0]!.role).toBe('system')
     expect(user).toContain('Type hint: fix')
@@ -192,7 +192,7 @@ describe('prompt', () => {
     expect(user).toContain('+  const w = Math.min(box.w, page.width - x)')
     expect(user).not.toContain('lockfileVersion')
     expect(a.issues).toEqual(['#12'])
-    expect(buildDraftPrompt(a, 'fixed the thing', 'de')[0]!.content).toContain('German')
+    expect(buildDraftPrompt(a, 'Fehler behoben')[0]!.content).toContain('translate')
   })
 
   it('reads files dropped instead of a diff', () => {
@@ -213,6 +213,8 @@ describe('output', () => {
     // Sure rules keep their type.
     expect(headerFromModel('feat: x y z', { ...rules, confident: true })!.type).toBe('fix')
     expect(headerFromModel('', rules)).toBeUndefined()
+    // A described problem gets the verb of its type.
+    expect(formatHeader(headerFromModel('fix: Login error when password is empty', rules)!)).toBe('fix(redact): fix login error when password is empty')
   })
 
   it('keeps headers within 72 characters at a word boundary', () => {

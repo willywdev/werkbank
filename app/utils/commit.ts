@@ -211,7 +211,7 @@ const TEXT_HINTS: [CommitType, RegExp][] = [
   ['revert', /\b(revert(s|ed|ing)?|rückgängig|zurückgesetzt)\b/],
   ['fix', /\b(fix(e[sd]|ing)?|bug(s|fix)?|hotfix|crash(es|ed)?|error|broken|issue|wrong|incorrect|prevent(s|ed)?|resolve[sd]?|regression|behoben|behebe[n]?|fehler\w*|korrigier\w*|repariert?|kaputt|absturz|abstürz\w*|falsch\w*)\b/],
   ['perf', /\b(perf|performance|faster|speed(s|ed)? up|optimi[sz](e[sd]?|ing|ation)|cach(e|ing)|schneller|beschleunig\w*|optimier\w*|leistung)\b/],
-  ['refactor', /\b(refactor(s|ed|ing)?|restructur\w*|rename[sd]?|extract(s|ed)?|clean(ed)? ?up|simplif(y|ies|ied)|umbenann\w*|umbenenn\w*|verschoben|aufgeräumt|aufräum\w*|vereinfach\w*|umstruktur\w*|refaktor\w*)\b/],
+  ['refactor', /\b(refactor(s|ed|ing)?|remov(e|es|ed|ing)|delet(e|es|ed|ing)|entfernt?|gelöscht|restructur\w*|rename[sd]?|extract(s|ed)?|clean(ed)? ?up|simplif(y|ies|ied)|umbenann\w*|umbenenn\w*|verschoben|aufgeräumt|aufräum\w*|vereinfach\w*|umstruktur\w*|refaktor\w*)\b/],
   ['docs', /\b(docs?|readme|documentation|typo|dokumentation|doku|kommentar\w*)\b/],
   ['test', /\b(tests?|unit tests?|spec|coverage|testfall|testfälle|getestet)\b/],
   ['style', /\b(format(ting|ted)?|lint(ing)?|whitespace|prettier|indentation|formatierung|einrückung)\b/],
@@ -294,7 +294,7 @@ function inferType(analysis: Omit<Analysis, 'type' | 'confident' | 'typeReason' 
   if (hint?.explicit) return { type: hint.type, confident: true, reason: 'given in your note' }
   if (!relevant.length) {
     if (noise.some(n => n.reason === 'lockfile')) return { type: 'build', confident: true, reason: 'only lockfiles changed' }
-    if (hint) return { type: hint.type, confident: false, reason: 'from your note' }
+    if (hint) return { type: hint.type, confident: true, reason: 'from your note' }
     return { type: 'chore', confident: false, reason: 'no file with meaningful changes' }
   }
   if (hint?.type === 'revert') return { type: 'revert', confident: true, reason: 'your note mentions a revert' }
@@ -497,21 +497,19 @@ export function diffExcerpt(files: ChangedFile[], budget = EXCERPT_BUDGET): stri
 
 // ---------------------------------------------------------------- prompt
 
-export type Language = 'en' | 'de'
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant'
   content: string
 }
 
-function system(language: Language): string {
+function system(): string {
   return [
     'You write the subject line of git commits in the Conventional Commits format.',
     `Reply with exactly one line: <type>: <description>. Types: ${COMMIT_TYPES.join(', ')}.`,
     'The description says what the change does for the project, in the imperative mood (add, fix, remove, show), starting with a lowercase verb.',
     'At most 60 characters, no period at the end, no file names unless needed, no quotes.',
-    language === 'de'
-      ? 'Write the description in German, in the imperative (füge … hinzu, behebe, entferne, zeige), even if the input is English.'
-      : 'Write the description in English, translate it if the input is in another language.'
+    // A 0.5B model writes poor German, so messages are always English; notes may be in any language.
+    'Write the description in English, translate it if the input is in another language.'
   ].join(' ')
 }
 
@@ -520,7 +518,6 @@ const EXAMPLE: ChatMessage[] = [
   { role: 'user', content: 'Type hint: fix (small change that adds checks or conditions)\nFiles:\n- src/cart/total.js: modified, +3 -1\nIn: calculateTotal\nDiff excerpt:\n### src/cart/total.js\n-  return items.reduce((sum, i) => sum + i.price, 0)\n+  if (!items?.length) return 0\n+  return items.reduce((sum, i) => sum + i.price * i.quantity, 0)' },
   { role: 'assistant', content: 'fix: count item quantity in cart total and handle empty carts' }
 ]
-const EXAMPLE_DE: ChatMessage[] = [EXAMPLE[0]!, { role: 'assistant', content: 'fix: berechne Warenkorbsumme mit Menge und leeren Warenkörben' }]
 
 function contextLines(a: Analysis, withHint: boolean): string[] {
   const lines: string[] = []
@@ -538,12 +535,12 @@ function contextLines(a: Analysis, withHint: boolean): string[] {
 }
 
 /** Chat for a small diff: rules, file list and a compact excerpt. */
-export function buildDiffPrompt(a: Analysis, note: string, language: Language): ChatMessage[] {
+export function buildDiffPrompt(a: Analysis, note: string): ChatMessage[] {
   const lines = contextLines(a, true)
   if (note.trim()) lines.push(`Note from the author: ${note.trim().slice(0, 500)}`)
   const excerpt = diffExcerpt(a.relevant)
   if (excerpt) lines.push('Diff excerpt:', excerpt)
-  return [{ role: 'system', content: system(language) }, ...(language === 'de' ? EXAMPLE_DE : EXAMPLE), { role: 'user', content: lines.join('\n') }]
+  return [{ role: 'system', content: system() }, ...EXAMPLE, { role: 'user', content: lines.join('\n') }]
 }
 
 const draftRequest = (draft: string) => `Rewrite this commit message draft as one Conventional Commit subject line. Keep its meaning, do not invent details:\n"${draft.trim().slice(0, 600)}"`
@@ -552,17 +549,12 @@ const DRAFT_EXAMPLE: ChatMessage[] = [
   { role: 'user', content: `${draftRequest('Absturz beim Speichern von leeren Notizen behoben')}\nType hint: fix` },
   { role: 'assistant', content: 'fix: prevent crash when saving empty notes' }
 ]
-const DRAFT_EXAMPLE_DE: ChatMessage[] = [
-  { role: 'user', content: `${draftRequest('fixed crash when saving empty notes')}\nType hint: fix` },
-  { role: 'assistant', content: 'fix: verhindere Absturz beim Speichern leerer Notizen' }
-]
-
 /** Chat that improves a message the user wrote in their own words; the file list is only context. */
-export function buildDraftPrompt(a: Analysis | undefined, draft: string, language: Language): ChatMessage[] {
+export function buildDraftPrompt(a: Analysis | undefined, draft: string): ChatMessage[] {
   const lines = [draftRequest(draft)]
   if (a?.files.length) lines.push('Context:', ...contextLines(a, true).slice(0, 18))
   else if (a) lines.push(`Type hint: ${a.type}`)
-  return [{ role: 'system', content: system(language) }, ...(language === 'de' ? DRAFT_EXAMPLE_DE : DRAFT_EXAMPLE), { role: 'user', content: lines.join('\n') }]
+  return [{ role: 'system', content: system() }, ...DRAFT_EXAMPLE, { role: 'user', content: lines.join('\n') }]
 }
 
 // ---------------------------------------------------------------- output
@@ -595,7 +587,7 @@ export function cleanDescription(text: string): string {
   const verb = IMPERATIVE[first.toLowerCase()]
   if (verb) d = [verb, ...rest].join(' ')
   // Lowercase the first letter unless it starts an acronym or identifier such as API or README.
-  if (/^[A-ZÄÖÜ][a-zäöüß]/.test(d)) d = d[0]!.toLowerCase() + d.slice(1)
+  if (/^[A-Z][a-z]/.test(d)) d = d[0]!.toLowerCase() + d.slice(1)
   return d
 }
 
@@ -630,15 +622,27 @@ export function headerFromModel(raw: string, a: Pick<Analysis, 'type' | 'confide
   if (!line) return undefined
   const m = /^(\w+)\s*(?:\(([^)]*)\))?\s*(!)?\s*:\s*(.+)$/.exec(line.replace(/^["'`]+|["'`]+$/g, ''))
   const modelType = m && (COMMIT_TYPES as readonly string[]).includes(m[1]!.toLowerCase()) ? m[1]!.toLowerCase() as CommitType : undefined
+  const type = a.confident || !modelType ? a.type : modelType
   const description = cleanDescription(modelType ? m![4]! : line)
   if (description.length < 3) return undefined
-  return fitDescription({
-    type: a.confident || !modelType ? a.type : modelType,
-    scope: a.scope,
-    breaking: a.breaking.length > 0 || (!!modelType && !!m![3]),
-    description
-  })
+  return fitDescription({ type, scope: a.scope, breaking: a.breaking.length > 0 || (!!modelType && !!m![3]), description: withVerb(description, type) })
 }
+
+/** Descriptions of a problem or a thing ("login error when …") get the verb of their type in front. */
+function withVerb(description: string, type: CommitType): string {
+  const first = description.split(' ')[0]!.toLowerCase()
+  if (VERBS.has(first) || (type !== 'fix' && type !== 'feat')) return description
+  return `${type === 'fix' ? 'fix' : 'add'} ${description}`
+}
+
+const VERBS = new Set([...Object.values(IMPERATIVE), ...('add fix remove update refactor rename move bump drop set show hide skip merge split sort limit raise lower keep let return log '
+  + 'retry validate check use make allow enable disable handle prevent simplify extract correct replace revert clean document optimize optimise '
+  + 'convert ensure avoid reduce increase create delete introduce upgrade downgrade initialize initialise trigger reuse format speed cache load '
+  + 'store save open close render parse test configure expose export import pin unpin restore reset switch toggle wrap inline memoize debounce '
+  + 'throttle migrate deprecate normalize normalise escape sanitize translate adjust align tweak polish shorten serve send fetch read write print '
+  + 'display accept reject respect ignore include exclude extend apply start stop run build bundle emit mark tag flag guard clamp cap count '
+  + 'compute calculate detect find match link redirect route map mock stub cover verify assert implement support improve change prefer resolve '
+  + 'release prepare publish install uninstall group list add sync stream refresh rework rewrite restructure tidy unify finish complete').split(' ')])
 
 const FALLBACK_VERB: Record<CommitType, string> = {
   feat: 'add', fix: 'fix', docs: 'update', style: 'format', refactor: 'refactor', perf: 'speed up', test: 'update tests for',
@@ -658,7 +662,7 @@ function words(name: string): string {
 export function ruleHeader(a: Analysis, note = ''): Header {
   const header = { type: a.type, scope: a.scope, breaking: a.breaking.length > 0 }
   const fromNote = cleanDescription(note.replace(/^\s*\w+(\([^)]*\))?!?:\s*/, '').split('\n')[0] ?? '')
-  if (fromNote.length >= 3) return fitDescription({ ...header, description: fromNote })
+  if (fromNote.length >= 3) return fitDescription({ ...header, description: withVerb(fromNote, a.type) })
 
   const files = a.relevant
   let description: string

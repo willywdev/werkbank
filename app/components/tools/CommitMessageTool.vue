@@ -2,7 +2,7 @@
 import {
   analyze, buildDiffPrompt, buildDraftPrompt, checkHeader, COMMIT_TYPES, fileFromContent, fitDescription, footer, formatHeader, headerFromModel,
   INPUT_HARD_LIMIT, MODEL_FILE_LIMIT, MODEL_LINE_LIMIT, parseDiff, readInput, ruleHeader, TYPE_LABELS,
-  type ChangedFile, type CommitType, type Header, type Language
+  type ChangedFile, type CommitType, type Header
 } from '~/utils/commit'
 import { formatBytes } from '~/utils/file'
 import {
@@ -17,7 +17,6 @@ const dropped = ref<ChangedFile[]>([])
 const droppedNames = ref<string[]>([])
 const dragging = ref(false)
 const fileError = ref('')
-const language = ref<Language>('en')
 
 const typeOverride = ref<CommitType>()
 const scopeOverride = ref<string>()
@@ -65,7 +64,6 @@ const breaking = computed({
 })
 
 const typeItems = COMMIT_TYPES.map(t => ({ label: `${t} · ${TYPE_LABELS[t]}`, value: t }))
-const languageItems = [{ label: 'English', value: 'en' }, { label: 'Deutsch', value: 'de' }]
 
 // ------------------------------------------------------------ files
 
@@ -171,7 +169,7 @@ function generate(sample: boolean) {
   if (modelState.value !== 'ready' || needsWords.value || !hasInput.value) return
   const a = analysis.value
   const useDraft = a.tooBig || tooLarge.value || !a.files.length
-  const messages = useDraft ? buildDraftPrompt(a.files.length ? a : undefined, note.value, language.value) : buildDiffPrompt(a, note.value, language.value)
+  const messages = useDraft ? buildDraftPrompt(a.files.length ? a : undefined, note.value) : buildDiffPrompt(a, note.value)
   requestId++
   aiError.value = ''
   streamed.value = ''
@@ -276,7 +274,7 @@ const capPercent = computed(() => Math.min(100, (analysis.value.relevantLines / 
 
         <UFormField
           label="In your own words"
-          :help="needsWords ? undefined : 'Optional. What and why, in any language, e.g. “fixed crash when the cart is empty”. Overrides the guessed type.'"
+          :help="needsWords ? undefined : 'Optional. What and why, in any language (the message comes out in English), e.g. “fixed crash when the cart is empty”. Overrides the guessed type.'"
           :error="needsWords ? 'This change is too big for the model to read. Describe it in a few words and it is turned into a proper commit message.' : undefined"
         >
           <UInput
@@ -428,7 +426,7 @@ const capPercent = computed(() => Math.min(100, (analysis.value.relevantLines / 
             </template>
           </p>
 
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="grid gap-4 sm:grid-cols-3">
             <UFormField label="Type">
               <USelect
                 v-model="type"
@@ -442,13 +440,6 @@ const capPercent = computed(() => Math.min(100, (analysis.value.relevantLines / 
                 placeholder="none"
                 class="w-full"
                 :ui="{ base: 'font-mono' }"
-              />
-            </UFormField>
-            <UFormField label="Description language">
-              <USelect
-                v-model="language"
-                :items="languageItems"
-                class="w-full"
               />
             </UFormField>
             <UFormField label="Breaking change">
@@ -540,7 +531,7 @@ const capPercent = computed(() => Math.min(100, (analysis.value.relevantLines / 
           </p>
 
           <div>
-            <div class="mb-1 flex justify-between text-xs text-dimmed">
+            <div class="mb-1 flex flex-wrap justify-between gap-x-3 text-xs text-dimmed">
               <span>Changed lines the model reads</span>
               <span class="tabular-nums">{{ analysis.relevantLines.toLocaleString('en') }} / {{ MODEL_LINE_LIMIT }} lines · {{ analysis.relevant.length }} / {{ MODEL_FILE_LIMIT }} files</span>
             </div>

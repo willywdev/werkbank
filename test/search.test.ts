@@ -11,9 +11,9 @@ const tools: ToolDefinition[] = [
 ]
 
 const categories: ToolCategory[] = [
-  { id: 'generators', label: 'Generators', description: '', icon: '' },
-  { id: 'encoding', label: 'Encoding & Hashing', description: '', icon: '' },
-  { id: 'text', label: 'Text', description: '', icon: '' }
+  { id: 'generators', label: 'Generators', description: '', icon: '', accent: '#000000' },
+  { id: 'encoding', label: 'Encoding & Hashing', description: '', icon: '', accent: '#000000' },
+  { id: 'text', label: 'Text', description: '', icon: '', accent: '#000000' }
 ]
 
 describe('normalizeSearchText', () => {

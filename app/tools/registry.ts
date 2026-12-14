@@ -5,16 +5,19 @@ import type { ToolCategory, ToolDefinition } from './types'
  * the home page, search, routing and prerendering all read from this list.
  */
 
-/** Categories in the order they appear on the home page. */
+/**
+ * Categories in the order they appear on the home page. Each one has its own
+ * accent color and icon so it is easy to recognise and find again.
+ */
 export const categories: ToolCategory[] = [
-  { id: 'generators', label: 'Generators', description: 'Passwords, unique IDs and QR codes', icon: 'i-lucide-sparkles' },
-  { id: 'encoding', label: 'Encoding & Hashing', description: 'Hashes, Base64, URL encoding and JWTs', icon: 'i-lucide-binary' },
-  { id: 'development', label: 'Development', description: 'JSON, regex, diffs, colors and cron', icon: 'i-lucide-code' },
-  { id: 'text', label: 'Text', description: 'Counts, case conversion and line tools', icon: 'i-lucide-type' },
-  { id: 'time', label: 'Date & Time', description: 'Unix timestamps and date math', icon: 'i-lucide-calendar-clock' },
-  { id: 'calculators', label: 'Calculators & Converters', description: 'Units, percentages and VAT', icon: 'i-lucide-calculator' },
-  { id: 'files', label: 'File Converters', description: 'Images and data formats', icon: 'i-lucide-file-cog' },
-  { id: 'geo', label: 'Geo', description: 'Map coordinates and transformations', icon: 'i-lucide-map' }
+  { id: 'generators', label: 'Generators', description: 'Passwords, unique IDs and QR codes', icon: 'i-lucide-dices', accent: '#5eead4' },
+  { id: 'encoding', label: 'Encoding & Hashing', description: 'Hashes, Base64, URL encoding and JWTs', icon: 'i-lucide-binary', accent: '#a78bfa' },
+  { id: 'development', label: 'Development', description: 'JSON, regex, diffs, colors and cron', icon: 'i-lucide-code', accent: '#60a5fa' },
+  { id: 'text', label: 'Text', description: 'Counts, case conversion and line tools', icon: 'i-lucide-type', accent: '#f9a8d4' },
+  { id: 'time', label: 'Date & Time', description: 'Unix timestamps and date math', icon: 'i-lucide-calendar-clock', accent: '#fbbf24' },
+  { id: 'calculators', label: 'Calculators & Converters', description: 'Units, percentages and VAT', icon: 'i-lucide-calculator', accent: '#fb923c' },
+  { id: 'files', label: 'File Converters', description: 'Images and data formats', icon: 'i-lucide-file-cog', accent: '#a3e635' },
+  { id: 'geo', label: 'Geo', description: 'Map coordinates and transformations', icon: 'i-lucide-map', accent: '#f87171' }
 ]
 
 export const tools: ToolDefinition[] = [

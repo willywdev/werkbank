@@ -5,12 +5,15 @@ defineProps<{
   tool: ToolDefinition
   /** Shown above the name, e.g. the category in search results. */
   meta?: string
+  /** Category color for hover states. */
+  accent?: string
 }>()
 </script>
 
 <template>
   <NuxtLink
     :to="`/tools/${tool.id}`"
+    :style="accent ? { '--cat': accent } : undefined"
     class="brutal-card flex min-h-36 flex-col gap-3 p-5"
   >
     <span class="flex items-center justify-between gap-3">

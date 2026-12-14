@@ -59,8 +59,8 @@ python3 -m http.server --directory /tmp/site 8000   # http://localhost:8000/werk
 app/
   tools/registry.ts     list of categories and tools (single source of truth)
   tools/types.ts        types for tools and categories
-  pages/index.vue       home page: search and category overview
-  pages/categories/     page for each category with its tools
+  pages/index.vue       home page: search and categories; also serves
+                        /categories/<id>, where a category opens in place
   pages/tools/[id].vue  page for each tool, loads the tool component lazily
   components/tools/     one component per tool (UI only)
   components/geo/       Leaflet map, used by the two geo tools

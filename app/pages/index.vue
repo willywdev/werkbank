@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { categories, findCategory, tools, toolsInCategory } from '~/tools/registry'
+import { categories, findCategory, legacyCategories, tools, toolsInCategory } from '~/tools/registry'
 import { closestTools } from '~/utils/search'
 
 // The home page also answers /categories/<id>: an open category is part of
@@ -17,9 +17,15 @@ const router = useRouter()
 
 const routeId = () => typeof route.params.id === 'string' ? route.params.id : undefined
 
+// Links to categories that were renamed or split up lead to the closest current one.
+const legacy = legacyCategories.get(routeId() ?? '')
+if (legacy) {
+  await navigateTo(`/categories/${legacy}`, { replace: true, redirectCode: 301 })
+}
+
 // The open category lives in local state so the view can change in the same
 // frame as the animation starts; the URL follows right after.
-const activeId = ref(routeId())
+const activeId = ref(legacy ?? routeId())
 const active = computed(() => activeId.value ? findCategory(activeId.value) : undefined)
 
 if (activeId.value && !active.value) {

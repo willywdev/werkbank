@@ -6,7 +6,7 @@ import {
 } from '~/utils/commit'
 import { formatBytes } from '~/utils/file'
 import {
-  LLM_DOWNLOAD_BYTES, LLM_MODEL_ID, LLM_MODEL_NAME, llmBase, modelCached, modelUnsupportedReason,
+  BUILTIN_MODEL, builtinAvailable, builtinCached, gpuUnsupportedReason, importLargeModel, LARGE_MODEL, largeModelCached, llmBase, removeLargeModel,
   type CommitWorkerRequest, type CommitWorkerResponse
 } from '~/utils/llm'
 
@@ -102,31 +102,90 @@ function clearAll() {
 type ModelState = 'checking' | 'unsupported' | 'idle' | 'loading' | 'ready' | 'error'
 const modelState = ref<ModelState>('checking')
 const unsupportedReason = ref('')
-const cached = ref(false)
 const progress = ref({ loaded: 0, total: 0 })
 const aiHeader = ref<Header>()
 const aiError = ref('')
 const generating = ref(false)
 const streamed = ref('')
 
+/** The built-in model is small and only rewrites the user's words; the large one also reads the diff. */
+const choice = ref<'builtin' | 'large'>('builtin')
+const builtinOk = ref(false)
+const builtinInCache = ref(false)
+const largeInCache = ref(false)
+const importing = ref(false)
+const importProgress = ref({ done: 0, total: 0 })
+const importError = ref('')
+const activeModel = computed(() => choice.value === 'large' ? LARGE_MODEL : BUILTIN_MODEL)
+const readsDiffs = computed(() => choice.value === 'large')
+const cached = computed(() => choice.value === 'large' ? largeInCache.value : builtinInCache.value)
+/** The model has nothing to work with: no words, and it cannot (or may not) read the diff. */
+const modelNeedsWords = computed(() => needsWords.value || (!readsDiffs.value && !note.value))
+
 let worker: Worker | undefined
 let requestId = 0
 const base = computed(() => llmBase(useRuntimeConfig().app.baseURL))
 
 onMounted(async () => {
-  const reason = await modelUnsupportedReason(base.value)
+  const reason = await gpuUnsupportedReason()
   if (reason) {
     unsupportedReason.value = reason
     modelState.value = 'unsupported'
     return
   }
-  cached.value = await modelCached(base.value)
+  const [ok, inCache, large] = await Promise.all([builtinAvailable(base.value), builtinCached(base.value), largeModelCached(base.value)])
+  builtinOk.value = ok
+  builtinInCache.value = inCache
+  largeInCache.value = large
+  if (large || !ok) choice.value = 'large'
   modelState.value = 'idle'
 })
 onBeforeUnmount(() => worker?.terminate())
 
+/** Each worker holds one model; another model needs a fresh worker. */
+function choose(next: 'builtin' | 'large') {
+  if (next === choice.value || importing.value) return
+  worker?.terminate()
+  worker = undefined
+  generating.value = false
+  choice.value = next
+  importError.value = ''
+  if (modelState.value !== 'unsupported') modelState.value = 'idle'
+}
+
+async function importZip(list: FileList | null | undefined) {
+  const zip = list?.[0]
+  if (!zip) return
+  importing.value = true
+  importError.value = ''
+  try {
+    await importLargeModel(zip, base.value, (done, total) => {
+      importProgress.value = { done, total }
+    })
+    largeInCache.value = true
+  } catch (e) {
+    importError.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    importing.value = false
+  }
+}
+
+async function removeLarge() {
+  worker?.terminate()
+  worker = undefined
+  await removeLargeModel(base.value)
+  largeInCache.value = false
+  modelState.value = 'idle'
+}
+
 function send(message: CommitWorkerRequest) {
   worker!.postMessage(message)
+}
+
+/** Turns runtime errors into something a user can act on; the original stays readable for bug reports. */
+function friendly(message: string): string {
+  if (/OrtRun|webgpu|pipeline|GPU|buffer/i.test(message)) return `The graphics driver stopped the model (${message.slice(0, 120)}). Reload the page and try again; if it keeps failing, this device cannot run it and the rules take over.`
+  return message
 }
 
 function loadModel() {
@@ -139,8 +198,9 @@ function loadModel() {
       progress.value = { loaded: m.loaded, total: m.total }
     } else if (m.type === 'ready') {
       modelState.value = 'ready'
-      cached.value = true
-      if (hasInput.value && !needsWords.value) generate(false)
+      if (choice.value === 'large') largeInCache.value = true
+      else builtinInCache.value = true
+      if (hasInput.value && !modelNeedsWords.value) generate(false)
     } else if (m.type === 'token' && m.id === requestId) {
       streamed.value = m.text
     } else if (m.type === 'done' && m.id === requestId) {
@@ -152,9 +212,9 @@ function loadModel() {
       generating.value = false
       if (modelState.value === 'loading') {
         modelState.value = 'error'
-        unsupportedReason.value = m.message
+        unsupportedReason.value = friendly(m.message)
       } else if (m.id === requestId) {
-        aiError.value = m.message
+        aiError.value = friendly(m.message)
       }
     }
   }
@@ -162,13 +222,13 @@ function loadModel() {
     modelState.value = 'error'
     unsupportedReason.value = 'The model worker could not be started in this browser.'
   }
-  send({ type: 'load', model: LLM_MODEL_ID })
+  send({ type: 'load', model: activeModel.value.id })
 }
 
 function generate(sample: boolean) {
-  if (modelState.value !== 'ready' || needsWords.value || !hasInput.value) return
+  if (modelState.value !== 'ready' || modelNeedsWords.value || !hasInput.value) return
   const a = analysis.value
-  const useDraft = a.tooBig || tooLarge.value || !a.files.length
+  const useDraft = a.tooBig || tooLarge.value || !a.files.length || !readsDiffs.value
   const messages = useDraft ? buildDraftPrompt(a.files.length ? a : undefined, note.value) : buildDiffPrompt(a, note.value)
   requestId++
   aiError.value = ''
@@ -196,7 +256,7 @@ const message = computed(() => {
 })
 const checks = computed(() => checkHeader(headerText.value))
 const quoted = computed(() => `git commit ${message.value.split('\n\n').map(p => `-m '${p.replace(/'/g, `'\\''`)}'`).join(' ')}`)
-const source = computed(() => aiHeader.value ? `Written by ${LLM_MODEL_NAME} on your device` : 'Derived from the rules')
+const source = computed(() => aiHeader.value ? `Written by ${activeModel.value.name} on your device` : 'Derived from the rules')
 
 function onKeydown(event: KeyboardEvent) {
   if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') generate(false)
@@ -274,13 +334,13 @@ const capPercent = computed(() => Math.min(100, (analysis.value.relevantLines / 
 
         <UFormField
           label="In your own words"
-          :help="needsWords ? undefined : 'Optional. What and why, in any language (the message comes out in English), e.g. “fixed crash when the cart is empty”. Overrides the guessed type.'"
+          :help="needsWords ? undefined : 'What and why, in plain English, e.g. “fixed crash when the cart is empty”. The AI model turns it into a proper message; it also overrides the guessed type.'"
           :error="needsWords ? 'This change is too big for the model to read. Describe it in a few words and it is turned into a proper commit message.' : undefined"
         >
           <UInput
             v-model="words"
             class="w-full"
-            placeholder="login fehler behoben wenn passwort leer"
+            placeholder="fixed login error when the password is empty"
             :maxlength="600"
           />
         </UFormField>
@@ -304,67 +364,191 @@ const capPercent = computed(() => Math.min(100, (analysis.value.relevantLines / 
     </UCard>
 
     <!-- Model status: the download is large, so it only starts on request. -->
-    <div class="brutal-panel flex flex-wrap items-center gap-x-4 gap-y-3 p-4">
-      <UIcon
-        name="i-pixelarticons-cpu"
-        class="size-6 shrink-0"
-        :class="modelState === 'ready' ? 'text-primary' : 'text-muted'"
-      />
-      <div class="min-w-0 flex-1 text-sm">
-        <p class="font-display font-semibold tracking-wide text-highlighted">
-          {{ LLM_MODEL_NAME }} <span class="font-sans font-normal text-dimmed">· local AI model</span>
-        </p>
-        <p
-          v-if="modelState === 'checking'"
-          class="text-muted"
-        >
-          Checking whether this browser can run it…
-        </p>
-        <p
-          v-else-if="modelState === 'unsupported' || modelState === 'error'"
-          class="text-muted"
-        >
-          Rules only: {{ unsupportedReason }}
-        </p>
-        <p
-          v-else-if="modelState === 'idle'"
-          class="text-muted"
-        >
-          {{ cached ? 'Already in your browser cache, starts in a few seconds.' : `One-time download of ${formatBytes(LLM_DOWNLOAD_BYTES)} from this site, then cached. Runs on your GPU, nothing leaves the device.` }}
-        </p>
-        <p
-          v-else-if="modelState === 'loading'"
-          class="text-muted tabular-nums"
-        >
-          {{ progress.total && loadPercent < 100 ? `Downloading ${formatBytes(progress.loaded)} of ${formatBytes(progress.total)}` : 'Starting the model on the GPU…' }}
-        </p>
-        <p
-          v-else
-          class="text-muted"
-        >
-          Ready. The rules pick type and scope, the model writes the description.
-        </p>
-        <UProgress
-          v-if="modelState === 'loading'"
-          :model-value="progress.total && loadPercent < 100 ? loadPercent : null"
-          size="sm"
-          class="mt-2"
+    <div class="brutal-panel space-y-4 p-4">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+        <UIcon
+          name="i-pixelarticons-cpu"
+          class="size-6 shrink-0"
+          :class="modelState === 'ready' ? 'text-primary' : 'text-muted'"
+        />
+        <div class="min-w-0 flex-1 text-sm">
+          <p class="font-display font-semibold tracking-wide text-highlighted">
+            {{ activeModel.name }} <span class="font-sans font-normal text-dimmed">· local AI model</span>
+          </p>
+          <p
+            v-if="modelState === 'checking'"
+            class="text-muted"
+          >
+            Checking whether this browser can run it…
+          </p>
+          <p
+            v-else-if="modelState === 'unsupported' || modelState === 'error'"
+            class="text-muted break-words"
+          >
+            Rules only: {{ unsupportedReason }}
+          </p>
+          <p
+            v-else-if="modelState === 'idle' && choice === 'large' && !largeInCache"
+            class="text-muted"
+          >
+            Reads the diff as well as your words. Not served by this site: download the ZIP once, then add it here. It is checked file by file and kept in your browser.
+          </p>
+          <p
+            v-else-if="modelState === 'idle'"
+            class="text-muted"
+          >
+            {{ cached ? 'Already in your browser, starts in a few seconds.' : `One-time download of ${formatBytes(BUILTIN_MODEL.bytes)} from this site, then cached. Runs on your GPU, nothing leaves the device.` }}
+          </p>
+          <p
+            v-else-if="modelState === 'loading'"
+            class="text-muted tabular-nums"
+          >
+            {{ progress.total && loadPercent < 100 ? `Downloading ${formatBytes(progress.loaded)} of ${formatBytes(progress.total)}` : 'Starting the model on the GPU…' }}
+          </p>
+          <p
+            v-else
+            class="text-muted"
+          >
+            {{ readsDiffs ? 'Ready. The rules pick type and scope, the model writes the description.' : 'Ready. Describe the change in your own words and the model turns it into a commit message.' }}
+          </p>
+          <UProgress
+            v-if="modelState === 'loading'"
+            :model-value="progress.total && loadPercent < 100 ? loadPercent : null"
+            size="sm"
+            class="mt-2"
+          />
+        </div>
+        <UButton
+          v-if="modelState === 'idle' && cached"
+          icon="i-pixelarticons-play"
+          label="Start model"
+          @click="loadModel"
+        />
+        <UButton
+          v-else-if="modelState === 'idle' && choice === 'builtin'"
+          icon="i-pixelarticons-download"
+          label="Load model"
+          @click="loadModel"
+        />
+        <UButton
+          v-else-if="modelState === 'error'"
+          icon="i-pixelarticons-reload"
+          label="Try again"
+          color="neutral"
+          variant="outline"
+          @click="loadModel"
         />
       </div>
-      <UButton
-        v-if="modelState === 'idle'"
-        icon="i-pixelarticons-download"
-        :label="cached ? 'Start model' : 'Load model'"
-        @click="loadModel"
-      />
-      <UButton
-        v-else-if="modelState === 'error'"
-        icon="i-pixelarticons-reload"
-        label="Try again"
-        color="neutral"
-        variant="outline"
-        @click="loadModel"
-      />
+
+      <template v-if="modelState !== 'unsupported' && modelState !== 'checking'">
+        <div
+          class="flex flex-wrap gap-2"
+          role="radiogroup"
+          aria-label="AI model"
+        >
+          <UButton
+            v-if="builtinOk"
+            role="radio"
+            :aria-checked="choice === 'builtin'"
+            :variant="choice === 'builtin' ? 'solid' : 'outline'"
+            color="neutral"
+            size="sm"
+            :disabled="modelState === 'loading' || importing"
+            :label="`${BUILTIN_MODEL.name} · ${formatBytes(BUILTIN_MODEL.bytes)} · your words`"
+            @click="choose('builtin')"
+          />
+          <UButton
+            role="radio"
+            :aria-checked="choice === 'large'"
+            :variant="choice === 'large' ? 'solid' : 'outline'"
+            color="neutral"
+            size="sm"
+            :disabled="modelState === 'loading' || importing"
+            :label="`${LARGE_MODEL.name} · ${formatBytes(LARGE_MODEL.bytes)} · reads the diff`"
+            @click="choose('large')"
+          />
+        </div>
+
+        <div
+          v-if="choice === 'large' && !largeInCache"
+          class="grid gap-3 text-sm sm:grid-cols-2"
+        >
+          <div class="space-y-2">
+            <p class="text-muted">
+              <span class="keycap">1</span> Download the model ({{ formatBytes(LARGE_MODEL.zipBytes) }}) from GitHub. Leave the ZIP as it is.
+            </p>
+            <UButton
+              :to="LARGE_MODEL.zipUrl"
+              target="_blank"
+              rel="noopener"
+              icon="i-pixelarticons-download"
+              label="Download ZIP"
+              color="neutral"
+              variant="outline"
+              size="sm"
+            />
+          </div>
+          <div class="space-y-2">
+            <p class="text-muted">
+              <span class="keycap">2</span> Choose the downloaded file. Checking it takes a minute.
+            </p>
+            <label class="inline-block">
+              <input
+                type="file"
+                accept=".zip,application/zip"
+                class="peer sr-only"
+                :disabled="importing"
+                @change="importZip(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''"
+              >
+              <span
+                class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-default px-2.5 py-1.5 text-xs font-medium text-default hover:bg-elevated peer-focus-visible:ring-2 peer-focus-visible:ring-primary"
+                :class="importing ? 'pointer-events-none opacity-60' : ''"
+              >
+                <UIcon
+                  name="i-pixelarticons-upload"
+                  class="size-4"
+                />
+                {{ importing ? 'Checking…' : 'Choose ZIP' }}
+              </span>
+            </label>
+          </div>
+          <div
+            v-if="importing"
+            class="sm:col-span-2"
+          >
+            <p class="text-muted tabular-nums">
+              Checking {{ formatBytes(importProgress.done) }} of {{ formatBytes(importProgress.total) }}
+            </p>
+            <UProgress
+              :model-value="importProgress.total ? Math.round(importProgress.done / importProgress.total * 100) : null"
+              size="sm"
+              class="mt-2"
+            />
+          </div>
+          <UAlert
+            v-if="importError"
+            class="sm:col-span-2"
+            color="warning"
+            variant="subtle"
+            icon="i-pixelarticons-warning-box"
+            :description="importError"
+          />
+        </div>
+        <p
+          v-else-if="choice === 'large'"
+          class="text-xs text-dimmed"
+        >
+          Stored in this browser.
+          <button
+            type="button"
+            class="underline hover:text-default"
+            @click="removeLarge"
+          >
+            Remove it
+          </button>
+          to free {{ formatBytes(LARGE_MODEL.bytes) }}.
+        </p>
+      </template>
     </div>
 
     <template v-if="hasInput || tooLarge">
@@ -388,7 +572,7 @@ const capPercent = computed(() => Math.min(100, (analysis.value.relevantLines / 
                   <UButton
                     icon="i-pixelarticons-sparkles"
                     :label="aiHeader ? 'Write again' : 'Write with AI'"
-                    :disabled="needsWords"
+                    :disabled="modelNeedsWords"
                     @click="generate(false)"
                   />
                   <UButton
@@ -397,7 +581,7 @@ const capPercent = computed(() => Math.min(100, (analysis.value.relevantLines / 
                     label="Other wording"
                     color="neutral"
                     variant="outline"
-                    :disabled="needsWords"
+                    :disabled="modelNeedsWords"
                     @click="generate(true)"
                   />
                 </template>
@@ -423,6 +607,8 @@ const capPercent = computed(() => Math.min(100, (analysis.value.relevantLines / 
           <p class="-mt-3 text-xs text-dimmed">
             {{ source }}<template v-if="aiError">
               · {{ aiError }}
+            </template><template v-else-if="modelState === 'ready' && modelNeedsWords && !needsWords">
+              · Describe the change in your own words above and the model rewrites it.
             </template>
           </p>
 

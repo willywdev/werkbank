@@ -9,7 +9,7 @@ export interface LlmModel {
 }
 
 /** Served from /llm/ by modules/llm-assets.ts. */
-export const BUILTIN_MODEL: LlmModel = { id: 'qwen2.5-coder-0.5b-instruct', name: 'Qwen2.5-Coder 0.5B', bytes: 555_000_000 }
+export const BUILTIN_MODEL: LlmModel = { id: 'lfm2-350m', name: 'LFM2 350M', bytes: 258_000_000 }
 
 /**
  * Larger model the user downloads as a ZIP from the GitHub release (published

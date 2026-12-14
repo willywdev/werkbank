@@ -210,6 +210,7 @@ describe('output', () => {
     expect(formatHeader(headerFromModel('feat: Added clamping of boxes.', rules)!)).toBe('feat(redact): add clamping of boxes')
     expect(formatHeader(headerFromModel('```\nfix(x): keep boxes on the page\n```', rules)!)).toBe('fix(redact): keep boxes on the page')
     expect(formatHeader(headerFromModel('Commit message: "Keep boxes on the page"', rules)!)).toBe('fix(redact): keep boxes on the page')
+    expect(formatHeader(headerFromModel('feat add dark mode toggle', rules)!)).toBe('feat(redact): add dark mode toggle')
     // Sure rules keep their type.
     expect(headerFromModel('feat: x y z', { ...rules, confident: true })!.type).toBe('fix')
     expect(headerFromModel('', rules)).toBeUndefined()

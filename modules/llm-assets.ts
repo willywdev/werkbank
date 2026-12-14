@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { defineNuxtModule } from '@nuxt/kit'
@@ -9,24 +9,29 @@ import { defineNuxtModule } from '@nuxt/kit'
  * under /llm/, so the browser never talks to Hugging Face or a CDN:
  *
  * - the WebGPU (JSEP) build of the ONNX runtime that transformers.js loads, and
- * - Qwen2.5-Coder-0.5B-Instruct (4-bit, about 555 MB), downloaded once at
- *   build time from a pinned commit and checked against its SHA-256.
+ * - LFM2-350M (4-bit, about 258 MB), downloaded once at build time from a
+ *   pinned commit and checked against its SHA-256 hashes.
  *
- * The model file is served in parts of 64 MiB, because static hosts handle
+ * The large model files are served in parts of 64 MiB, because static hosts handle
  * many small files better than one huge one; the worker joins them again.
  * A local build without network continues without the model and the tool
  * falls back to its rules. On CI a failed download fails the build.
  */
-export const LLM_MODEL_ID = 'qwen2.5-coder-0.5b-instruct'
-const REPO = 'onnx-community/Qwen2.5-Coder-0.5B-Instruct'
-const REVISION = '604bb1988ff789d5024d589c63cf9ae81c0c8ab5'
-const MODEL_FILE = 'onnx/model_q4f16.onnx'
-const MODEL_SHA256 = '60c076ac0d3910881fe0cad75997e803459a5f71bb74bcbcd82407ef83db7ba0'
+export const LLM_MODEL_ID = 'lfm2-350m'
+const REPO = 'onnx-community/LFM2-350M-ONNX'
+const REVISION = 'ecc51d35a7edbc8f9ef6d23b59a5f036dcfc7ee8'
+/** Served in parts; the worker joins them. */
+const LARGE_FILES: Record<string, string> = {
+  'onnx/model_q4f16.onnx': '3227fd58d43811630dd918b58d25ff8c5ef3d16b13e7efc5496205079990a82c',
+  'onnx/model_q4f16.onnx_data': '16297d38c1b93159495c978142baa2542cda873537392235573360238eb0aeb1'
+}
 const SMALL_FILES: Record<string, string> = {
-  'config.json': '0cc602159ab086bffa8500296b95f067dfc6b690863f7393b3ac5c82137c059b',
-  'generation_config.json': '519a8db66fcfd0d18731eb75169ff8393a6f9c479fd50142fb5ee2580bb9ae64',
-  'tokenizer.json': '9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa',
-  'tokenizer_config.json': '6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430'
+  'config.json': '5828fb2f22d478d13f68bb609baee33f4584993e47dbf0c0acbd0d4aacf8df42',
+  'generation_config.json': '1be9f5bf1f044d6ce4ec91376c2bc14337078e1260a0ba56ff507c0c25ef1902',
+  'tokenizer.json': 'bec04fe03d27dbcb6276b46e7d2325433323a8132a2f0404ea6bbf98250a9211',
+  'tokenizer_config.json': '1635881015705807ba0fb6510d77a42e53fc041f4de12bb801f1685a62b7220d',
+  // The model's license asks for a copy with every redistribution.
+  'LICENSE': '55a61add48383d18363d9c80355acc747a1b0fb2bdb527964ce0583bb54b689d'
 }
 const PART_BYTES = 64 * 1024 * 1024
 const ORT_FILES = ['ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.jsep.wasm']
@@ -37,21 +42,22 @@ async function download(url: string): Promise<Response> {
   return response
 }
 
-/** Streams the model into parts while hashing it; nothing is kept unless the hash matches. */
-async function downloadModel(dir: string): Promise<void> {
-  const manifestPath = join(dir, `${MODEL_FILE}.parts.json`)
-  if (existsSync(manifestPath) && JSON.parse(readFileSync(manifestPath, 'utf8')).sha256 === MODEL_SHA256) return
-  const tmp = join(dir, 'onnx.tmp')
+/** Streams a file into parts while hashing it; nothing is kept unless the hash matches. */
+async function downloadInParts(dir: string, file: string, expected: string): Promise<void> {
+  const name = file.split('/').pop()!
+  const target = join(dir, dirname(file))
+  const manifestPath = join(target, `${name}.parts.json`)
+  if (existsSync(manifestPath) && JSON.parse(readFileSync(manifestPath, 'utf8')).sha256 === expected) return
+  const tmp = join(dir, 'parts.tmp')
   rmSync(tmp, { recursive: true, force: true })
   mkdirSync(tmp, { recursive: true })
-  const response = await download(`https://huggingface.co/${REPO}/resolve/${REVISION}/${MODEL_FILE}`)
+  const response = await download(`https://huggingface.co/${REPO}/resolve/${REVISION}/${file}`)
   const hash = createHash('sha256')
   const parts: string[] = []
   let size = 0
   let partSize = PART_BYTES
   let out: ReturnType<typeof createWriteStream> | undefined
   const close = () => new Promise<void>((done, fail) => out ? out.end((e?: Error | null) => e ? fail(e) : done()) : done())
-  const base = MODEL_FILE.split('/').pop()!
   for await (const chunk of response.body as unknown as AsyncIterable<Uint8Array>) {
     hash.update(chunk)
     size += chunk.length
@@ -59,9 +65,9 @@ async function downloadModel(dir: string): Promise<void> {
     while (offset < chunk.length) {
       if (partSize >= PART_BYTES) {
         await close()
-        const name = `${base}.${String(parts.length).padStart(3, '0')}`
-        parts.push(name)
-        out = createWriteStream(join(tmp, name))
+        const part = `${name}.${String(parts.length).padStart(3, '0')}`
+        parts.push(part)
+        out = createWriteStream(join(tmp, part))
         partSize = 0
       }
       const piece = chunk.subarray(offset, offset + PART_BYTES - partSize)
@@ -72,10 +78,12 @@ async function downloadModel(dir: string): Promise<void> {
   }
   await close()
   const sha256 = hash.digest('hex')
-  if (sha256 !== MODEL_SHA256) throw new Error(`${MODEL_FILE}: SHA-256 ${sha256} does not match the pinned ${MODEL_SHA256}`)
-  writeFileSync(join(tmp, `${base}.parts.json`), JSON.stringify({ size, sha256, parts }))
-  rmSync(join(dir, 'onnx'), { recursive: true, force: true })
-  renameSync(tmp, join(dir, 'onnx'))
+  if (sha256 !== expected) throw new Error(`${file}: SHA-256 ${sha256} does not match the pinned ${expected}`)
+  mkdirSync(target, { recursive: true })
+  for (const part of parts) renameSync(join(tmp, part), join(target, part))
+  // The manifest last: it marks the file as complete.
+  writeFileSync(manifestPath, JSON.stringify({ size, sha256, parts }))
+  rmSync(tmp, { recursive: true, force: true })
 }
 
 async function ensureModel(dir: string): Promise<void> {
@@ -87,7 +95,7 @@ async function ensureModel(dir: string): Promise<void> {
     if (sha256 !== expected) throw new Error(`${file}: SHA-256 ${sha256} does not match the pinned ${expected}`)
     writeFileSync(join(dir, file), body)
   }
-  await downloadModel(dir)
+  for (const [file, expected] of Object.entries(LARGE_FILES)) await downloadInParts(dir, file, expected)
 }
 
 export default defineNuxtModule({
@@ -96,6 +104,7 @@ export default defineNuxtModule({
     // Not inside buildDir: Nuxt empties that before a production build.
     const outDir = resolve(nuxt.options.rootDir, 'node_modules', '.cache', 'werkbank-llm')
     const ortDir = join(outDir, 'ort')
+    rmSync(ortDir, { recursive: true, force: true })
     mkdirSync(ortDir, { recursive: true })
 
     // The runtime version transformers.js was built against, not the one the background remover uses.
@@ -110,11 +119,14 @@ export default defineNuxtModule({
 
     if (nuxt.options._prepare) return
     nuxt.hook('build:before', async () => {
-      const dir = join(outDir, 'models', LLM_MODEL_ID)
+      const models = join(outDir, 'models')
+      const dir = join(models, LLM_MODEL_ID)
+      // A model the site used before stays out of the build.
+      if (existsSync(models)) for (const old of readdirSync(models)) if (old !== LLM_MODEL_ID) rmSync(join(models, old), { recursive: true, force: true })
       try {
         await ensureModel(dir)
       } catch (error) {
-        rmSync(join(dir, 'onnx.tmp'), { recursive: true, force: true })
+        rmSync(join(dir, 'parts.tmp'), { recursive: true, force: true })
         if (process.env.CI) throw error
         console.warn(`[llm-assets] The commit message model was not downloaded, the tool will use its rules only: ${error instanceof Error ? error.message : error}`)
       }

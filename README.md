@@ -39,9 +39,12 @@ The site sets a strict CSP via `<meta>` tag (see `modules/csp`). The only
 external requests are OpenStreetMap tiles on the map pages. Heavy assets (OCR
 data, the pdf.js fonts, the background removal model) are served from the site
 itself and only loaded by the tools that need them. The language model of the
-commit message tool (about 555 MB) is downloaded once per build from a pinned
-Hugging Face commit, checked against its SHA-256 and served in 64 MiB parts
-(see `modules/llm-assets.ts`); browsers only fetch it after a click. Security issues:
+commit message tool (about 258 MB) is downloaded once per build from a pinned
+Hugging Face commit, checked against its SHA-256 hashes and served in 64 MiB
+parts (see `modules/llm-assets.ts`); browsers only fetch it after a click. The
+optional larger model is not part of the site: `.github/workflows/model-release.yml`
+publishes it as a ZIP on a GitHub release, and the page checks each file of a
+dropped ZIP against the hashes in `app/utils/llm.ts`. Security issues:
 see [SECURITY.md](SECURITY.md).
 
 ## Credits
@@ -56,6 +59,9 @@ see [SECURITY.md](SECURITY.md).
   [U²-Net](https://github.com/xuebinqin/U-2-Net) (Apache 2.0), run with
   [ONNX Runtime Web](https://onnxruntime.ai/) (MIT).
 - The commit message generator runs
-  [Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct)
-  (Apache 2.0) with [Transformers.js](https://github.com/huggingface/transformers.js)
+  [LFM2-350M](https://huggingface.co/LiquidAI/LFM2-350M) by Liquid AI
+  ([LFM Open License v1.0](https://huggingface.co/LiquidAI/LFM2-350M/blob/main/LICENSE),
+  a copy is served next to the model) and, optionally,
+  [Qwen2.5-Coder-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct)
+  (Apache 2.0), both with [Transformers.js](https://github.com/huggingface/transformers.js)
   (Apache 2.0).

@@ -5,6 +5,18 @@ const post = (message: CommitWorkerResponse) => self.postMessage(message)
 
 let loaded: Promise<{ tokenizer: PreTrainedTokenizer, model: PreTrainedModel }> | undefined
 const stopping = new InterruptableStoppingCriteria()
+// Bytes loaded and expected per model file; the page shows the sum.
+const downloads = new Map<string, { loaded: number, total: number }>()
+function report(url: string, loaded: number, total: number) {
+  downloads.set(url, { loaded, total })
+  let sum = 0
+  let all = 0
+  for (const d of downloads.values()) {
+    sum += d.loaded
+    all += d.total
+  }
+  post({ type: 'progress', loaded: sum, total: all })
+}
 
 /**
  * The model is served in parts (see modules/llm-assets.ts); this joins them
@@ -18,6 +30,7 @@ async function joinedModel(url: string): Promise<Response> {
   const dir = url.slice(0, url.lastIndexOf('/') + 1)
   let index = 0
   let loaded = 0
+  report(url, 0, size)
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
   const body = new ReadableStream<Uint8Array>({
     async pull(controller) {
@@ -31,7 +44,7 @@ async function joinedModel(url: string): Promise<Response> {
         const { done, value } = await reader.read()
         if (!done) {
           loaded += value.byteLength
-          post({ type: 'progress', loaded, total: size })
+          report(url, loaded, size)
           return controller.enqueue(value)
         }
         reader = undefined
@@ -49,7 +62,7 @@ function load(base: string, model: string) {
   env.backends.onnx.wasm!.wasmPaths = { mjs: `${base}ort/ort-wasm-simd-threaded.jsep.mjs`, wasm: `${base}ort/ort-wasm-simd-threaded.jsep.wasm` }
   env.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input instanceof Request ? input.url : input)
-    return url.endsWith('.onnx') ? joinedModel(url) : fetch(input, init)
+    return /\.onnx(_data)?$/.test(url) ? joinedModel(url) : fetch(input, init)
   }
   return Promise.all([
     AutoTokenizer.from_pretrained(model),

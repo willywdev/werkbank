@@ -6,9 +6,6 @@ name: Publish optional model
 # list in app/utils/llm.ts. The model is not part of the Pages site.
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-mq2d8n]
-    paths: [.github/workflows/model-release.yml]
 
 permissions: {}
 

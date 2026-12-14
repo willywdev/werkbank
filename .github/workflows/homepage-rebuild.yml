@@ -1,0 +1,25 @@
+name: Rebuild homepage
+
+# Triggers a Vercel rebuild of willyw.dev so the tool count there stays current.
+on:
+  push:
+    branches: [main]
+    paths: [app/tools/registry.ts]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    name: Trigger Vercel deploy hook
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::VERCEL_DEPLOY_HOOK is not set, skipping"
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null

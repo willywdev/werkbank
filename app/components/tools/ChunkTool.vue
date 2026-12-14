@@ -82,7 +82,7 @@ const MAX_SHOWN = 200
       v-if="result.error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Cannot split"
       :description="result.error"
     />
@@ -100,7 +100,7 @@ const MAX_SHOWN = 200
               label="Copy JSON"
             />
             <UButton
-              icon="i-lucide-download"
+              icon="i-pixelarticons-download"
               label="Download JSON"
               color="neutral"
               variant="outline"

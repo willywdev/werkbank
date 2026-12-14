@@ -11,10 +11,10 @@ const MAX_BYTES = 200 * 1024 * 1024
 
 const mode = ref<'merge' | 'split' | 'rotate' | 'text'>('merge')
 const tabs: TabsItem[] = [
-  { label: 'Merge', value: 'merge', icon: 'i-lucide-combine' },
-  { label: 'Split & extract', value: 'split', icon: 'i-lucide-split' },
-  { label: 'Rotate', value: 'rotate', icon: 'i-lucide-rotate-cw' },
-  { label: 'Text', value: 'text', icon: 'i-lucide-text-cursor' }
+  { label: 'Merge', value: 'merge', icon: 'i-pixelarticons-git-merge' },
+  { label: 'Split & extract', value: 'split', icon: 'i-pixelarticons-ungroup' },
+  { label: 'Rotate', value: 'rotate', icon: 'i-pixelarticons-redo' },
+  { label: 'Text', value: 'text', icon: 'i-pixelarticons-text-cursor' }
 ]
 
 const error = ref('')
@@ -148,7 +148,7 @@ const extract = () => run(async () => {
       <div class="space-y-4">
         <UButton
           as="label"
-          icon="i-lucide-file-plus"
+          icon="i-pixelarticons-file-plus"
           color="neutral"
           variant="outline"
         >
@@ -173,7 +173,7 @@ const extract = () => run(async () => {
             <span class="truncate text-sm">{{ i + 1 }}. {{ file.name }} <span class="text-dimmed">({{ formatBytes(file.size) }})</span></span>
             <span class="flex shrink-0">
               <UButton
-                icon="i-lucide-arrow-up"
+                icon="i-pixelarticons-arrow-up"
                 color="neutral"
                 variant="ghost"
                 size="xs"
@@ -182,7 +182,7 @@ const extract = () => run(async () => {
                 @click="move(i, -1)"
               />
               <UButton
-                icon="i-lucide-arrow-down"
+                icon="i-pixelarticons-arrow-down"
                 color="neutral"
                 variant="ghost"
                 size="xs"
@@ -191,7 +191,7 @@ const extract = () => run(async () => {
                 @click="move(i, 1)"
               />
               <UButton
-                icon="i-lucide-x"
+                icon="i-pixelarticons-close"
                 color="neutral"
                 variant="ghost"
                 size="xs"
@@ -202,7 +202,7 @@ const extract = () => run(async () => {
           </li>
         </ol>
         <UButton
-          icon="i-lucide-combine"
+          icon="i-pixelarticons-git-merge"
           label="Merge and download"
           :disabled="mergeFiles.length < 2"
           :loading="busy"
@@ -252,7 +252,7 @@ const extract = () => run(async () => {
               </UFormField>
             </div>
             <UButton
-              icon="i-lucide-download"
+              icon="i-pixelarticons-download"
               label="Extract and download"
               :loading="busy"
               @click="split"
@@ -279,7 +279,7 @@ const extract = () => run(async () => {
               </UFormField>
             </div>
             <UButton
-              icon="i-lucide-download"
+              icon="i-pixelarticons-download"
               label="Rotate and download"
               :loading="busy"
               @click="rotate"
@@ -288,7 +288,7 @@ const extract = () => run(async () => {
 
           <template v-else-if="pageCount && mode === 'text'">
             <UButton
-              icon="i-lucide-text-cursor"
+              icon="i-pixelarticons-text-cursor"
               label="Extract text"
               :loading="busy"
               @click="extract"
@@ -342,7 +342,7 @@ const extract = () => run(async () => {
       v-if="error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Something went wrong"
       :description="error"
     />

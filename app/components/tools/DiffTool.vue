@@ -9,8 +9,8 @@ const ignoreCase = ref(false)
 
 const view = ref<'lines' | 'words'>('lines')
 const views: TabsItem[] = [
-  { label: 'Lines', value: 'lines', icon: 'i-lucide-list' },
-  { label: 'Words', value: 'words', icon: 'i-lucide-text' }
+  { label: 'Lines', value: 'lines', icon: 'i-pixelarticons-list' },
+  { label: 'Words', value: 'words', icon: 'i-pixelarticons-text-align-left' }
 ]
 
 const result = computed(() => {
@@ -86,7 +86,7 @@ const marker = { equal: ' ', insert: '+', delete: '−' } as const
       v-if="result.error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Cannot compare"
       :description="result.error"
     />

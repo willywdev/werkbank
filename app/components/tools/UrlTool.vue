@@ -141,7 +141,7 @@ const columns: TableColumn<QueryParam>[] = [
           v-if="parsed?.error"
           color="error"
           variant="subtle"
-          icon="i-lucide-circle-alert"
+          icon="i-pixelarticons-alert"
           title="Cannot parse the URL"
           :description="parsed.error"
         />

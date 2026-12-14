@@ -125,7 +125,7 @@ onBeforeUnmount(() => window.removeEventListener('paste', onPaste))
       v-if="error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Recognition failed"
       :description="error"
     />
@@ -168,7 +168,7 @@ onBeforeUnmount(() => window.removeEventListener('paste', onPaste))
       v-else-if="preview && !busy && !error && confidence !== undefined"
       color="warning"
       variant="subtle"
-      icon="i-lucide-scan-text"
+      icon="i-pixelarticons-ai-scan"
       title="No text found in this image"
     />
   </div>

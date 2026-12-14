@@ -118,7 +118,7 @@ const operationResult = computed(() => {
       v-if="parsed.error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Invalid number"
       :description="parsed.error"
     />

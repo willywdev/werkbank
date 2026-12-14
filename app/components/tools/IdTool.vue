@@ -110,7 +110,7 @@ const inspection = computed(() => {
           v-if="error"
           color="error"
           variant="subtle"
-          icon="i-lucide-circle-alert"
+          icon="i-pixelarticons-alert"
           title="Cannot generate"
           :description="error"
         />
@@ -130,7 +130,7 @@ const inspection = computed(() => {
             :label="count > 1 ? 'Copy all' : 'Copy'"
           />
           <UButton
-            icon="i-lucide-refresh-cw"
+            icon="i-pixelarticons-reload"
             label="Regenerate"
             color="neutral"
             variant="outline"
@@ -160,7 +160,7 @@ const inspection = computed(() => {
           v-if="inspection?.error"
           color="error"
           variant="subtle"
-          icon="i-lucide-circle-alert"
+          icon="i-pixelarticons-alert"
           title="Invalid ID"
           :description="inspection.error"
         />

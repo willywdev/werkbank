@@ -168,7 +168,7 @@ const vat = computed(() => {
           v-if="vat && 'error' in vat"
           color="error"
           variant="subtle"
-          icon="i-lucide-circle-alert"
+          icon="i-pixelarticons-alert"
           :title="vat.error"
         />
         <div

@@ -81,7 +81,7 @@ function useAsInput(id: string, value: string) {
       v-if="result && 'error' in result"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       :title="result.error"
     />
     <div
@@ -107,7 +107,7 @@ function useAsInput(id: string, value: string) {
           text="Use as input"
         >
           <UButton
-            icon="i-lucide-arrow-up-to-line"
+            icon="i-pixelarticons-arrow-bar-up"
             color="neutral"
             variant="ghost"
             size="sm"

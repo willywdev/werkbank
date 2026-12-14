@@ -6,8 +6,8 @@ import { inferSchema, validateJson, type SchemaError } from '~/utils/schema'
 // Input stays in memory only and is never stored.
 const mode = ref<'generate' | 'validate'>('generate')
 const tabs: TabsItem[] = [
-  { label: 'Generate schema', value: 'generate', icon: 'i-lucide-wand' },
-  { label: 'Validate', value: 'validate', icon: 'i-lucide-check-check' }
+  { label: 'Generate schema', value: 'generate', icon: 'i-pixelarticons-wand' },
+  { label: 'Validate', value: 'validate', icon: 'i-pixelarticons-check-double' }
 ]
 
 const example = ref('')
@@ -93,7 +93,7 @@ const validation = computed<{ error?: string, errors?: SchemaError[] }>(() => {
         v-if="generated.error"
         color="error"
         variant="subtle"
-        icon="i-lucide-circle-alert"
+        icon="i-pixelarticons-alert"
         title="Invalid JSON"
         :description="generated.error"
       />
@@ -106,7 +106,7 @@ const validation = computed<{ error?: string, errors?: SchemaError[] }>(() => {
             <div class="flex gap-2">
               <CopyButton :value="generated.schema" />
               <UButton
-                icon="i-lucide-check-check"
+                icon="i-pixelarticons-check-double"
                 label="Validate with it"
                 color="neutral"
                 variant="outline"
@@ -145,7 +145,7 @@ const validation = computed<{ error?: string, errors?: SchemaError[] }>(() => {
         v-if="validation.error"
         color="error"
         variant="subtle"
-        icon="i-lucide-circle-alert"
+        icon="i-pixelarticons-alert"
         title="Cannot validate"
         :description="validation.error"
       />
@@ -153,7 +153,7 @@ const validation = computed<{ error?: string, errors?: SchemaError[] }>(() => {
         v-else-if="validation.errors && !validation.errors.length"
         color="success"
         variant="subtle"
-        icon="i-lucide-circle-check"
+        icon="i-pixelarticons-checkbox-on"
         title="Valid"
         description="The data matches the schema."
       />

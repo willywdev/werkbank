@@ -10,8 +10,8 @@ import { EFF_WORDS } from '~/utils/wordlist-eff'
 // Results live in memory only; nothing is written to localStorage.
 const mode = ref<'password' | 'passphrase'>('password')
 const tabs: TabsItem[] = [
-  { label: 'Password', value: 'password', icon: 'i-lucide-key-round' },
-  { label: 'Passphrase', value: 'passphrase', icon: 'i-lucide-text-cursor-input' }
+  { label: 'Password', value: 'password', icon: 'i-pixelarticons-key' },
+  { label: 'Passphrase', value: 'passphrase', icon: 'i-pixelarticons-text-cursor-input' }
 ]
 
 const length = ref(20)
@@ -139,7 +139,7 @@ onMounted(() => {
       v-if="error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Cannot generate"
       :description="error"
     />
@@ -158,7 +158,7 @@ onMounted(() => {
         <div class="flex flex-wrap items-center gap-2">
           <CopyButton :value="result" />
           <UButton
-            icon="i-lucide-refresh-cw"
+            icon="i-pixelarticons-reload"
             label="Regenerate"
             color="neutral"
             variant="outline"

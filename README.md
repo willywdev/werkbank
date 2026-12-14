@@ -26,8 +26,9 @@ pnpm generate   # static build to .output/public
 - an entry in `app/tools/registry.ts`
 
 Route, search and prerendering pick it up from the registry. Write icon names
-as full string literals (`'i-lucide-wrench'`), otherwise the build won't
-bundle them.
+as full string literals (`'i-pixelarticons-tools'`), otherwise the build won't
+bundle them. Icons come from [Pixelarticons](https://pixelarticons.com) and are
+drawn on a 12-pixel grid: use them at 12, 24 or 36 px so they stay sharp.
 
 ## Deployment
 
@@ -42,5 +43,7 @@ see [SECURITY.md](SECURITY.md).
 
 - Passphrases use the [EFF Large Wordlist](https://www.eff.org/dice)
   ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).
+- Icons: [Pixelarticons](https://github.com/halfmage/pixelarticons) by
+  Gerrit Halfmann ([MIT](https://github.com/halfmage/pixelarticons/blob/master/LICENSE)).
 - Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright)
   contributors.

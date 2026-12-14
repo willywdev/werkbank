@@ -129,7 +129,7 @@ const directionItems = [
           v-if="difference && 'error' in difference"
           color="error"
           variant="subtle"
-          icon="i-lucide-circle-alert"
+          icon="i-pixelarticons-alert"
           :title="difference.error"
         />
         <template v-else-if="difference">
@@ -197,7 +197,7 @@ const directionItems = [
           v-if="added && 'error' in added"
           color="error"
           variant="subtle"
-          icon="i-lucide-circle-alert"
+          icon="i-pixelarticons-alert"
           :title="added.error"
         />
         <div
@@ -261,7 +261,7 @@ const directionItems = [
             v-if="'error' in weekRange!"
             color="warning"
             variant="subtle"
-            icon="i-lucide-triangle-alert"
+            icon="i-pixelarticons-warning-box"
             :title="weekRange.error"
           />
           <p v-else-if="weekRange">

@@ -65,7 +65,7 @@ function download(format: GeoFormat) {
       v-if="error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Cannot read the file"
       :description="error"
     />
@@ -84,7 +84,7 @@ function download(format: GeoFormat) {
             <UButton
               v-for="f in FORMATS"
               :key="f.id"
-              icon="i-lucide-download"
+              icon="i-pixelarticons-download"
               :label="f.label"
               color="neutral"
               variant="outline"

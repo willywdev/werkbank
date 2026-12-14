@@ -6,8 +6,8 @@ import {
 
 const mode = ref<'text' | 'wifi'>('text')
 const modeItems = [
-  { label: 'Text or URL', icon: 'i-lucide-link', value: 'text' },
-  { label: 'Wi-Fi', icon: 'i-lucide-wifi', value: 'wifi' }
+  { label: 'Text or URL', icon: 'i-pixelarticons-link', value: 'text' },
+  { label: 'Wi-Fi', icon: 'i-pixelarticons-wifi', value: 'wifi' }
 ]
 
 const text = ref('https://example.org')
@@ -69,7 +69,7 @@ function downloadPng() {
   canvas.width = canvas.height = pngSize(matrix, style.margin, pngScale.value)
   const ctx = canvas.getContext('2d')
   if (!ctx) {
-    toast.add({ title: 'Could not create the PNG', color: 'error', icon: 'i-lucide-circle-alert' })
+    toast.add({ title: 'Could not create the PNG', color: 'error', icon: 'i-pixelarticons-alert' })
     return
   }
   drawQr(ctx, matrix, style, pngScale.value)
@@ -139,7 +139,7 @@ function downloadPng() {
                     color="neutral"
                     variant="link"
                     size="sm"
-                    :icon="showPassword ? 'i-lucide-eye-off' : 'i-lucide-eye'"
+                    :icon="showPassword ? 'i-pixelarticons-eye-off' : 'i-pixelarticons-eye'"
                     :aria-label="showPassword ? 'Hide password' : 'Show password'"
                     :aria-pressed="showPassword"
                     @click="showPassword = !showPassword"
@@ -188,7 +188,7 @@ function downloadPng() {
                 <UButton
                   color="neutral"
                   variant="outline"
-                  icon="i-lucide-pipette"
+                  icon="i-pixelarticons-pipette"
                   :aria-label="`Pick the ${field.label.toLowerCase()} colour`"
                 />
                 <template #content>
@@ -215,7 +215,7 @@ function downloadPng() {
           v-if="'error' in qr"
           color="error"
           variant="subtle"
-          icon="i-lucide-circle-alert"
+          icon="i-pixelarticons-alert"
           :title="qr.error"
         />
         <template v-else>
@@ -232,7 +232,7 @@ function downloadPng() {
             :key="warning"
             color="warning"
             variant="subtle"
-            icon="i-lucide-triangle-alert"
+            icon="i-pixelarticons-warning-box"
             :description="warning"
           />
           <UFormField :label="`PNG size: ${pngSize(qr.matrix, qr.style.margin, pngScale)} px`">
@@ -245,13 +245,13 @@ function downloadPng() {
           </UFormField>
           <div class="grid grid-cols-2 gap-2">
             <UButton
-              icon="i-lucide-download"
+              icon="i-pixelarticons-download"
               label="PNG"
               block
               @click="downloadPng"
             />
             <UButton
-              icon="i-lucide-download"
+              icon="i-pixelarticons-download"
               label="SVG"
               color="neutral"
               variant="outline"

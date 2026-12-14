@@ -69,7 +69,7 @@ function swap() {
               <UButton
                 color="neutral"
                 variant="outline"
-                icon="i-lucide-pipette"
+                icon="i-pixelarticons-pipette"
                 aria-label="Pick a color"
               />
               <template #content>
@@ -134,7 +134,7 @@ function swap() {
                 <UButton
                   color="neutral"
                   variant="outline"
-                  icon="i-lucide-pipette"
+                  icon="i-pixelarticons-pipette"
                   aria-label="Pick the text color"
                 />
                 <template #content>
@@ -152,7 +152,7 @@ function swap() {
             </div>
           </UFormField>
           <UButton
-            icon="i-lucide-arrow-left-right"
+            icon="i-pixelarticons-sort-horizontal"
             color="neutral"
             variant="ghost"
             aria-label="Swap colors"
@@ -167,7 +167,7 @@ function swap() {
                 <UButton
                   color="neutral"
                   variant="outline"
-                  icon="i-lucide-pipette"
+                  icon="i-pixelarticons-pipette"
                   aria-label="Pick the background color"
                 />
                 <template #content>
@@ -206,7 +206,7 @@ function swap() {
               :key="check.label"
               :color="check.pass ? 'success' : 'error'"
               variant="soft"
-              :icon="check.pass ? 'i-lucide-check' : 'i-lucide-x'"
+              :icon="check.pass ? 'i-pixelarticons-check' : 'i-pixelarticons-close'"
               :label="`${check.label} (≥ ${check.required}:1)`"
             />
           </div>

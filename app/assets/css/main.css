@@ -298,3 +298,27 @@
     animation: none !important;
   }
 }
+
+/*
+ * Pixelarticons sit on a 12-pixel grid (two SVG units per pixel). At 12, 24
+ * or 36 px every pixel lands on whole screen pixels and stays sharp; at the
+ * 16 and 20 px sizes Nuxt UI uses they blur. Snap to the nearest sharp size;
+ * the margin keeps the box the layout reserved.
+ */
+.iconify.size-4 {
+  width: 24px;
+  height: 24px;
+  margin: -4px;
+}
+
+.iconify.size-5 {
+  width: 24px;
+  height: 24px;
+  margin: -2px;
+}
+
+.iconify.size-8 {
+  width: 36px;
+  height: 36px;
+  margin: -2px;
+}

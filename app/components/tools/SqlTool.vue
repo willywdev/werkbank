@@ -103,7 +103,7 @@ const result = computed<{ output: string, error?: string }>(() => {
       v-if="result.error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Cannot format"
       :description="result.error"
     />

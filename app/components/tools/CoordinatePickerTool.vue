@@ -64,7 +64,7 @@ const rows = computed(() => {
         </UFormField>
         <UButton
           type="submit"
-          icon="i-lucide-map-pin"
+          icon="i-pixelarticons-map-pin"
           label="Show on map"
           class="mt-6"
         />
@@ -86,7 +86,7 @@ const rows = computed(() => {
       <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
         <span class="font-mono">{{ cursor ? `Cursor: ${formatDecimal(cursor, 5)}` : 'Click on the map to pick a location.' }}</span>
         <UButton
-          icon="i-lucide-crosshair"
+          icon="i-pixelarticons-target"
           label="Pick the map centre"
           color="neutral"
           variant="ghost"

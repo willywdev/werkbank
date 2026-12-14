@@ -149,7 +149,7 @@ const fromDate = computed(() => {
             />
           </UFormField>
           <UButton
-            icon="i-lucide-clock"
+            icon="i-pixelarticons-clock"
             label="Now"
             color="neutral"
             variant="outline"
@@ -160,7 +160,7 @@ const fromDate = computed(() => {
           v-if="fromTimestamp && 'error' in fromTimestamp"
           color="error"
           variant="subtle"
-          icon="i-lucide-circle-alert"
+          icon="i-pixelarticons-alert"
           :title="fromTimestamp.error"
         />
         <template v-else-if="fromTimestamp">
@@ -215,7 +215,7 @@ const fromDate = computed(() => {
           v-if="fromDate && 'error' in fromDate"
           color="error"
           variant="subtle"
-          icon="i-lucide-circle-alert"
+          icon="i-pixelarticons-alert"
           :title="fromDate.error"
         />
         <template v-else-if="fromDate">

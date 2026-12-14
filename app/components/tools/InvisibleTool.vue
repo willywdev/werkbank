@@ -74,7 +74,7 @@ const marked = computed(() => {
         v-if="hidden"
         color="error"
         variant="subtle"
-        icon="i-lucide-eye-off"
+        icon="i-pixelarticons-eye-off"
         title="Hidden text in Unicode tag characters"
         :description="hidden"
       />
@@ -83,7 +83,7 @@ const marked = computed(() => {
         v-if="!found.length"
         color="success"
         variant="subtle"
-        icon="i-lucide-circle-check"
+        icon="i-pixelarticons-checkbox-on"
         title="Nothing suspicious found"
       />
 

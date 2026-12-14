@@ -77,7 +77,7 @@ const runFormat = computed(() => new Intl.DateTimeFormat('en', {
       v-if="result.error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Invalid cron expression"
       :description="result.error"
     />
@@ -86,7 +86,7 @@ const runFormat = computed(() => new Intl.DateTimeFormat('en', {
       <UAlert
         color="info"
         variant="subtle"
-        icon="i-lucide-clock"
+        icon="i-pixelarticons-clock"
         :title="result.description"
       />
 

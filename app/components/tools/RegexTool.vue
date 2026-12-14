@@ -109,7 +109,7 @@ const flagHelp = 'g global · i ignore case · m multiline · s dotAll · u unic
       v-if="error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="No result"
       :description="error"
     />
@@ -134,7 +134,7 @@ const flagHelp = 'g global · i ignore case · m multiline · s dotAll · u unic
             />
             <UIcon
               v-if="running"
-              name="i-lucide-loader-circle"
+              name="i-pixelarticons-loader"
               class="animate-spin text-muted"
             />
           </div>

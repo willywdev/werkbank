@@ -55,12 +55,12 @@ function dedupe() {
 }
 
 const lineActions = computed(() => [
-  { label: 'Sort A → Z', icon: 'i-lucide-arrow-down-a-z', run: () => apply(t => sortLines(t, { caseSensitive: caseSensitive.value, trim: trimCompare.value })) },
-  { label: 'Sort Z → A', icon: 'i-lucide-arrow-up-z-a', run: () => apply(t => sortLines(t, { caseSensitive: caseSensitive.value, trim: trimCompare.value, descending: true })) },
-  { label: 'Remove duplicates', icon: 'i-lucide-copy-minus', run: dedupe },
-  { label: 'Remove empty lines', icon: 'i-lucide-list-x', run: () => apply(removeEmptyLines) },
-  { label: 'Trim lines', icon: 'i-lucide-scissors', run: () => apply(trimLines) },
-  { label: 'Reverse order', icon: 'i-lucide-arrow-down-up', run: () => apply(reverseLines) }
+  { label: 'Sort A → Z', icon: 'i-pixelarticons-sort-alphabetic', run: () => apply(t => sortLines(t, { caseSensitive: caseSensitive.value, trim: trimCompare.value })) },
+  { label: 'Sort Z → A', icon: 'i-pixelarticons-arrow-up-z-a', run: () => apply(t => sortLines(t, { caseSensitive: caseSensitive.value, trim: trimCompare.value, descending: true })) },
+  { label: 'Remove duplicates', icon: 'i-pixelarticons-copy-x', run: dedupe },
+  { label: 'Remove empty lines', icon: 'i-pixelarticons-remove-box', run: () => apply(removeEmptyLines) },
+  { label: 'Trim lines', icon: 'i-pixelarticons-scissors', run: () => apply(trimLines) },
+  { label: 'Reverse order', icon: 'i-pixelarticons-sort-vertical', run: () => apply(reverseLines) }
 ])
 </script>
 
@@ -81,7 +81,7 @@ const lineActions = computed(() => [
         <div class="flex flex-wrap items-center gap-2">
           <CopyButton :value="text" />
           <UButton
-            icon="i-lucide-undo-2"
+            icon="i-pixelarticons-undo"
             label="Undo"
             color="neutral"
             variant="outline"
@@ -89,7 +89,7 @@ const lineActions = computed(() => [
             @click="undo"
           />
           <UButton
-            icon="i-lucide-eraser"
+            icon="i-pixelarticons-eraser"
             label="Clear"
             color="neutral"
             variant="ghost"

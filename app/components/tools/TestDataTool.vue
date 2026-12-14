@@ -66,7 +66,7 @@ function download() {
             @update:model-value="setType(field, $event as FieldType)"
           />
           <UButton
-            icon="i-lucide-x"
+            icon="i-pixelarticons-close"
             color="neutral"
             variant="ghost"
             :aria-label="`Remove field ${field.name}`"
@@ -75,7 +75,7 @@ function download() {
           />
         </div>
         <UButton
-          icon="i-lucide-plus"
+          icon="i-pixelarticons-plus"
           label="Add field"
           color="neutral"
           variant="outline"
@@ -132,7 +132,7 @@ function download() {
           </h2>
           <div class="flex flex-wrap gap-2">
             <UButton
-              icon="i-lucide-refresh-cw"
+              icon="i-pixelarticons-reload"
               label="Regenerate"
               color="neutral"
               variant="outline"
@@ -140,7 +140,7 @@ function download() {
             />
             <CopyButton :value="output" />
             <UButton
-              icon="i-lucide-download"
+              icon="i-pixelarticons-download"
               label="Download"
               color="neutral"
               variant="outline"

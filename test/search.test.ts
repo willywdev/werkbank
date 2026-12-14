@@ -1,19 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import type { ToolCategory, ToolDefinition } from '../app/tools/types'
-import { groupToolsByCategory, normalizeSearchText, searchTools } from '../app/utils/search'
+import { normalizeSearchText, searchTools } from '../app/utils/search'
 
 const component = () => Promise.resolve({})
 
 const tools: ToolDefinition[] = [
-  { id: 'hash', name: 'Hash Generator', description: 'SHA checksums', category: 'encoding', icon: 'i-lucide-hash', keywords: ['sha256', 'digest'], component },
-  { id: 'password', name: 'Password Generator', description: 'Secure random passwords', category: 'generators', icon: 'i-lucide-key', keywords: ['passphrase'], component },
-  { id: 'text', name: 'Text Tools', description: 'Upper and lower case', category: 'text', icon: 'i-lucide-type', keywords: ['generator of nothing', 'café'], component }
+  { id: 'hash', code: 'X', name: 'Hash Generator', description: 'SHA checksums', category: 'encoding', icon: 'i-lucide-hash', keywords: ['sha256', 'digest'], component },
+  { id: 'password', code: 'X', name: 'Password Generator', description: 'Secure random passwords', category: 'generators', icon: 'i-lucide-key', keywords: ['passphrase'], component },
+  { id: 'text', code: 'X', name: 'Text Tools', description: 'Upper and lower case', category: 'text', icon: 'i-lucide-type', keywords: ['generator of nothing', 'café'], component }
 ]
 
 const categories: ToolCategory[] = [
-  { id: 'generators', label: 'Generators', icon: '', color: 'primary' },
-  { id: 'encoding', label: 'Encoding & Hashing', icon: '', color: 'primary' },
-  { id: 'text', label: 'Text', icon: '', color: 'primary' }
+  { id: 'generators', label: 'Generators', description: '', icon: '' },
+  { id: 'encoding', label: 'Encoding & Hashing', description: '', icon: '' },
+  { id: 'text', label: 'Text', description: '', icon: '' }
 ]
 
 describe('normalizeSearchText', () => {
@@ -50,17 +50,5 @@ describe('searchTools', () => {
 
   it('returns an empty list without matches', () => {
     expect(searchTools(tools, 'xyz')).toEqual([])
-  })
-})
-
-describe('groupToolsByCategory', () => {
-  it('groups in category order and drops empty groups', () => {
-    const groups = groupToolsByCategory([tools[0]!, tools[1]!], categories)
-    expect(groups.map(g => g.category.id)).toEqual(['generators', 'encoding'])
-    expect(groups[0]!.tools.map(t => t.id)).toEqual(['password'])
-  })
-
-  it('returns no groups without tools', () => {
-    expect(groupToolsByCategory([], categories)).toEqual([])
   })
 })

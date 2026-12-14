@@ -9,7 +9,7 @@
 
 - [x] `.gitignore`
 - [x] Nuxt with TypeScript (strict)
-- [x] Nuxt UI, icons bundled locally, system fonts
+- [x] Nuxt UI, icons and fonts bundled locally
 - [x] ESLint (including the type check in `pnpm lint`)
 - [x] Vitest
 - [x] Static build for GitHub Pages (base URL, `.nojekyll`, 404 page)

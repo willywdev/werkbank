@@ -15,10 +15,10 @@ useHead({ title: is404.value ? 'Page not found · werkbank' : 'Error · werkbank
         statusCode: error.statusCode,
         statusMessage: is404 ? 'Page not found' : 'Unexpected error',
         message: is404
-          ? 'This page does not exist. The list of all tools might help.'
+          ? 'This page does not exist. The list of all categories might help.'
           : 'Something went wrong while loading. Please reload the page.'
       }"
-      :clear="{ label: 'Back to all tools' }"
+      :clear="{ label: 'Back to all categories' }"
       redirect="/"
     />
   </UApp>

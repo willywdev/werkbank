@@ -7,19 +7,20 @@ import type { ToolCategory, ToolDefinition } from './types'
 
 /** Categories in the order they appear on the home page. */
 export const categories: ToolCategory[] = [
-  { id: 'generators', label: 'Generators', icon: 'i-lucide-sparkles', color: 'primary' },
-  { id: 'encoding', label: 'Encoding & Hashing', icon: 'i-lucide-binary', color: 'secondary' },
-  { id: 'development', label: 'Development', icon: 'i-lucide-code', color: 'info' },
-  { id: 'text', label: 'Text', icon: 'i-lucide-type', color: 'accent' },
-  { id: 'time', label: 'Date & Time', icon: 'i-lucide-calendar-clock', color: 'warning' },
-  { id: 'calculators', label: 'Calculators & Converters', icon: 'i-lucide-calculator', color: 'tertiary' },
-  { id: 'files', label: 'File Converters', icon: 'i-lucide-file-cog', color: 'quaternary' },
-  { id: 'geo', label: 'Geo', icon: 'i-lucide-map', color: 'success' }
+  { id: 'generators', label: 'Generators', description: 'Passwords, unique IDs and QR codes', icon: 'i-lucide-sparkles' },
+  { id: 'encoding', label: 'Encoding & Hashing', description: 'Hashes, Base64, URL encoding and JWTs', icon: 'i-lucide-binary' },
+  { id: 'development', label: 'Development', description: 'JSON, regex, diffs, colors and cron', icon: 'i-lucide-code' },
+  { id: 'text', label: 'Text', description: 'Counts, case conversion and line tools', icon: 'i-lucide-type' },
+  { id: 'time', label: 'Date & Time', description: 'Unix timestamps and date math', icon: 'i-lucide-calendar-clock' },
+  { id: 'calculators', label: 'Calculators & Converters', description: 'Units, percentages and VAT', icon: 'i-lucide-calculator' },
+  { id: 'files', label: 'File Converters', description: 'Images and data formats', icon: 'i-lucide-file-cog' },
+  { id: 'geo', label: 'Geo', description: 'Map coordinates and transformations', icon: 'i-lucide-map' }
 ]
 
 export const tools: ToolDefinition[] = [
   {
     id: 'password',
+    code: 'PWD',
     name: 'Password Generator',
     description: 'Generate secure passwords and passphrases with cryptographic randomness.',
     category: 'generators',
@@ -29,6 +30,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'uuid',
+    code: 'UID',
     name: 'UUID & ULID Generator',
     description: 'Generate UUID v4, UUID v7 and ULID identifiers and inspect existing ones.',
     category: 'generators',
@@ -38,6 +40,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'hash',
+    code: 'SHA',
     name: 'Hash Generator',
     description: 'Compute SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files and verify checksums.',
     category: 'encoding',
@@ -47,6 +50,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'base64',
+    code: 'B64',
     name: 'Base64 Encoder & Decoder',
     description: 'Encode and decode Base64 for text and files, including URL-safe Base64 and data URLs.',
     category: 'encoding',
@@ -56,6 +60,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'url',
+    code: '%20',
     name: 'URL Encoder & Parser',
     description: 'Percent-encode and decode text, and split URLs into their parts with a query parameter table.',
     category: 'encoding',
@@ -65,6 +70,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'jwt',
+    code: 'JWT',
     name: 'JWT Decoder',
     description: 'Decode the header and payload of a JSON Web Token. The signature is not verified.',
     category: 'encoding',
@@ -74,6 +80,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'json',
+    code: '{ }',
     name: 'JSON Formatter',
     description: 'Validate, pretty-print and minify JSON with precise error positions.',
     category: 'development',
@@ -83,6 +90,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'regex',
+    code: '/.*/',
     name: 'Regex Tester',
     description: 'Test JavaScript regular expressions with highlighted matches and capture groups.',
     category: 'development',
@@ -92,6 +100,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'diff',
+    code: '+/-',
     name: 'Text Diff',
     description: 'Compare two texts line by line or word by word and see what was added or removed.',
     category: 'development',
@@ -101,6 +110,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'color',
+    code: '#',
     name: 'Color Converter',
     description: 'Convert colors between HEX, RGB and HSL and check text contrast against WCAG 2.2.',
     category: 'development',
@@ -110,6 +120,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'cron',
+    code: '* * *',
     name: 'Cron Explainer',
     description: 'Translate cron expressions into plain English and list the next run times.',
     category: 'development',
@@ -119,6 +130,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'text',
+    code: 'Aa',
     name: 'Text Tools',
     description: 'Count characters and words, change case (camelCase, snake_case, …), sort lines and remove duplicates.',
     category: 'text',
@@ -128,6 +140,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'timestamp',
+    code: 'UNIX',
     name: 'Unix Timestamp Converter',
     description: 'Convert Unix timestamps in seconds, milliseconds or nanoseconds to dates in any time zone and back.',
     category: 'time',
@@ -137,6 +150,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'date-calculator',
+    code: 'CAL',
     name: 'Date Calculator',
     description: 'Days between two dates, add or subtract days, weeks and months, and find ISO calendar weeks.',
     category: 'time',
@@ -146,6 +160,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'unit-converter',
+    code: 'm/s',
     name: 'Unit Converter',
     description: 'Convert length, weight, temperature, data sizes, area, volume, speed and time.',
     category: 'calculators',
@@ -155,6 +170,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'percentage',
+    code: '%',
     name: 'Percentage & VAT Calculator',
     description: 'Percent of a value, shares, percentage change, and VAT from net to gross and back.',
     category: 'calculators',
@@ -164,6 +180,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'qr-code',
+    code: 'QR',
     name: 'QR Code Generator',
     description: 'Create QR codes for text, links or Wi-Fi access and download them as PNG or SVG.',
     category: 'generators',
@@ -173,6 +190,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'coordinate-picker',
+    code: 'LAT',
     name: 'Coordinate Picker',
     description: 'Click on a map to get WGS 84 coordinates in decimal degrees and DMS, or show entered coordinates.',
     category: 'geo',
@@ -182,6 +200,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'coordinate-transformation',
+    code: 'EPSG',
     name: 'Coordinate Transformation',
     description: 'Transform coordinates between WGS 84, Web Mercator, UTM (ETRS89) and Gauss-Krüger, one by one or as CSV.',
     category: 'geo',
@@ -191,6 +210,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'image-converter',
+    code: 'IMG',
     name: 'Image Converter',
     description: 'Convert images to PNG, JPEG or WebP, resize them and remove metadata, many at once.',
     category: 'files',
@@ -200,6 +220,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: 'data-converter',
+    code: 'CSV',
     name: 'Data Converter',
     description: 'Convert between JSON, YAML, CSV and TSV, including nested objects and spreadsheet exports.',
     category: 'files',
@@ -211,4 +232,13 @@ export const tools: ToolDefinition[] = [
 
 export function findTool(id: string): ToolDefinition | undefined {
   return tools.find(tool => tool.id === id)
+}
+
+export function findCategory(id: string): ToolCategory | undefined {
+  return categories.find(category => category.id === id)
+}
+
+/** Tools of one category in registry order. */
+export function toolsInCategory(id: string): ToolDefinition[] {
+  return tools.filter(tool => tool.category === id)
 }

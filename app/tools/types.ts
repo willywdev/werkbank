@@ -10,27 +10,19 @@ export type ToolCategoryId
     | 'files'
     | 'geo'
 
-/** Theme colors from app.config.ts that a category can use. */
-export type ToolColor
-  = | 'primary'
-    | 'secondary'
-    | 'tertiary'
-    | 'quaternary'
-    | 'accent'
-    | 'info'
-    | 'success'
-    | 'warning'
-
 export interface ToolCategory {
   id: ToolCategoryId
   label: string
+  /** One short line that sums up the tools in the category. */
+  description: string
   icon: string
-  color: ToolColor
 }
 
 export interface ToolDefinition {
   /** Unique, URL-safe identifier. Route: /tools/<id> */
   id: string
+  /** Short label for the keycap on cards, e.g. SHA or B64. */
+  code: string
   name: string
   description: string
   category: ToolCategoryId

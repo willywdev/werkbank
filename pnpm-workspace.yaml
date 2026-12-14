@@ -10,11 +10,3 @@ allowBuilds:
 overrides:
   tar@<8.0.2: ^8.1.8
   readdir-glob>minimatch: ^11.0.8
-  # The commit tool only runs transformers.js in the browser; its Node.js
-  # backends (native ONNX runtime, image library) are never loaded.
-  '@huggingface/transformers>onnxruntime-node': '-'
-  '@huggingface/transformers>sharp': '-'
-  # transformers.js pins a pre-release of the runtime whose WebGPU backend
-  # fails on some mobile GPUs ("No cached or pending pipeline for deferred
-  # dispatch"); use the stable release that came out after it.
-  '@huggingface/transformers>onnxruntime-web': 1.31.1

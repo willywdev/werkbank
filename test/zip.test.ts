@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { crc32, createZip, listStoredZip, uniqueNames } from '../app/utils/zip'
+import { crc32, createZip, uniqueNames } from '../app/utils/zip'
 
 const enc = new TextEncoder()
 
@@ -63,20 +63,5 @@ describe('createZip', () => {
 
   it('creates a valid empty archive', () => {
     expect(createZip([])).toHaveLength(22)
-  })
-})
-
-describe('listStoredZip', () => {
-  it('finds every entry without reading the whole archive', async () => {
-    const enc = new TextEncoder()
-    const zip = new Blob([createZip([{ name: 'config.json', data: enc.encode('{"a":1}') }, { name: 'model.onnx', data: new Uint8Array([1, 2, 3, 4]) }])])
-    const entries = await listStoredZip(zip)
-    expect(entries.map(e => [e.name, e.size])).toEqual([['config.json', 7], ['model.onnx', 4]])
-    expect(await zip.slice(entries[0]!.start, entries[0]!.start + entries[0]!.size).text()).toBe('{"a":1}')
-    expect([...new Uint8Array(await zip.slice(entries[1]!.start, entries[1]!.start + 4).arrayBuffer())]).toEqual([1, 2, 3, 4])
-  })
-
-  it('rejects files that are not ZIP archives', async () => {
-    await expect(listStoredZip(new Blob(['hello']))).rejects.toThrow('not a ZIP')
   })
 })

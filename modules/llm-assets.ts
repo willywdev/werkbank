@@ -80,9 +80,10 @@ async function downloadInParts(dir: string, file: string, expected: string): Pro
   const sha256 = hash.digest('hex')
   if (sha256 !== expected) throw new Error(`${file}: SHA-256 ${sha256} does not match the pinned ${expected}`)
   mkdirSync(target, { recursive: true })
+  writeFileSync(join(tmp, 'manifest.json'), JSON.stringify({ size, sha256: expected, parts }))
   for (const part of parts) renameSync(join(tmp, part), join(target, part))
   // The manifest last: it marks the file as complete.
-  writeFileSync(manifestPath, JSON.stringify({ size, sha256, parts }))
+  renameSync(join(tmp, 'manifest.json'), manifestPath)
   rmSync(tmp, { recursive: true, force: true })
 }
 

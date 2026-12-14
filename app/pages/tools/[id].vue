@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { findCategory, findTool } from '~/tools/registry'
+import { findCategory, findTool, relatedTools } from '~/tools/registry'
 
 // Rebuild the page when navigating from one tool to another.
 definePageMeta({ key: route => route.fullPath })
@@ -12,6 +12,7 @@ if (!tool) {
 }
 
 const category = findCategory(tool.category)
+const related = relatedTools(tool)
 const ToolComponent = defineAsyncComponent(tool.component)
 
 useHead({ title: `${tool.name} · werkbank` })
@@ -62,5 +63,27 @@ useSeoMeta({ description: tool.description })
     </header>
 
     <component :is="ToolComponent" />
+
+    <section
+      v-if="related.length > 0"
+      aria-labelledby="related-heading"
+      class="mt-8 border-t border-default pt-8"
+    >
+      <h2
+        id="related-heading"
+        class="mb-4 font-mono text-[13px] text-dimmed"
+      >
+        Related tools
+      </h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ToolCard
+          v-for="other in related"
+          :key="other.id"
+          :tool="other"
+          :meta="findCategory(other.category)?.label"
+          :accent="findCategory(other.category)?.accent"
+        />
+      </div>
+    </section>
   </UContainer>
 </template>

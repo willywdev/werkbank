@@ -210,7 +210,7 @@ const fmt = (seconds: number) => seconds.toFixed(2)
               />
             </UFormField>
             <UButton
-              icon="i-lucide-flag"
+              icon="i-pixelarticons-flag"
               label="Start here"
               color="neutral"
               variant="outline"
@@ -218,7 +218,7 @@ const fmt = (seconds: number) => seconds.toFixed(2)
               @click="setStartHere"
             />
             <UButton
-              icon="i-lucide-flag-triangle-right"
+              icon="i-pixelarticons-flag"
               label="End here"
               color="neutral"
               variant="outline"
@@ -286,7 +286,7 @@ const fmt = (seconds: number) => seconds.toFixed(2)
       <template #footer>
         <div class="flex items-center gap-3">
           <UButton
-            icon="i-lucide-clapperboard"
+            icon="i-pixelarticons-movie"
             label="Create GIF"
             :loading="busy"
             :disabled="busy || !frameCount || frameCount > MAX_FRAMES"
@@ -315,7 +315,7 @@ const fmt = (seconds: number) => seconds.toFixed(2)
             {{ result.width }} × {{ result.height }} px · {{ result.frames }} frames · {{ formatBytes(result.blob.size) }}
           </span>
           <UButton
-            icon="i-lucide-download"
+            icon="i-pixelarticons-download"
             label="Download GIF"
             @click="downloadBlob(result.blob, result.name)"
           />
@@ -332,7 +332,7 @@ const fmt = (seconds: number) => seconds.toFixed(2)
       v-if="error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Something went wrong"
       :description="error"
     />

@@ -40,7 +40,7 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
   {
     id: 'length',
     label: 'Length',
-    icon: 'i-lucide-ruler',
+    icon: 'i-pixelarticons-arrows-horizontal',
     units: [
       linear('mm', 'Millimetre', 'mm', 0.001),
       linear('cm', 'Centimetre', 'cm', 0.01),
@@ -56,7 +56,7 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
   {
     id: 'mass',
     label: 'Weight',
-    icon: 'i-lucide-weight',
+    icon: 'i-pixelarticons-package',
     units: [
       linear('mg', 'Milligram', 'mg', 0.000001),
       linear('g', 'Gram', 'g', 0.001),
@@ -70,7 +70,7 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
   {
     id: 'temperature',
     label: 'Temperature',
-    icon: 'i-lucide-thermometer',
+    icon: 'i-pixelarticons-thermometer',
     minBase: 0,
     units: [
       affine('c', 'Celsius', '°C', 1, 273.15),
@@ -82,7 +82,7 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
   {
     id: 'data',
     label: 'Data size',
-    icon: 'i-lucide-hard-drive',
+    icon: 'i-pixelarticons-sd',
     minBase: 0,
     units: [
       linear('bit', 'Bit', 'bit', 1 / 8),
@@ -102,7 +102,7 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
   {
     id: 'area',
     label: 'Area',
-    icon: 'i-lucide-square-dashed',
+    icon: 'i-pixelarticons-section',
     minBase: 0,
     units: [
       linear('cm2', 'Square centimetre', 'cm²', 1e-4),
@@ -117,7 +117,7 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
   {
     id: 'volume',
     label: 'Volume',
-    icon: 'i-lucide-cup-soda',
+    icon: 'i-pixelarticons-coffee',
     minBase: 0,
     units: [
       linear('ml', 'Millilitre', 'ml', 0.001),
@@ -132,7 +132,7 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
   {
     id: 'speed',
     label: 'Speed',
-    icon: 'i-lucide-gauge',
+    icon: 'i-pixelarticons-speed-fast',
     units: [
       linear('mps', 'Metres per second', 'm/s', 1),
       linear('kmh', 'Kilometres per hour', 'km/h', 1 / 3.6),
@@ -144,7 +144,7 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
   {
     id: 'time',
     label: 'Time',
-    icon: 'i-lucide-timer',
+    icon: 'i-pixelarticons-hourglass',
     units: [
       linear('ms', 'Millisecond', 'ms', 0.001),
       linear('s', 'Second', 's', 1),

@@ -53,13 +53,13 @@ function download() {
           <UFieldGroup>
             <UButton
               label="Format"
-              icon="i-lucide-align-left"
+              icon="i-pixelarticons-text-align-left"
               :variant="action === 'format' ? 'solid' : 'outline'"
               @click="action = 'format'"
             />
             <UButton
               label="Minify"
-              icon="i-lucide-minimize-2"
+              icon="i-pixelarticons-collapse"
               :variant="action === 'minify' ? 'solid' : 'outline'"
               @click="action = 'minify'"
             />
@@ -79,7 +79,7 @@ function download() {
             v-if="analysis?.ok"
             color="success"
             variant="soft"
-            icon="i-lucide-circle-check"
+            icon="i-pixelarticons-checkbox-on"
             label="Valid JSON"
           />
         </div>
@@ -90,7 +90,7 @@ function download() {
       v-if="analysis?.error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Invalid JSON"
       :description="analysis.error"
     />
@@ -100,7 +100,7 @@ function download() {
         v-if="analysis.ok.unsafeIntegers.length"
         color="warning"
         variant="subtle"
-        icon="i-lucide-triangle-alert"
+        icon="i-pixelarticons-warning-box"
         title="Some numbers lose precision"
         :description="`These integers are larger than 2^53 − 1 and are rounded when formatted: ${analysis.ok.unsafeIntegers.slice(0, 5).join(', ')}${analysis.ok.unsafeIntegers.length > 5 ? ', …' : ''}. Store such IDs as strings.`"
       />
@@ -114,7 +114,7 @@ function download() {
             <div class="flex gap-2">
               <CopyButton :value="output" />
               <UButton
-                icon="i-lucide-download"
+                icon="i-pixelarticons-download"
                 label="Download"
                 color="neutral"
                 variant="subtle"

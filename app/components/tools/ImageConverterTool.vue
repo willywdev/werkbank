@@ -175,7 +175,7 @@ async function downloadZip() {
           v-if="tooMany"
           color="warning"
           variant="subtle"
-          icon="i-lucide-triangle-alert"
+          icon="i-pixelarticons-warning-box"
           :title="`Only the first ${IMAGE_MAX_FILES} files are converted; ${tooMany} were skipped.`"
         />
       </div>
@@ -223,7 +223,7 @@ async function downloadZip() {
                 <UButton
                   color="neutral"
                   variant="outline"
-                  icon="i-lucide-pipette"
+                  icon="i-pixelarticons-pipette"
                   aria-label="Pick the background colour"
                 />
                 <template #content>
@@ -296,7 +296,7 @@ async function downloadZip() {
       </div>
       <template #footer>
         <UButton
-          icon="i-lucide-refresh-cw"
+          icon="i-pixelarticons-reload"
           :label="jobs.length > 1 ? `Convert ${jobs.length} images` : 'Convert'"
           :loading="busy"
           :disabled="jobs.length === 0 || busy"
@@ -320,7 +320,7 @@ async function downloadZip() {
             </span>
             <UButton
               v-if="done.length > 1"
-              icon="i-lucide-archive"
+              icon="i-pixelarticons-archive"
               label="Download all as ZIP"
               :disabled="busy"
               @click="downloadZip"
@@ -345,7 +345,7 @@ async function downloadZip() {
             class="flex size-16 items-center justify-center rounded-md bg-elevated"
           >
             <UIcon
-              :name="job.status === 'error' ? 'i-lucide-image-off' : 'i-lucide-image'"
+              :name="job.status === 'error' ? 'i-pixelarticons-image-broken' : 'i-pixelarticons-image'"
               class="size-6 text-muted"
             />
           </div>
@@ -376,7 +376,7 @@ async function downloadZip() {
           </div>
           <UButton
             v-if="job.output"
-            icon="i-lucide-download"
+            icon="i-pixelarticons-download"
             color="neutral"
             variant="outline"
             label="Download"

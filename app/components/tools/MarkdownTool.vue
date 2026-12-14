@@ -4,8 +4,8 @@ import type { TabsItem } from '@nuxt/ui'
 // Input stays in memory only and is never stored.
 const mode = ref<'markdown' | 'html'>('markdown')
 const tabs: TabsItem[] = [
-  { label: 'Markdown → HTML', value: 'markdown', icon: 'i-lucide-file-text' },
-  { label: 'HTML → Markdown', value: 'html', icon: 'i-lucide-code-xml' }
+  { label: 'Markdown → HTML', value: 'markdown', icon: 'i-pixelarticons-file-text' },
+  { label: 'HTML → Markdown', value: 'html', icon: 'i-pixelarticons-code' }
 ]
 
 const markdown = ref('# Hello\n\nSome **bold** text, a [link](https://example.com) and a list:\n\n- one\n- two\n\n| a | b |\n|---|---|\n| 1 | 2 |\n')

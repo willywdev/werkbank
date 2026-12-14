@@ -24,7 +24,7 @@ async function copy() {
       title: 'Could not copy',
       description: 'The browser denied access to the clipboard.',
       color: 'error',
-      icon: 'i-lucide-circle-alert'
+      icon: 'i-pixelarticons-alert'
     })
   }
 }
@@ -34,7 +34,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
 
 <template>
   <UButton
-    :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
+    :icon="copied ? 'i-pixelarticons-check' : 'i-pixelarticons-copy'"
     :label="iconOnly ? undefined : (copied ? 'Copied' : label)"
     :aria-label="iconOnly ? (copied ? 'Copied' : label) : undefined"
     :disabled="!value"

@@ -282,11 +282,11 @@ async function save() {
 }
 
 const tools: { id: Tool, label: string, icon: string }[] = [
-  { id: 'signature', label: 'Signature', icon: 'i-lucide-signature' },
-  { id: 'text', label: 'Text', icon: 'i-lucide-type' },
-  { id: 'date', label: 'Date', icon: 'i-lucide-calendar' },
-  { id: 'check', label: 'Check', icon: 'i-lucide-check' },
-  { id: 'cross', label: 'Cross', icon: 'i-lucide-x' }
+  { id: 'signature', label: 'Signature', icon: 'i-pixelarticons-pen-square' },
+  { id: 'text', label: 'Text', icon: 'i-pixelarticons-text-start-t' },
+  { id: 'date', label: 'Date', icon: 'i-pixelarticons-calendar' },
+  { id: 'check', label: 'Check', icon: 'i-pixelarticons-check' },
+  { id: 'cross', label: 'Cross', icon: 'i-pixelarticons-close' }
 ]
 const editableFields = computed(() => fields.value.filter(f => !f.readOnly))
 // Marks are drawn with the ZapfDingbats font in the PDF; these are the same glyphs.
@@ -327,7 +327,7 @@ const MARK_GLYPHS = { check: '✔', cross: '✘' } as const
             />
             <UButton
               v-if="signature"
-              icon="i-lucide-pen-line"
+              icon="i-pixelarticons-pencil"
               size="sm"
               color="neutral"
               variant="ghost"
@@ -337,7 +337,7 @@ const MARK_GLYPHS = { check: '✔', cross: '✘' } as const
           </div>
           <div class="flex items-center gap-1">
             <UButton
-              icon="i-lucide-chevron-left"
+              icon="i-pixelarticons-chevron-left"
               color="neutral"
               variant="ghost"
               size="sm"
@@ -347,7 +347,7 @@ const MARK_GLYPHS = { check: '✔', cross: '✘' } as const
             />
             <span class="font-mono text-sm text-muted">{{ pageIndex + 1 }} / {{ pageCount }}</span>
             <UButton
-              icon="i-lucide-chevron-right"
+              icon="i-pixelarticons-chevron-right"
               color="neutral"
               variant="ghost"
               size="sm"
@@ -392,7 +392,7 @@ const MARK_GLYPHS = { check: '✔', cross: '✘' } as const
           />
         </UFormField>
         <UButton
-          icon="i-lucide-trash-2"
+          icon="i-pixelarticons-trash"
           color="error"
           variant="ghost"
           aria-label="Remove"
@@ -498,7 +498,7 @@ const MARK_GLYPHS = { check: '✔', cross: '✘' } as const
     <UCard v-if="pageCount">
       <div class="flex flex-wrap items-center gap-4">
         <UButton
-          icon="i-lucide-download"
+          icon="i-pixelarticons-download"
           label="Save PDF"
           :loading="busy"
           @click="save"
@@ -521,7 +521,7 @@ const MARK_GLYPHS = { check: '✔', cross: '✘' } as const
       v-if="error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Something went wrong"
       :description="error"
     />

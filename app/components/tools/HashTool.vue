@@ -6,8 +6,8 @@ import { findMatchingHash, hashAll, hashText, HASH_MAX_FILE_BYTES, type HashResu
 // Input stays in memory only and is never stored.
 const mode = ref<'text' | 'file'>('text')
 const tabs: TabsItem[] = [
-  { label: 'Text', value: 'text', icon: 'i-lucide-type' },
-  { label: 'File', value: 'file', icon: 'i-lucide-file' }
+  { label: 'Text', value: 'text', icon: 'i-pixelarticons-text-start-t' },
+  { label: 'File', value: 'file', icon: 'i-pixelarticons-file' }
 ]
 
 const text = ref('')
@@ -100,7 +100,7 @@ const match = computed(() => findMatchingHash(expected.value, results.value))
       v-if="error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Cannot hash"
       :description="error"
     />
@@ -154,14 +154,14 @@ const match = computed(() => findMatchingHash(expected.value, results.value))
             v-if="match"
             color="success"
             variant="subtle"
-            icon="i-lucide-circle-check"
+            icon="i-pixelarticons-checkbox-on"
             :title="`Match: ${match}`"
           />
           <UAlert
             v-else
             color="warning"
             variant="subtle"
-            icon="i-lucide-circle-x"
+            icon="i-pixelarticons-close-box"
             title="No match"
             description="The expected hash does not match any of the computed hashes."
           />

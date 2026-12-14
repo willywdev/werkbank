@@ -83,7 +83,7 @@ const windows = computed(() => CONTEXT_WINDOWS.map(size => ({
       v-if="error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="The tokenizer could not be loaded"
       :description="error"
     />

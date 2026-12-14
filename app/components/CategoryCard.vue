@@ -40,7 +40,7 @@ function onClick(event: MouseEvent) {
     >
       <UIcon
         :name="category.icon"
-        :class="compact ? 'size-4' : 'size-5'"
+        class="size-6"
       />
     </span>
 

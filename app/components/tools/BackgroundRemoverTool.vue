@@ -120,7 +120,7 @@ watch([fill, background], () => compose().catch((e) => {
       class="flex items-center gap-2 text-sm text-muted"
     >
       <UIcon
-        name="i-lucide-loader-circle"
+        name="i-pixelarticons-loader"
         class="size-4 animate-spin"
       />
       {{ status || 'Reading the image…' }}
@@ -143,7 +143,7 @@ watch([fill, background], () => compose().catch((e) => {
             >
           </div>
           <UButton
-            icon="i-lucide-download"
+            icon="i-pixelarticons-download"
             :label="`Download PNG (${formatBytes(result.blob.size)})`"
             @click="downloadBlob(result.blob, result.name)"
           />
@@ -177,7 +177,7 @@ watch([fill, background], () => compose().catch((e) => {
       v-if="error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Something went wrong"
       :description="error"
     />

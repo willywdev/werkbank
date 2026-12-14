@@ -22,8 +22,8 @@ const anyGeographic = computed(() => source.value.kind === 'geographic' || targe
 
 const mode = ref<'single' | 'batch'>('single')
 const modeItems = [
-  { label: 'Single point', icon: 'i-lucide-map-pin', value: 'single' },
-  { label: 'Batch (CSV)', icon: 'i-lucide-table', value: 'batch' }
+  { label: 'Single point', icon: 'i-pixelarticons-map-pin', value: 'single' },
+  { label: 'Batch (CSV)', icon: 'i-pixelarticons-table', value: 'batch' }
 ]
 
 const first = ref('52.516275')
@@ -103,7 +103,7 @@ function downloadCsv() {
             />
           </UFormField>
           <UButton
-            icon="i-lucide-arrow-left-right"
+            icon="i-pixelarticons-sort-horizontal"
             color="neutral"
             variant="outline"
             aria-label="Swap source and target system"
@@ -175,7 +175,7 @@ function downloadCsv() {
             v-else-if="single && 'error' in single"
             color="error"
             variant="subtle"
-            icon="i-lucide-circle-alert"
+            icon="i-pixelarticons-alert"
             :title="single.error"
           />
           <div
@@ -214,7 +214,7 @@ function downloadCsv() {
           :key="warning"
           color="warning"
           variant="subtle"
-          icon="i-lucide-triangle-alert"
+          icon="i-pixelarticons-warning-box"
           :description="warning"
         />
       </template>
@@ -223,7 +223,7 @@ function downloadCsv() {
         :key="crs.code"
         color="info"
         variant="subtle"
-        icon="i-lucide-info"
+        icon="i-pixelarticons-info-box"
         :title="`${crs.code}: approximate datum transformation`"
         :description="crs.accuracy"
       />
@@ -247,7 +247,7 @@ function downloadCsv() {
             <template v-if="marker">WGS 84: <span class="font-mono">{{ formatNumber(Number(marker.lat.toFixed(6))) }}, {{ formatNumber(Number(marker.lng.toFixed(6))) }}</span></template>
           </span>
           <UButton
-            icon="i-lucide-locate-fixed"
+            icon="i-pixelarticons-gps"
             label="Centre on point"
             color="neutral"
             variant="ghost"
@@ -281,7 +281,7 @@ function downloadCsv() {
               v-if="batch && 'error' in batch"
               color="error"
               variant="subtle"
-              icon="i-lucide-circle-alert"
+              icon="i-pixelarticons-alert"
               :title="batch.error"
             />
             <template v-else-if="batch">
@@ -299,7 +299,7 @@ function downloadCsv() {
                   label="Copy all"
                 />
                 <UButton
-                  icon="i-lucide-download"
+                  icon="i-pixelarticons-download"
                   label="Download CSV"
                   color="neutral"
                   variant="outline"
@@ -331,7 +331,7 @@ function downloadCsv() {
         v-if="batchErrors.length"
         color="error"
         variant="subtle"
-        icon="i-lucide-circle-alert"
+        icon="i-pixelarticons-alert"
         title="Some lines could not be converted"
       >
         <template #description>

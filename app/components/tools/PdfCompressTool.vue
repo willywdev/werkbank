@@ -101,7 +101,7 @@ const saving = computed(() => result.value ? Math.round((1 - result.value.blob.s
       </div>
       <template #footer>
         <UButton
-          icon="i-lucide-shrink"
+          icon="i-pixelarticons-collapse"
           label="Compress"
           :loading="busy"
           :disabled="!file"
@@ -130,7 +130,7 @@ const saving = computed(() => result.value ? Math.round((1 - result.value.blob.s
           </p>
         </div>
         <UButton
-          icon="i-lucide-download"
+          icon="i-pixelarticons-download"
           :label="saving > 0 ? 'Download' : 'Download anyway'"
           :color="saving > 0 ? 'primary' : 'neutral'"
           :variant="saving > 0 ? 'solid' : 'outline'"
@@ -143,7 +143,7 @@ const saving = computed(() => result.value ? Math.round((1 - result.value.blob.s
       v-if="error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Something went wrong"
       :description="error"
     />

@@ -184,7 +184,7 @@ async function downloadZip() {
       </div>
       <template #footer>
         <UButton
-          icon="i-lucide-shrink"
+          icon="i-pixelarticons-collapse"
           :label="jobs.length > 1 ? `Compress ${jobs.length} images` : 'Compress'"
           :loading="busy"
           :disabled="!jobs.length || busy"
@@ -208,7 +208,7 @@ async function downloadZip() {
             </span>
             <UButton
               v-if="done.length > 1"
-              icon="i-lucide-archive"
+              icon="i-pixelarticons-archive"
               label="Download all (ZIP)"
               size="sm"
               @click="downloadZip"
@@ -245,7 +245,7 @@ async function downloadZip() {
               <template v-else>{{ formatBytes(job.file.size) }} → {{ formatBytes(job.output.blob.size) }} ({{ saving(job.file.size, job.output.blob.size) }})</template>
             </span>
             <UButton
-              icon="i-lucide-download"
+              icon="i-pixelarticons-download"
               size="xs"
               color="neutral"
               variant="outline"

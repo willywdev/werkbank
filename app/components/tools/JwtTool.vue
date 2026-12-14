@@ -35,7 +35,7 @@ const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyl
     <UAlert
       color="warning"
       variant="subtle"
-      icon="i-lucide-shield-alert"
+      icon="i-pixelarticons-shield-off"
       title="The signature is not verified"
       description="This tool only decodes the header and payload. Anyone can create a token with any content, so never trust decoded claims without verifying the signature on your server."
     />
@@ -59,7 +59,7 @@ const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyl
       v-if="result?.error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Cannot decode the token"
       :description="result.error"
     />
@@ -69,7 +69,7 @@ const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyl
         v-if="String(result.jwt.header.alg).toLowerCase() === 'none'"
         color="error"
         variant="subtle"
-        icon="i-lucide-triangle-alert"
+        icon="i-pixelarticons-warning-box"
         title="Unsigned token (alg: none)"
         description="This token has no signature at all. Servers must reject it."
       />

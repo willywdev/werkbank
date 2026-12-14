@@ -134,7 +134,7 @@ async function finish() {
     />
     <div class="flex flex-wrap items-center gap-2">
       <UButton
-        icon="i-lucide-eraser"
+        icon="i-pixelarticons-eraser"
         label="Clear"
         color="neutral"
         variant="outline"
@@ -144,7 +144,7 @@ async function finish() {
       />
       <UButton
         as="label"
-        icon="i-lucide-image-up"
+        icon="i-pixelarticons-upload"
         color="neutral"
         variant="outline"
         size="sm"
@@ -173,7 +173,7 @@ async function finish() {
           @click="emit('cancel')"
         />
         <UButton
-          icon="i-lucide-check"
+          icon="i-pixelarticons-check"
           label="Use signature"
           :disabled="empty"
           @click="finish"

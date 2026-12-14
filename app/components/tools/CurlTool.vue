@@ -60,7 +60,7 @@ const code = computed(() => {
       v-if="parsed.error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Cannot read the command"
       :description="parsed.error"
     />
@@ -83,14 +83,14 @@ const code = computed(() => {
         :key="warning"
         color="warning"
         variant="subtle"
-        icon="i-lucide-triangle-alert"
+        icon="i-pixelarticons-warning-box"
         :title="warning"
       />
       <UAlert
         v-if="parsed.request.insecure && target === 'fetch'"
         color="warning"
         variant="subtle"
-        icon="i-lucide-triangle-alert"
+        icon="i-pixelarticons-warning-box"
         title="-k (skip certificate check) has no equivalent in fetch."
       />
     </template>

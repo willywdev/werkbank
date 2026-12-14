@@ -8,8 +8,8 @@ import { formatBytes, readFileBytes } from '~/utils/file'
 
 const mode = ref<'text' | 'file'>('text')
 const tabs: TabsItem[] = [
-  { label: 'Text', value: 'text', icon: 'i-lucide-type' },
-  { label: 'File', value: 'file', icon: 'i-lucide-file' }
+  { label: 'Text', value: 'text', icon: 'i-pixelarticons-text-start-t' },
+  { label: 'File', value: 'file', icon: 'i-pixelarticons-file' }
 ]
 
 // Text: both fields are editable; the other one follows.
@@ -165,7 +165,7 @@ function download() {
             v-if="fileError"
             color="error"
             variant="subtle"
-            icon="i-lucide-circle-alert"
+            icon="i-pixelarticons-alert"
             title="Cannot encode the file"
             :description="fileError"
           />
@@ -205,7 +205,7 @@ function download() {
               <UInput v-model="filename" />
             </UFormField>
             <UButton
-              icon="i-lucide-download"
+              icon="i-pixelarticons-download"
               :label="decodedBytes ? `Download (${formatBytes(decodedBytes.length)})` : 'Download'"
               :disabled="!decodedBytes"
               @click="download"

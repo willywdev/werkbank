@@ -109,7 +109,7 @@ function download() {
             />
           </UFormField>
           <UButton
-            icon="i-lucide-arrow-left-right"
+            icon="i-pixelarticons-sort-horizontal"
             color="neutral"
             variant="outline"
             aria-label="Swap formats and use the output as input"
@@ -197,7 +197,7 @@ function download() {
             v-if="fileError"
             color="error"
             variant="subtle"
-            icon="i-lucide-circle-alert"
+            icon="i-pixelarticons-alert"
             :title="fileError"
           />
         </div>
@@ -209,7 +209,7 @@ function download() {
             v-if="output && 'error' in output"
             color="error"
             variant="subtle"
-            icon="i-lucide-circle-alert"
+            icon="i-pixelarticons-alert"
             :title="output.error"
           />
           <UFormField
@@ -229,7 +229,7 @@ function download() {
           >
             <CopyButton :value="output.text" />
             <UButton
-              icon="i-lucide-download"
+              icon="i-pixelarticons-download"
               label="Download"
               color="neutral"
               variant="outline"

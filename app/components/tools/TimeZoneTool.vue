@@ -138,7 +138,7 @@ const summary = computed(() => {
                   </span>
                   <UButton
                     v-if="r > 0"
-                    icon="i-lucide-x"
+                    icon="i-pixelarticons-close"
                     color="neutral"
                     variant="ghost"
                     size="xs"

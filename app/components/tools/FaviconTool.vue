@@ -150,7 +150,7 @@ const snippet = htmlSnippet()
       v-if="error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Cannot create favicons"
       :description="error"
     />
@@ -162,7 +162,7 @@ const snippet = htmlSnippet()
             Preview
           </h2>
           <UButton
-            icon="i-lucide-download"
+            icon="i-pixelarticons-download"
             label="Download ZIP"
             :loading="busy"
             @click="download"

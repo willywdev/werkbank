@@ -128,7 +128,7 @@ function download() {
           @drop.prevent="onDrop"
         >
           <UIcon
-            name="i-lucide-folder-up"
+            name="i-pixelarticons-upload"
             class="size-8 text-muted"
           />
           <p class="text-muted">
@@ -137,7 +137,7 @@ function download() {
           <div class="flex flex-wrap justify-center gap-2">
             <UButton
               as="label"
-              icon="i-lucide-file-plus"
+              icon="i-pixelarticons-file-plus"
               color="neutral"
               variant="outline"
             >
@@ -151,7 +151,7 @@ function download() {
             </UButton>
             <UButton
               as="label"
-              icon="i-lucide-folder-plus"
+              icon="i-pixelarticons-folder-plus"
               color="neutral"
               variant="outline"
             >
@@ -172,8 +172,8 @@ function download() {
         <UCollapsible>
           <UButton
             label="Ignored paths"
-            icon="i-lucide-filter"
-            trailing-icon="i-lucide-chevron-down"
+            icon="i-pixelarticons-filter"
+            trailing-icon="i-pixelarticons-chevron-down"
             color="neutral"
             variant="ghost"
           />
@@ -202,7 +202,7 @@ function download() {
             {{ included.length }} file{{ included.length === 1 ? '' : 's' }}
           </h2>
           <UButton
-            icon="i-lucide-trash-2"
+            icon="i-pixelarticons-trash"
             label="Remove all"
             color="neutral"
             variant="ghost"
@@ -220,7 +220,7 @@ function download() {
           <span class="flex shrink-0 items-center gap-2 text-dimmed">
             {{ formatBytes(entry.size) }}
             <UButton
-              icon="i-lucide-x"
+              icon="i-pixelarticons-close"
               color="neutral"
               variant="ghost"
               size="xs"
@@ -264,7 +264,7 @@ function download() {
             />
             <CopyButton :value="output" />
             <UButton
-              icon="i-lucide-download"
+              icon="i-pixelarticons-download"
               label="Download .md"
               color="neutral"
               variant="outline"

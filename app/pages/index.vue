@@ -141,7 +141,7 @@ defineShortcuts({
           ref="search"
           v-model="query"
           type="search"
-          icon="i-lucide-search"
+          icon="i-pixelarticons-search"
           placeholder="Search tools"
           size="xl"
           class="animate-rise mt-2 w-full max-w-2xl"
@@ -152,7 +152,7 @@ defineShortcuts({
           <template #trailing>
             <UButton
               v-if="query"
-              icon="i-lucide-x"
+              icon="i-pixelarticons-close"
               color="neutral"
               variant="link"
               aria-label="Clear search"
@@ -184,7 +184,7 @@ defineShortcuts({
               {{ results.length }} {{ results.length === 1 ? 'result' : 'results' }}
             </p>
             <UButton
-              icon="i-lucide-arrow-left"
+              icon="i-pixelarticons-arrow-left"
               color="neutral"
               variant="outline"
               :label="active ? `Back to ${active.label}` : 'All categories'"
@@ -193,7 +193,7 @@ defineShortcuts({
           </div>
           <UEmpty
             v-if="results.length === 0"
-            icon="i-lucide-search-x"
+            icon="i-pixelarticons-search"
             title="No tool found"
             description="Try a different search term"
           />
@@ -242,7 +242,7 @@ defineShortcuts({
               </div>
             </div>
             <UButton
-              icon="i-lucide-x"
+              icon="i-pixelarticons-close"
               color="neutral"
               variant="outline"
               size="lg"

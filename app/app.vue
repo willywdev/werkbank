@@ -15,7 +15,7 @@
         <UButton
           to="https://github.com/willywdev/werkbank"
           target="_blank"
-          icon="i-lucide-github"
+          icon="i-pixelarticons-github"
           label="Source"
           color="neutral"
           variant="outline"

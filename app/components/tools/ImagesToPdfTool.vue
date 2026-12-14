@@ -98,7 +98,7 @@ async function create() {
       <div class="space-y-4">
         <UButton
           as="label"
-          icon="i-lucide-image-plus"
+          icon="i-pixelarticons-image-plus"
           color="neutral"
           variant="outline"
         >
@@ -136,7 +136,7 @@ async function create() {
             </p>
             <div class="flex justify-between">
               <UButton
-                icon="i-lucide-arrow-left"
+                icon="i-pixelarticons-arrow-left"
                 color="neutral"
                 variant="ghost"
                 size="xs"
@@ -145,7 +145,7 @@ async function create() {
                 @click="move(i, -1)"
               />
               <UButton
-                icon="i-lucide-x"
+                icon="i-pixelarticons-close"
                 color="neutral"
                 variant="ghost"
                 size="xs"
@@ -153,7 +153,7 @@ async function create() {
                 @click="remove(i)"
               />
               <UButton
-                icon="i-lucide-arrow-right"
+                icon="i-pixelarticons-arrow-right"
                 color="neutral"
                 variant="ghost"
                 size="xs"
@@ -195,7 +195,7 @@ async function create() {
       </div>
       <template #footer>
         <UButton
-          icon="i-lucide-file-down"
+          icon="i-pixelarticons-download"
           :label="files.length > 1 ? `Create PDF with ${files.length} pages` : 'Create PDF'"
           :loading="busy"
           :disabled="!files.length"
@@ -208,7 +208,7 @@ async function create() {
       v-if="error"
       color="error"
       variant="subtle"
-      icon="i-lucide-circle-alert"
+      icon="i-pixelarticons-alert"
       title="Something went wrong"
       :description="error"
     />

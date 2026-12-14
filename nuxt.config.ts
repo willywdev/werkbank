@@ -9,6 +9,8 @@ export default defineNuxtConfig({
   // locally under /. NUXT_APP_BASE_URL controls this at build time.
   app: {
     baseURL: process.env.NUXT_APP_BASE_URL || '/',
+    // Short fade and rise between pages (styles in main.css).
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       // Dark only: the design has no light theme.
       htmlAttrs: { lang: 'en', class: 'dark' },

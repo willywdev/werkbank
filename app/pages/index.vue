@@ -14,12 +14,19 @@ definePageMeta({
 const route = useRoute()
 const router = useRouter()
 
-const activeId = computed(() => typeof route.params.id === 'string' ? route.params.id : undefined)
+const routeId = () => typeof route.params.id === 'string' ? route.params.id : undefined
+
+// The open category lives in local state so the view can change in the same
+// frame as the animation starts; the URL follows right after.
+const activeId = ref(routeId())
 const active = computed(() => activeId.value ? findCategory(activeId.value) : undefined)
 
 if (activeId.value && !active.value) {
   throw createError({ statusCode: 404, statusMessage: 'Category not found', fatal: true })
 }
+
+// Cards rise in on the first load only, not when they come back from a category.
+const switched = ref(false)
 
 const activeTools = computed(() => active.value ? toolsInCategory(active.value.id) : [])
 const others = computed(() => categories.filter(category => category.id !== active.value?.id))
@@ -46,33 +53,50 @@ function prefersReducedMotion() {
 }
 
 /**
- * Switches between the overview and a category. Where the browser supports
- * view transitions, the change is animated: the card becomes the heading and
- * the remaining cards glide into place.
+ * Switches the view between the overview and a category. Where the browser
+ * supports view transitions, the change is animated: the card becomes the
+ * heading and the remaining cards glide into place. The DOM update inside the
+ * transition is synchronous state plus one render, so nothing waits on the
+ * router while the page is frozen for the snapshot.
  */
-async function show(id?: string) {
-  const previous = active.value?.id
+async function switchTo(id: string | undefined) {
+  if (id === activeId.value) {
+    return
+  }
+  switched.value = true
   const update = async () => {
-    await router.push(id ? `/categories/${id}` : '/')
+    activeId.value = id
     await nextTick()
   }
-
   if (!document.startViewTransition || prefersReducedMotion()) {
     await update()
-  } else {
-    await document.startViewTransition(update).finished
+    return
   }
+  await document.startViewTransition(update).updateCallbackDone
+}
+
+async function show(id?: string) {
+  const previous = activeId.value
+  await switchTo(id)
+  await router.push(id ? `/categories/${id}` : '/')
 
   if (id) {
     heading.value?.focus({ preventScroll: true })
     const top = browse.value?.getBoundingClientRect().top ?? 0
-    if (top < 0 || top > window.innerHeight * 0.5) {
+    if (top < 0 || top > window.innerHeight * 0.6) {
       browse.value?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
     }
   } else if (previous) {
     document.querySelector<HTMLElement>(`[data-category="${previous}"]`)?.focus({ preventScroll: true })
   }
 }
+
+// Back and forward buttons change the route without show(): animate those too.
+watch(() => route.fullPath, () => {
+  if (route.meta.key === 'home') {
+    switchTo(routeId())
+  }
+})
 
 defineShortcuts({
   '/': () => search.value?.inputRef?.focus(),
@@ -88,13 +112,19 @@ defineShortcuts({
   <div>
     <section class="bg-grid border-b border-default">
       <UContainer class="flex flex-col gap-5 py-12 sm:py-14">
-        <p class="font-mono text-[13px] text-dimmed">
+        <p class="animate-rise font-mono text-[13px] text-dimmed">
           {{ tools.length }} tools · runs offline in your browser
         </p>
-        <h1 class="max-w-3xl font-display text-4xl leading-[1.06] font-semibold tracking-[-0.02em] text-highlighted sm:text-5xl">
+        <h1
+          class="animate-rise max-w-3xl font-display text-4xl leading-[1.06] font-semibold tracking-[-0.02em] text-highlighted sm:text-5xl"
+          style="animation-delay: 40ms"
+        >
           Encode, convert and generate. <span class="text-primary">Nothing leaves your browser</span>
         </h1>
-        <p class="max-w-xl text-lg text-muted">
+        <p
+          class="animate-rise max-w-xl text-lg text-muted"
+          style="animation-delay: 80ms"
+        >
           Small tools for developers and anyone who works with data. No account, no tracking, no server.
         </p>
         <UInput
@@ -104,7 +134,8 @@ defineShortcuts({
           icon="i-lucide-search"
           placeholder="Search tools"
           size="xl"
-          class="mt-2 w-full max-w-2xl"
+          class="animate-rise mt-2 w-full max-w-2xl"
+          style="animation-delay: 120ms"
           :ui="{ base: 'h-14 border-2 border-accented bg-muted font-mono shadow-hard ring-0 focus-visible:border-primary focus-visible:ring-0', trailing: 'pe-3' }"
           aria-label="Search tools"
         >
@@ -137,7 +168,12 @@ defineShortcuts({
             title="No tool found"
             description="Try a different search term"
           />
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <TransitionGroup
+            name="result"
+            appear
+            tag="div"
+            class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          >
             <ToolCard
               v-for="tool in results"
               :key="tool.id"
@@ -145,7 +181,7 @@ defineShortcuts({
               :meta="findCategory(tool.category)?.label"
               :accent="findCategory(tool.category)?.accent"
             />
-          </div>
+          </TransitionGroup>
         </template>
 
         <template v-else-if="active">
@@ -196,7 +232,7 @@ defineShortcuts({
               :key="tool.id"
               :tool="tool"
               class="animate-rise"
-              :style="{ animationDelay: `${120 + Math.min(index, 5) * 50}ms` }"
+              :style="{ animationDelay: `${60 + Math.min(index, 5) * 40}ms` }"
             />
           </div>
 

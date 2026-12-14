@@ -112,15 +112,36 @@
     box-shadow: var(--shadow-hard-lg);
   }
 
+  /* Pressed: the card sinks into its shadow, like a key. */
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 #000;
+    transition-duration: 60ms;
+  }
+
+  & .keycap {
+    transition: color 160ms, border-color 160ms;
+  }
+
   &:hover .keycap {
     color: var(--cat, var(--ui-primary));
     border-color: var(--cat, var(--ui-primary));
   }
 
+  & .category-tile {
+    transition: transform 200ms var(--ease-out-quint);
+  }
+
+  &:hover .category-tile {
+    transform: rotate(-6deg);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
 
-    &:hover {
+    &:hover,
+    &:active,
+    &:hover .category-tile {
       transform: none;
     }
   }
@@ -145,47 +166,104 @@
   box-shadow: var(--shadow-hard-sm);
 }
 
-/* Tools of an opened category rise in one after another. */
+/*
+ * Motion: one easing curve, short durations, transform and opacity only.
+ * Every animation below is switched off for prefers-reduced-motion.
+ */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
 }
 
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+
+  60% {
+    transform: scale(1.15);
+  }
+}
+
+/* Entrances: the hero once on load, tools of an opened category, search results. */
 .animate-rise {
-  animation: rise 420ms var(--ease-out-quint) both;
+  animation: rise 280ms var(--ease-out-quint) both;
+}
+
+.animate-pop {
+  animation: pop 260ms var(--ease-out-quint);
+}
+
+/* Search results: enter with a rise, leave quickly, the rest slides into place. */
+.result-enter-active {
+  transition: opacity 200ms var(--ease-out-quint), transform 200ms var(--ease-out-quint);
+}
+
+.result-leave-active {
+  position: absolute;
+  transition: opacity 100ms ease-out;
+}
+
+.result-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.result-leave-to {
+  opacity: 0;
+}
+
+.result-move {
+  transition: transform 220ms var(--ease-out-quint);
+}
+
+/* Page changes between home and a tool: a short fade and rise. */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 140ms ease-out, transform 140ms var(--ease-out-quint);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.page-leave-to {
+  opacity: 0;
 }
 
 /*
  * Opening and closing a category runs inside a view transition: the card
- * morphs into the heading, the other cards glide to their new places.
- * Snapshots keep their aspect ratio so text never stretches.
+ * morphs into the heading, the other cards glide to their new places. Only
+ * the category cards are animated; the rest of the page switches at once and
+ * the tools rise in on their own, which keeps the transition light.
  */
 ::view-transition-group(*) {
-  animation-duration: 480ms;
+  animation-duration: 300ms;
   animation-timing-function: var(--ease-out-quint);
 }
 
-::view-transition-old(*),
-::view-transition-new(*) {
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(*.category),
+::view-transition-new(*.category) {
   height: 100%;
   object-fit: none;
   object-position: left top;
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 240ms;
-}
-
-/* A category card changes shape: fade the old look out fast, the new one in late. */
+/* A category card changes shape: the old look fades out, the new one in. */
 ::view-transition-old(*.category) {
-  animation: 220ms ease-out both vt-fade-out;
+  animation: 120ms ease-out both vt-fade-out;
 }
 
 ::view-transition-new(*.category) {
-  animation: 280ms 60ms ease-out both vt-fade-in;
+  animation: 180ms 40ms ease-out both vt-fade-in;
 }
 
 @keyframes vt-fade-out {
@@ -201,8 +279,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-rise {
+  .animate-rise,
+  .animate-pop {
     animation: none;
+  }
+
+  .result-enter-active,
+  .result-leave-active,
+  .result-move,
+  .page-enter-active,
+  .page-leave-active {
+    transition: none;
   }
 
   ::view-transition-group(*),

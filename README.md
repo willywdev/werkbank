@@ -4,7 +4,7 @@ Small browser tools for everyday dev work: generators, encoders, converters,
 a JSON formatter, regex tester, diff, map tools and so on.
 
 Everything runs client-side. No backend, no tracking, input stays on your
-machine. Live at https://willywdev.github.io/werkbank/
+machine. Live at https://werkbank.willyw.dev/
 
 ## Development
 

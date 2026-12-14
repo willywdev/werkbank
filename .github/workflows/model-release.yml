@@ -1,0 +1,59 @@
+name: Publish optional model
+
+# Packs Qwen2.5-Coder-1.5B-Instruct (4-bit, for Transformers.js) into one ZIP
+# and attaches it to a GitHub release. Users of the commit message tool download
+# it and drop it on the page; the page checks every file against the SHA-256
+# list in app/utils/llm.ts. The model is not part of the Pages site.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-mq2d8n]
+    paths: [.github/workflows/model-release.yml]
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      REPO: onnx-community/Qwen2.5-Coder-1.5B-Instruct
+      REVISION: 774cc908b6c2be23bc4e8d4e401e4f8b8fba7daf
+      NAME: qwen2.5-coder-1.5b-instruct
+      TAG: model-qwen2.5-coder-1.5b-instruct-q4f16
+    steps:
+      - name: Download pinned files
+        run: |
+          set -euo pipefail
+          mkdir -p "$NAME/onnx"
+          for f in config.json generation_config.json tokenizer.json tokenizer_config.json onnx/model_q4f16.onnx; do
+            curl -fsSL --retry 3 -o "$NAME/$f" "https://huggingface.co/$REPO/resolve/$REVISION/$f"
+          done
+          echo "0e33cbfde4be371039daad0032fb3782170442e6901a25d4deabe96117b89882  $NAME/onnx/model_q4f16.onnx" | sha256sum -c
+          echo "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa  $NAME/tokenizer.json" | sha256sum -c
+          sha256sum "$NAME"/*.json "$NAME"/onnx/* | tee checksums.txt
+          ls -l "$NAME" "$NAME/onnx"
+
+      - name: Pack as uncompressed ZIP
+        run: |
+          python3 - <<'PY'
+          import os, zipfile
+          name = os.environ['NAME']
+          with zipfile.ZipFile(f'{name}.zip', 'w', zipfile.ZIP_STORED, allowZip64=False) as z:
+              for root, _, files in os.walk(name):
+                  for f in sorted(files):
+                      z.write(os.path.join(root, f))
+          PY
+          sha256sum "$NAME.zip" | tee -a checksums.txt
+          ls -l "$NAME.zip"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" "$NAME.zip" checksums.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title "Model: Qwen2.5-Coder 1.5B (4-bit) for the commit message tool" \
+            --notes "Optional, larger model for https://werkbank.willyw.dev/tools/commit-message. Download the ZIP and drop it on the page; it is checked and stored in your browser. Source: https://huggingface.co/$REPO (revision $REVISION, Apache 2.0)."

@@ -38,7 +38,10 @@ Pushes to `main` are built and deployed to GitHub Pages by
 The site sets a strict CSP via `<meta>` tag (see `modules/csp`). The only
 external requests are OpenStreetMap tiles on the map pages. Heavy assets (OCR
 data, the pdf.js fonts, the background removal model) are served from the site
-itself and only loaded by the tools that need them. Security issues:
+itself and only loaded by the tools that need them. The language model of the
+commit message tool (about 555 MB) is downloaded once per build from a pinned
+Hugging Face commit, checked against its SHA-256 and served in 64 MiB parts
+(see `modules/llm-assets.ts`); browsers only fetch it after a click. Security issues:
 see [SECURITY.md](SECURITY.md).
 
 ## Credits
@@ -52,3 +55,7 @@ see [SECURITY.md](SECURITY.md).
 - The background remover uses the u2netp model from
   [U²-Net](https://github.com/xuebinqin/U-2-Net) (Apache 2.0), run with
   [ONNX Runtime Web](https://onnxruntime.ai/) (MIT).
+- The commit message generator runs
+  [Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct)
+  (Apache 2.0) with [Transformers.js](https://github.com/huggingface/transformers.js)
+  (Apache 2.0).

@@ -69,6 +69,17 @@ export const tools: ToolDefinition[] = [
     component: () => import('../components/tools/FilesToPromptTool.vue')
   },
   {
+    id: 'commit-message',
+    code: 'GIT',
+    name: 'Commit Message Generator',
+    description: 'Turn a git diff or a few words into a Conventional Commit message. Rules find type and scope, a small AI model on your device writes the text.',
+    category: 'development',
+    also: ['ai'],
+    icon: 'i-pixelarticons-git-commit',
+    keywords: ['git', 'commit', 'commit message', 'conventional commits', 'semantic commit', 'diff', 'patch', 'changelog', 'feat', 'fix', 'llm', 'local ai', 'webgpu', 'commit nachricht', 'commit-nachricht', 'commit message schreiben', 'commit beschreibung', 'ki', 'ai', 'git diff'],
+    component: () => import('../components/tools/CommitMessageTool.vue')
+  },
+  {
     id: 'invisible-characters',
     code: 'INV',
     name: 'Invisible Characters',

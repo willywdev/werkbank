@@ -10,3 +10,7 @@ allowBuilds:
 overrides:
   tar@<8.0.2: ^8.1.8
   readdir-glob>minimatch: ^11.0.8
+  # The commit tool only runs transformers.js in the browser; its Node.js
+  # backends (native ONNX runtime, image library) are never loaded.
+  '@huggingface/transformers>onnxruntime-node': '-'
+  '@huggingface/transformers>sharp': '-'

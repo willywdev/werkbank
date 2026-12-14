@@ -23,10 +23,10 @@ const REVISION = '604bb1988ff789d5024d589c63cf9ae81c0c8ab5'
 const MODEL_FILE = 'onnx/model_q4f16.onnx'
 const MODEL_SHA256 = '60c076ac0d3910881fe0cad75997e803459a5f71bb74bcbcd82407ef83db7ba0'
 const SMALL_FILES: Record<string, string> = {
-  'config.json': '',
-  'generation_config.json': '',
+  'config.json': '0cc602159ab086bffa8500296b95f067dfc6b690863f7393b3ac5c82137c059b',
+  'generation_config.json': '519a8db66fcfd0d18731eb75169ff8393a6f9c479fd50142fb5ee2580bb9ae64',
   'tokenizer.json': '9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa',
-  'tokenizer_config.json': ''
+  'tokenizer_config.json': '6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430'
 }
 const PART_BYTES = 64 * 1024 * 1024
 const ORT_FILES = ['ort-wasm-simd-threaded.asyncify.mjs', 'ort-wasm-simd-threaded.asyncify.wasm']
@@ -84,8 +84,7 @@ async function ensureModel(dir: string): Promise<void> {
     if (existsSync(join(dir, file))) continue
     const body = Buffer.from(await (await download(`https://huggingface.co/${REPO}/resolve/${REVISION}/${file}`)).arrayBuffer())
     const sha256 = createHash('sha256').update(body).digest('hex')
-    console.info(`[llm-assets] ${file} sha256 ${sha256}`)
-    if (expected && sha256 !== expected) throw new Error(`${file}: SHA-256 ${sha256} does not match the pinned ${expected}`)
+    if (sha256 !== expected) throw new Error(`${file}: SHA-256 ${sha256} does not match the pinned ${expected}`)
     writeFileSync(join(dir, file), body)
   }
   await downloadModel(dir)

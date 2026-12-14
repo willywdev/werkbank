@@ -43,6 +43,21 @@
 | 19 | Coordinate transformation (geo) | Geo | [x] | [x] | [x] |
 | 20 | Image converter | File Converters | [x] | [x] | [x] |
 | 21 | Data converter (JSON, YAML, CSV, TSV) | File Converters | [x] | [x] | [x] |
+| 22 | Token counter | AI & Prompts | [x] | [x] | [x] |
+| 23 | Text chunker | AI & Prompts | [x] | [x] | [x] |
+| 24 | Files to prompt | AI & Prompts | [x] | [x] | [x] |
+| 25 | Invisible characters | AI & Prompts | [x] | [x] | [x] |
+| 26 | JSON Schema generator and validator | AI & Prompts | [x] | [x] | [x] |
+| 27 | SQL formatter | Development | [x] | [x] | [x] |
+| 28 | cURL converter | Development | [x] | [x] | [x] |
+| 29 | Number base converter | Development | [x] | [x] | [x] |
+| 30 | Markdown preview | Text | [x] | [x] | [x] |
+| 31 | Test data generator | Generators | [x] | [x] | [x] |
+| 32 | Favicon generator | Generators | [x] | [x] | [x] |
+| 33 | PDF tools | File Converters | [x] | [x] | [x] |
+| 34 | Text recognition (OCR) | File Converters | [x] | [x] | [x] |
+| 35 | Time zone planner | Date & Time | [x] | [x] | [x] |
+| 36 | GPX & GeoJSON viewer | Geo | [x] | [x] | [x] |
 
 ## Wrap-up
 

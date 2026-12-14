@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import 'leaflet/dist/leaflet.css'
-import type { CircleMarker, Map as LeafletMap } from 'leaflet'
+import type { GeoJsonObject } from 'geojson'
+import type { CircleMarker, GeoJSON as GeoJsonLayer, Map as LeafletMap } from 'leaflet'
 import { normalizeLongitude, type LatLng } from '~/utils/coordinates'
 import { OSM_TILE_OPTIONS, OSM_TILE_URL } from '~/utils/osm'
 
@@ -8,8 +9,11 @@ const props = withDefaults(defineProps<{
   marker?: LatLng
   center?: LatLng
   zoom?: number
+  /** Shapes to draw; the map zooms to fit them. */
+  geojson?: GeoJsonObject
 }>(), {
   marker: undefined,
+  geojson: undefined,
   center: () => ({ lat: 48, lng: 10 }),
   zoom: 4
 })
@@ -22,6 +26,7 @@ const emit = defineEmits<{
 const container = ref<HTMLElement>()
 let map: LeafletMap | undefined
 let markerLayer: CircleMarker | undefined
+let geoLayer: GeoJsonLayer | undefined
 let leaflet: typeof import('leaflet') | undefined
 
 // Leaflet needs `window`, so it is loaded only in the browser and only on the map pages.
@@ -34,6 +39,7 @@ onMounted(async () => {
   map.on('mousemove', event => emit('cursor', { lat: event.latlng.lat, lng: normalizeLongitude(event.latlng.lng) }))
   map.on('mouseout', () => emit('cursor', undefined))
   updateMarker(props.marker)
+  updateGeojson(props.geojson)
 })
 
 onBeforeUnmount(() => {
@@ -57,6 +63,22 @@ function updateMarker(point: LatLng | undefined) {
 }
 
 watch(() => props.marker, updateMarker)
+
+function updateGeojson(data: GeoJsonObject | undefined) {
+  if (!map || !leaflet) return
+  geoLayer?.remove()
+  geoLayer = undefined
+  if (!data) return
+  // Points are drawn as vector circles, so no marker images are needed.
+  geoLayer = leaflet.geoJSON(data, {
+    style: { color: '#22d3ee', weight: 3 },
+    pointToLayer: (_feature, latlng) => leaflet!.circleMarker(latlng, { radius: 6, color: '#0e7490', weight: 2, fillColor: '#22d3ee', fillOpacity: 0.7 })
+  }).addTo(map)
+  const bounds = geoLayer.getBounds()
+  if (bounds.isValid()) map.fitBounds(bounds, { padding: [24, 24], maxZoom: 16 })
+}
+
+watch(() => props.geojson, updateGeojson)
 
 function flyTo(point: LatLng, zoom?: number) {
   map?.flyTo(point, zoom ?? Math.max(map.getZoom(), 12))

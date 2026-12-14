@@ -10,17 +10,68 @@ import type { ToolCategory, ToolDefinition } from './types'
  * accent color and icon so it is easy to recognise and find again.
  */
 export const categories: ToolCategory[] = [
-  { id: 'generators', label: 'Generators', description: 'Passwords, unique IDs and QR codes', icon: 'i-lucide-dices', accent: '#5eead4' },
+  { id: 'ai', label: 'AI & Prompts', description: 'Tokens, chunks, prompt bundles and JSON Schema', icon: 'i-lucide-brain-circuit', accent: '#e879f9' },
+  { id: 'generators', label: 'Generators', description: 'Passwords, IDs, QR codes, test data and favicons', icon: 'i-lucide-dices', accent: '#5eead4' },
   { id: 'encoding', label: 'Encoding & Hashing', description: 'Hashes, Base64, URL encoding and JWTs', icon: 'i-lucide-binary', accent: '#a78bfa' },
-  { id: 'development', label: 'Development', description: 'JSON, regex, diffs, colors and cron', icon: 'i-lucide-code', accent: '#60a5fa' },
-  { id: 'text', label: 'Text', description: 'Counts, case conversion and line tools', icon: 'i-lucide-type', accent: '#f9a8d4' },
-  { id: 'time', label: 'Date & Time', description: 'Unix timestamps and date math', icon: 'i-lucide-calendar-clock', accent: '#fbbf24' },
+  { id: 'development', label: 'Development', description: 'JSON, regex, SQL, cURL, number bases and more', icon: 'i-lucide-code', accent: '#60a5fa' },
+  { id: 'text', label: 'Text', description: 'Counts, case conversion, line tools and Markdown', icon: 'i-lucide-type', accent: '#f9a8d4' },
+  { id: 'time', label: 'Date & Time', description: 'Unix timestamps, date math and time zones', icon: 'i-lucide-calendar-clock', accent: '#fbbf24' },
   { id: 'calculators', label: 'Calculators & Converters', description: 'Units, percentages and VAT', icon: 'i-lucide-calculator', accent: '#fb923c' },
-  { id: 'files', label: 'File Converters', description: 'Images and data formats', icon: 'i-lucide-file-cog', accent: '#a3e635' },
-  { id: 'geo', label: 'Geo', description: 'Map coordinates and transformations', icon: 'i-lucide-map', accent: '#f87171' }
+  { id: 'files', label: 'File Converters', description: 'Images, PDFs, OCR and data formats', icon: 'i-lucide-file-cog', accent: '#a3e635' },
+  { id: 'geo', label: 'Geo', description: 'Coordinates, transformations and GPX/GeoJSON', icon: 'i-lucide-map', accent: '#f87171' }
 ]
 
 export const tools: ToolDefinition[] = [
+  {
+    id: 'token-counter',
+    code: 'TOK',
+    name: 'Token Counter',
+    description: 'Count the tokens of a text with the GPT tokenizers, see each token and how much of a context window it fills.',
+    category: 'ai',
+    icon: 'i-lucide-coins',
+    keywords: ['tokens', 'tokenizer', 'gpt', 'llm', 'context window', 'tiktoken', 'o200k', 'cl100k', 'prompt'],
+    component: () => import('../components/tools/TokenTool.vue')
+  },
+  {
+    id: 'text-chunker',
+    code: 'CHK',
+    name: 'Text Chunker',
+    description: 'Split long text into chunks by characters or tokens with overlap, for RAG and embeddings. Export as JSON.',
+    category: 'ai',
+    icon: 'i-lucide-scissors-line-dashed',
+    keywords: ['chunk', 'split', 'rag', 'embedding', 'overlap', 'llm', 'vector'],
+    component: () => import('../components/tools/ChunkTool.vue')
+  },
+  {
+    id: 'files-to-prompt',
+    code: 'F2P',
+    name: 'Files to Prompt',
+    description: 'Drop files or a folder and get one Markdown document with a file tree and code blocks to paste into an AI chat.',
+    category: 'ai',
+    icon: 'i-lucide-files',
+    keywords: ['prompt', 'context', 'codebase', 'concatenate', 'bundle', 'markdown', 'llm', 'folder'],
+    component: () => import('../components/tools/FilesToPromptTool.vue')
+  },
+  {
+    id: 'invisible-characters',
+    code: 'INV',
+    name: 'Invisible Characters',
+    description: 'Find and remove zero-width characters, hidden Unicode tags, bidi controls, odd spaces and smart quotes.',
+    category: 'ai',
+    icon: 'i-lucide-scan-eye',
+    keywords: ['zero width', 'unicode', 'hidden text', 'prompt injection', 'tag characters', 'nbsp', 'smart quotes', 'clean', 'sanitize'],
+    component: () => import('../components/tools/InvisibleTool.vue')
+  },
+  {
+    id: 'json-schema',
+    code: 'JSC',
+    name: 'JSON Schema',
+    description: 'Generate a JSON Schema from example data and validate JSON against a schema, e.g. for tool calls and structured output.',
+    category: 'ai',
+    icon: 'i-lucide-file-check-2',
+    keywords: ['schema', 'validate', 'validator', 'structured output', 'function calling', 'tool use', 'draft 2020-12'],
+    component: () => import('../components/tools/JsonSchemaTool.vue')
+  },
   {
     id: 'password',
     code: 'PWD',
@@ -230,6 +281,106 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-file-spreadsheet',
     keywords: ['json', 'yaml', 'yml', 'csv', 'tsv', 'excel', 'spreadsheet', 'table', 'convert', 'export'],
     component: () => import('../components/tools/DataConverterTool.vue')
+  },
+  {
+    id: 'sql-formatter',
+    code: 'SQL',
+    name: 'SQL Formatter',
+    description: 'Format and minify SQL for PostgreSQL, MySQL, SQLite, SQL Server and other dialects.',
+    category: 'development',
+    icon: 'i-lucide-database',
+    keywords: ['sql', 'format', 'beautify', 'pretty print', 'minify', 'query', 'postgres', 'mysql'],
+    component: () => import('../components/tools/SqlTool.vue')
+  },
+  {
+    id: 'curl-converter',
+    code: 'CRL',
+    name: 'cURL Converter',
+    description: 'Turn a cURL command into JavaScript fetch, Python requests or HTTPie.',
+    category: 'development',
+    icon: 'i-lucide-terminal',
+    keywords: ['curl', 'fetch', 'python', 'requests', 'httpie', 'http', 'api', 'convert'],
+    component: () => import('../components/tools/CurlTool.vue')
+  },
+  {
+    id: 'number-base',
+    code: 'BIN',
+    name: 'Number Base Converter',
+    description: 'Convert integers between binary, octal, decimal, hex and any base, with two\'s complement and bit operations.',
+    category: 'development',
+    icon: 'i-lucide-binary',
+    keywords: ['binary', 'hex', 'hexadecimal', 'octal', 'decimal', 'radix', 'bits', 'twos complement', 'bitwise'],
+    component: () => import('../components/tools/NumberBaseTool.vue')
+  },
+  {
+    id: 'markdown',
+    code: 'MD',
+    name: 'Markdown Preview',
+    description: 'Preview Markdown live, convert it to HTML and turn HTML back into Markdown.',
+    category: 'text',
+    icon: 'i-lucide-file-text',
+    keywords: ['markdown', 'md', 'html', 'preview', 'convert', 'gfm'],
+    component: () => import('../components/tools/MarkdownTool.vue')
+  },
+  {
+    id: 'test-data',
+    code: 'FAK',
+    name: 'Test Data Generator',
+    description: 'Generate made-up people with names, e-mails, addresses and valid IBANs as JSON, CSV or SQL.',
+    category: 'generators',
+    icon: 'i-lucide-users',
+    keywords: ['fake', 'mock', 'dummy', 'sample data', 'faker', 'seed', 'iban', 'csv', 'sql'],
+    component: () => import('../components/tools/TestDataTool.vue')
+  },
+  {
+    id: 'favicon',
+    code: 'ICO',
+    name: 'Favicon Generator',
+    description: 'Create favicon.ico, PNG icons, the Apple touch icon and a web manifest from one image.',
+    category: 'generators',
+    icon: 'i-lucide-app-window',
+    keywords: ['favicon', 'ico', 'icon', 'apple touch icon', 'manifest', 'pwa'],
+    component: () => import('../components/tools/FaviconTool.vue')
+  },
+  {
+    id: 'pdf-tools',
+    code: 'PDF',
+    name: 'PDF Tools',
+    description: 'Merge PDFs, split or extract pages, rotate pages and extract the text.',
+    category: 'files',
+    icon: 'i-lucide-file-stack',
+    keywords: ['pdf', 'merge', 'combine', 'split', 'extract', 'rotate', 'pages', 'text'],
+    component: () => import('../components/tools/PdfTool.vue')
+  },
+  {
+    id: 'ocr',
+    code: 'OCR',
+    name: 'Text Recognition (OCR)',
+    description: 'Read text from images and screenshots in English and German, entirely on your device.',
+    category: 'files',
+    icon: 'i-lucide-scan-text',
+    keywords: ['ocr', 'text recognition', 'image to text', 'screenshot', 'tesseract', 'scan'],
+    component: () => import('../components/tools/OcrTool.vue')
+  },
+  {
+    id: 'time-zones',
+    code: 'TZ',
+    name: 'Time Zone Planner',
+    description: 'Compare the hours of a day across several time zones and find a meeting time that works everywhere.',
+    category: 'time',
+    icon: 'i-lucide-globe',
+    keywords: ['time zone', 'timezone', 'world clock', 'meeting', 'planner', 'utc', 'offset'],
+    component: () => import('../components/tools/TimeZoneTool.vue')
+  },
+  {
+    id: 'geo-files',
+    code: 'GPX',
+    name: 'GPX & GeoJSON Viewer',
+    description: 'Show GPX, KML and GeoJSON files on a map, see their length and convert between the formats.',
+    category: 'geo',
+    icon: 'i-lucide-route',
+    keywords: ['gpx', 'kml', 'geojson', 'track', 'route', 'map', 'convert', 'viewer'],
+    component: () => import('../components/tools/GeoFileTool.vue')
   }
 ]
 

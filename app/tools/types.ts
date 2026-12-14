@@ -1,7 +1,8 @@
 import type { Component } from 'vue'
 
 export type ToolCategoryId
-  = | 'generators'
+  = | 'ai'
+    | 'generators'
     | 'encoding'
     | 'development'
     | 'text'

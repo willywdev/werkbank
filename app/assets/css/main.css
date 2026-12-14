@@ -108,13 +108,13 @@
 
   &:hover {
     transform: translate(-2px, -2px);
-    border-color: var(--ui-primary);
+    border-color: var(--cat, var(--ui-primary));
     box-shadow: var(--shadow-hard-lg);
   }
 
   &:hover .keycap {
-    color: var(--ui-primary);
-    border-color: var(--ui-primary);
+    color: var(--cat, var(--ui-primary));
+    border-color: var(--cat, var(--ui-primary));
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -131,4 +131,83 @@
     linear-gradient(rgb(238 240 245 / 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgb(238 240 245 / 0.03) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* Square tile in the category color: the quickest way to spot a category. */
+@utility category-tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  background: var(--cat);
+  color: var(--color-ink-950);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+/* Tools of an opened category rise in one after another. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.animate-rise {
+  animation: rise 420ms var(--ease-out-quint) both;
+}
+
+/*
+ * Opening and closing a category runs inside a view transition: the card
+ * morphs into the heading, the other cards glide to their new places.
+ * Snapshots keep their aspect ratio so text never stretches.
+ */
+::view-transition-group(*) {
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease-out-quint);
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+}
+
+/* A category card changes shape: fade the old look out fast, the new one in late. */
+::view-transition-old(*.category) {
+  animation: 220ms ease-out both vt-fade-out;
+}
+
+::view-transition-new(*.category) {
+  animation: 280ms 60ms ease-out both vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

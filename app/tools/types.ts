@@ -16,6 +16,8 @@ export interface ToolCategory {
   /** One short line that sums up the tools in the category. */
   description: string
   icon: string
+  /** Identity color of the category (hex), used on its tile and hover states. */
+  accent: string
 }
 
 export interface ToolDefinition {

@@ -4,34 +4,67 @@ import type { ToolCategory, ToolDefinition } from '~/tools/types'
 const props = defineProps<{
   category: ToolCategory
   tools: ToolDefinition[]
+  /** Small one-line version, used for the other categories below an open one. */
+  compact?: boolean
 }>()
 
+const emit = defineEmits<{ open: [id: string] }>()
+
+const href = useRouter().resolve(`/categories/${props.category.id}`).href
+
 const count = computed(() => `${props.tools.length} ${props.tools.length === 1 ? 'tool' : 'tools'}`)
+
+/** Plain clicks open the category in place; modified clicks keep the link behavior. */
+function onClick(event: MouseEvent) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+    return
+  }
+  event.preventDefault()
+  emit('open', props.category.id)
+}
 </script>
 
 <template>
-  <NuxtLink
-    :to="`/categories/${category.id}`"
-    class="brutal-card group flex flex-col gap-4 p-5"
+  <a
+    :href="href"
+    :data-category="category.id"
+    :style="{ '--cat': category.accent, 'viewTransitionName': `cat-${category.id}`, 'viewTransitionClass': 'category' }"
+    :class="compact
+      ? 'brutal-card flex items-center gap-3 p-3'
+      : 'brutal-card flex flex-col gap-4 p-5'"
+    @click="onClick"
   >
-    <span class="flex items-center justify-between gap-3">
+    <span
+      class="category-tile"
+      :class="compact ? 'size-8' : 'size-10'"
+    >
       <UIcon
         :name="category.icon"
-        class="size-5 text-muted transition-colors group-hover:text-primary"
+        :class="compact ? 'size-4' : 'size-5'"
       />
-      <span class="font-mono text-xs text-dimmed">{{ count }}</span>
     </span>
-    <span class="flex flex-col gap-1">
-      <span class="font-display text-xl leading-tight font-semibold text-highlighted">{{ category.label }}</span>
-      <span class="text-sm text-muted">{{ category.description }}</span>
-    </span>
-    <span class="mt-auto hidden flex-wrap gap-1.5 sm:flex">
-      <kbd
-        v-for="tool in tools"
-        :key="tool.id"
-        class="keycap"
-        :title="tool.name"
-      >{{ tool.code }}</kbd>
-    </span>
-  </NuxtLink>
+
+    <template v-if="compact">
+      <span class="min-w-0 flex-1 truncate font-display text-[15px] font-semibold text-highlighted">{{ category.label }}</span>
+      <span class="font-mono text-xs text-dimmed">{{ tools.length }}</span>
+    </template>
+
+    <template v-else>
+      <span class="flex flex-col gap-1">
+        <span class="flex items-baseline justify-between gap-3">
+          <span class="font-display text-xl leading-tight font-semibold text-highlighted">{{ category.label }}</span>
+          <span class="shrink-0 font-mono text-xs text-dimmed">{{ count }}</span>
+        </span>
+        <span class="text-sm text-muted">{{ category.description }}</span>
+      </span>
+      <span class="mt-auto hidden flex-wrap gap-1.5 sm:flex">
+        <kbd
+          v-for="tool in tools"
+          :key="tool.id"
+          class="keycap"
+          :title="tool.name"
+        >{{ tool.code }}</kbd>
+      </span>
+    </template>
+  </a>
 </template>

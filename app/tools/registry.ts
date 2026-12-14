@@ -12,12 +12,12 @@ import type { PopularTask, ToolCategory, ToolCategoryId, ToolDefinition } from '
 export const categories: ToolCategory[] = [
   { id: 'ai', label: 'AI & Prompts', description: 'Tokens, chunks, prompt bundles and JSON Schema', icon: 'i-pixelarticons-robot', accent: '#e879f9' },
   { id: 'generators', label: 'Generators', description: 'Passwords, IDs, QR codes, test data and favicons', icon: 'i-pixelarticons-dice', accent: '#5eead4' },
-  { id: 'encoding', label: 'Encoding & Hashing', description: 'Hashes, Base64, URL encoding and JWTs', icon: 'i-pixelarticons-binary', accent: '#a78bfa' },
+  { id: 'encoding', label: 'Encoding & Hashing', description: 'Hashes, Base64, URL encoding, JWTs and encryption', icon: 'i-pixelarticons-binary', accent: '#a78bfa' },
   { id: 'development', label: 'Development', description: 'JSON, regex, SQL, cURL, number bases and more', icon: 'i-pixelarticons-code', accent: '#60a5fa' },
   { id: 'text', label: 'Text', description: 'Counts, case conversion, line tools and Markdown', icon: 'i-pixelarticons-text-start-t', accent: '#f9a8d4' },
   { id: 'time', label: 'Date & Time', description: 'Unix timestamps, date math and time zones', icon: 'i-pixelarticons-date-time', accent: '#fbbf24' },
   { id: 'calculators', label: 'Calculators & Converters', description: 'Units, percentages and VAT', icon: 'i-pixelarticons-calculator', accent: '#fb923c' },
-  { id: 'files', label: 'File Converters', description: 'Images, PDFs, GIFs, OCR and data formats', icon: 'i-pixelarticons-file-flash', accent: '#a3e635' },
+  { id: 'files', label: 'File Converters', description: 'Images, PDFs, GIFs, OCR, redaction and data formats', icon: 'i-pixelarticons-file-flash', accent: '#a3e635' },
   { id: 'geo', label: 'Geo', description: 'Coordinates, transformations and GPX/GeoJSON', icon: 'i-pixelarticons-map', accent: '#f87171' }
 ]
 
@@ -130,6 +130,16 @@ export const tools: ToolDefinition[] = [
     icon: 'i-pixelarticons-link',
     keywords: ['url', 'uri', 'percent encoding', 'query string', 'parameters', 'urlencode', 'urldecode', 'link kodieren', 'sonderzeichen', 'umlaute in url', 'link zerlegen', 'parameter'],
     component: () => import('../components/tools/UrlTool.vue')
+  },
+  {
+    id: 'encrypt',
+    code: 'AES',
+    name: 'Encrypt with Password',
+    description: 'Encrypt texts and files of any type with a password (AES-256-GCM) and decrypt them again. No account, no upload.',
+    category: 'encoding',
+    icon: 'i-pixelarticons-lock',
+    keywords: ['encrypt', 'decrypt', 'password', 'aes', 'aes-256', 'gcm', 'pbkdf2', 'cipher', 'secret', 'protect', 'verschlüsseln', 'entschlüsseln', 'passwort', 'datei verschlüsseln', 'text verschlüsseln', 'geheim', 'passwortschutz'],
+    component: () => import('../components/tools/EncryptTool.vue')
   },
   {
     id: 'jwt',
@@ -445,6 +455,16 @@ export const tools: ToolDefinition[] = [
     icon: 'i-pixelarticons-gif',
     keywords: ['gif', 'video', 'mp4', 'webm', 'mov', 'animation', 'convert', 'ezgif', 'clip', 'video zu gif', 'gif erstellen', 'video umwandeln', 'meme'],
     component: () => import('../components/tools/VideoToGifTool.vue')
+  },
+  {
+    id: 'redact',
+    code: 'RED',
+    name: 'Redact & Pixelate',
+    description: 'Black out confidential parts of PDFs and images so nobody can recover them, or pixelate faces and plates for the look.',
+    category: 'files',
+    icon: 'i-pixelarticons-eye-off',
+    keywords: ['redact', 'redaction', 'black out', 'censor', 'pixelate', 'blur', 'anonymize', 'hide', 'privacy', 'gdpr', 'screenshot', 'pdf', 'face', 'licence plate', 'schwärzen', 'verpixeln', 'unkenntlich', 'anonymisieren', 'zensieren', 'datenschutz', 'dsgvo', 'kennzeichen', 'gesicht'],
+    component: () => import('../components/tools/RedactTool.vue')
   },
   {
     id: 'time-zones',

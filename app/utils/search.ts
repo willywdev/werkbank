@@ -1,4 +1,4 @@
-import type { ToolCategory, ToolCategoryId, ToolDefinition } from '../tools/types'
+import type { ToolCategory, ToolDefinition } from '../tools/types'
 
 /** Lowercase without diacritics, so “Café” matches “cafe”. */
 export function normalizeSearchText(value: string): string {
@@ -40,25 +40,4 @@ export function searchTools(
     .filter(entry => entry !== undefined)
   scored.sort((a, b) => b.nameHits - a.nameHits || a.index - b.index)
   return scored.map(entry => entry.tool)
-}
-
-export interface ToolGroup {
-  category: ToolCategory
-  tools: ToolDefinition[]
-}
-
-/** Groups tools by category in the given order; empty groups are dropped. */
-export function groupToolsByCategory(
-  tools: readonly ToolDefinition[],
-  categories: readonly ToolCategory[]
-): ToolGroup[] {
-  const byCategory = new Map<ToolCategoryId, ToolDefinition[]>()
-  for (const tool of tools) {
-    const list = byCategory.get(tool.category) ?? []
-    list.push(tool)
-    byCategory.set(tool.category, list)
-  }
-  return categories
-    .map(category => ({ category, tools: byCategory.get(category.id) ?? [] }))
-    .filter(group => group.tools.length > 0)
 }

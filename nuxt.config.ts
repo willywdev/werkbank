@@ -10,10 +10,12 @@ export default defineNuxtConfig({
   app: {
     baseURL: process.env.NUXT_APP_BASE_URL || '/',
     head: {
-      htmlAttrs: { lang: 'en' },
+      // Dark only: the design has no light theme.
+      htmlAttrs: { lang: 'en', class: 'dark' },
       title: 'werkbank',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'color-scheme', content: 'dark' },
         { name: 'description', content: 'Small, useful everyday tools. Everything runs locally in your browser.' }
       ]
     }
@@ -21,12 +23,13 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
-  // No web fonts: system fonts avoid requests to Google Fonts and the like.
   ui: {
+    // Fonts come from @fontsource packages (see main.css), never from a CDN.
     fonts: false,
+    // Dark only, so no color mode switch and no color mode script.
+    colorMode: false,
     theme: {
-      // Additional color aliases for the colored category tiles
-      colors: ['primary', 'secondary', 'tertiary', 'quaternary', 'accent', 'info', 'success', 'warning', 'error']
+      colors: ['primary', 'info', 'success', 'warning', 'error']
     }
   },
 
@@ -39,6 +42,14 @@ export default defineNuxtConfig({
       failOnError: true,
       // modules/tool-routes.ts adds every tool route from the registry.
       routes: ['/']
+    }
+  },
+
+  vite: {
+    build: {
+      // Vite inlines small files as data: URLs. The CSP only allows fonts
+      // from our own origin, so font files are always emitted as files.
+      assetsInlineLimit: (file: string) => /\.woff2?$/.test(file) ? false : undefined
     }
   },
 

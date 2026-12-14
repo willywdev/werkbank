@@ -3,10 +3,11 @@ import { defineNuxtModule } from '@nuxt/kit'
 
 interface RegistryModule {
   tools: { id: string }[]
+  categories: { id: string }[]
 }
 
 /**
- * Adds every tool route from the registry to the prerender list so that
+ * Adds every tool and category route from the registry to the prerender list so that
  * direct access and reloads on GitHub Pages never return a 404.
  *
  * The registry is loaded through a computed path on purpose: this keeps the
@@ -17,8 +18,11 @@ export default defineNuxtModule({
   meta: { name: 'werkbank-tool-routes' },
   async setup(_options, nuxt) {
     const registryPath = resolve(nuxt.options.srcDir, 'tools', 'registry.ts')
-    const { tools } = await import(registryPath) as RegistryModule
-    const routes = tools.map(tool => `/tools/${tool.id}`)
+    const { tools, categories } = await import(registryPath) as RegistryModule
+    const routes = [
+      ...categories.map(category => `/categories/${category.id}`),
+      ...tools.map(tool => `/tools/${tool.id}`)
+    ]
     nuxt.options.nitro.prerender ??= {}
     nuxt.options.nitro.prerender.routes = [...(nuxt.options.nitro.prerender.routes ?? []), ...routes]
   }

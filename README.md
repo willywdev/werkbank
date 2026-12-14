@@ -59,7 +59,8 @@ python3 -m http.server --directory /tmp/site 8000   # http://localhost:8000/werk
 app/
   tools/registry.ts     list of categories and tools (single source of truth)
   tools/types.ts        types for tools and categories
-  pages/index.vue       home page: search and category islands
+  pages/index.vue       home page: search and category overview
+  pages/categories/     page for each category with its tools
   pages/tools/[id].vue  page for each tool, loads the tool component lazily
   components/tools/     one component per tool (UI only)
   components/geo/       Leaflet map, used by the two geo tools
@@ -86,6 +87,7 @@ test/                   Vitest tests for utils/ and the CSP module
    ```ts
    {
      id: 'my-tool',                 // becomes /tools/my-tool
+     code: 'MY',                    // short label on the keycap, 1 to 5 characters
      name: 'My Tool',
      description: 'One sentence shown on the tile and the tool page.',
      category: 'development',       // one of the ids in `categories`
@@ -95,7 +97,7 @@ test/                   Vitest tests for utils/ and the CSP module
    }
    ```
 
-   The home page, search, route and prerendering pick it up from there.
+   The category page, search, route and prerendering pick it up from there.
 5. Run `pnpm lint`, `pnpm test` and `pnpm generate`.
 
 Icons are bundled at build time from `@iconify-json/lucide`. The build scans
@@ -139,7 +141,7 @@ frame-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests
 ```
 
 - Scripts: no `'unsafe-inline'` and no `'unsafe-eval'`. The few inline
-  scripts Nuxt emits (import map, runtime config, color mode) are allowed by
+  scripts Nuxt emits (import map, runtime config) are allowed by
   their SHA-256 hashes, computed per page at build time.
 - Styles: `'unsafe-inline'` is needed. Vue style bindings, Nuxt UI components
   (positioning of popovers, sliders), Leaflet and the bundled icons set inline

@@ -162,7 +162,7 @@ function loadModel() {
     modelState.value = 'error'
     unsupportedReason.value = 'The model worker could not be started in this browser.'
   }
-  send({ type: 'load', base: base.value, model: LLM_MODEL_ID })
+  send({ type: 'load', model: LLM_MODEL_ID })
 }
 
 function generate(sample: boolean) {

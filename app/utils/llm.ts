@@ -7,7 +7,7 @@ export const LLM_DOWNLOAD_BYTES = 555_000_000
 const MODEL_PATH = `models/${LLM_MODEL_ID}/onnx/model_q4f16.onnx`
 
 export type CommitWorkerRequest
-  = | { type: 'load', base: string, model: string }
+  = | { type: 'load', model: string }
     | { type: 'generate', id: number, messages: ChatMessage[], maxTokens: number, sample: boolean, multiline: boolean }
     | { type: 'stop' }
 

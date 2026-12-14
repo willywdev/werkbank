@@ -57,7 +57,12 @@ function load(base: string, model: string) {
   ]).then(([tokenizer, model]) => ({ tokenizer, model }))
 }
 
+// The worker is served from <app base>/_nuxt/…; the model files from <app base>/llm/.
+const BASE = `${self.location.pathname.slice(0, self.location.pathname.indexOf('/_nuxt/') + 1) || '/'}llm/`
+
 self.onmessage = async (event: MessageEvent<CommitWorkerRequest>) => {
+  // Only the page that started this worker can talk to it; reject anything else.
+  if (event.origin && event.origin !== self.location.origin) return
   const request = event.data
   if (request.type === 'stop') {
     stopping.interrupt()
@@ -65,7 +70,7 @@ self.onmessage = async (event: MessageEvent<CommitWorkerRequest>) => {
   }
   try {
     if (request.type === 'load') {
-      loaded ??= load(request.base, request.model)
+      loaded ??= load(BASE, request.model)
       const { tokenizer, model } = await loaded
       // A first tiny run compiles the GPU shaders, so the first real answer comes faster.
       const warm = tokenizer('a')

@@ -414,8 +414,8 @@ export function analyze(files: ChangedFile[], note = ''): Analysis {
     touched: [...new Set([...touched, ...[...added].filter(n => removed.has(n))])].filter(n => !added.has(n) || removed.has(n))
   }
   // A removed export that is still imported or used elsewhere was moved, not removed.
-  const addedText = relevant.flatMap(f => f.added).join('\n')
-  const breaking = [...exportedRemoved].filter(n => !exportedAdded.has(n) && !added.has(n) && !new RegExp(`\\b${n.replace(/\$/g, '\\$')}\\b`).test(addedText))
+  const mentioned = new Set(relevant.flatMap(f => f.added.flatMap(line => line.match(/[A-Za-z_$][\w$]*/g) ?? [])))
+  const breaking = [...exportedRemoved].filter(n => !exportedAdded.has(n) && !added.has(n) && !mentioned.has(n))
   const count = (list: ChangedFile[], key: 'added' | 'removed') => list.reduce((n, f) => n + (f.status === 'provided' ? 0 : f[key].length), 0)
   const relevantLines = relevant.reduce((n, f) => n + (f.status === 'provided' ? Math.min(f.added.length, 200) : f.added.length + f.removed.length), 0)
   const base = {

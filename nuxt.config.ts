@@ -56,12 +56,6 @@ export default defineNuxtConfig({
   },
 
   vite: {
-    resolve: {
-      // transformers.js imports the new native WebGPU backend of ONNX Runtime,
-      // which fails on some mobile GPUs. The default build uses the older,
-      // proven JavaScript WebGPU backend (JSEP) with the same API.
-      alias: [{ find: /^onnxruntime-web\/webgpu$/, replacement: 'onnxruntime-web' }]
-    },
     build: {
       // Vite inlines small files as data: URLs. The CSP only allows fonts
       // from our own origin, so font files are always emitted as files.

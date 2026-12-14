@@ -72,11 +72,10 @@ export const tools: ToolDefinition[] = [
     id: 'commit-message',
     code: 'GIT',
     name: 'Commit Message Generator',
-    description: 'Turn a git diff or a few words into a Conventional Commit message. Rules find type and scope, a small AI model on your device writes the text.',
+    description: 'Turn a commit message in your own words into a clean Conventional Commit: type, scope, imperative mood, issue footer and 72-character summary.',
     category: 'development',
-    also: ['ai'],
     icon: 'i-pixelarticons-git-commit',
-    keywords: ['git', 'commit', 'commit message', 'conventional commits', 'semantic commit', 'diff', 'patch', 'changelog', 'feat', 'fix', 'llm', 'local ai', 'webgpu', 'commit nachricht', 'commit-nachricht', 'commit message schreiben', 'commit beschreibung', 'ki', 'ai', 'git diff'],
+    keywords: ['git', 'commit', 'commit message', 'conventional commits', 'semantic commit', 'changelog', 'feat', 'fix', 'commit lint', 'imperative', 'commit nachricht', 'commit-nachricht', 'commit message schreiben', 'commit beschreibung', 'commit verbessern'],
     component: () => import('../components/tools/CommitMessageTool.vue')
   },
   {

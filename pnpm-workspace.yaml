@@ -2,6 +2,7 @@ allowBuilds:
   esbuild: false
   vue-demi: false
   tesseract.js: false
+  protobufjs: false
 
 # Security overrides for transitive build dependencies of Nitro.
 # tar is only loaded by @mapbox/node-pre-gyp (via @vercel/nft) and is never

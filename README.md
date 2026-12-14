@@ -35,7 +35,9 @@ Pushes to `main` are built and deployed to GitHub Pages by
 `.github/workflows/deploy.yml`.
 
 The site sets a strict CSP via `<meta>` tag (see `modules/csp`). The only
-external requests are OpenStreetMap tiles on the map pages. Security issues:
+external requests are OpenStreetMap tiles on the map pages. Heavy assets (OCR
+data, the pdf.js fonts, the background removal model) are served from the site
+itself and only loaded by the tools that need them. Security issues:
 see [SECURITY.md](SECURITY.md).
 
 ## Credits
@@ -44,3 +46,6 @@ see [SECURITY.md](SECURITY.md).
   ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).
 - Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright)
   contributors.
+- The background remover uses the u2netp model from
+  [U²-Net](https://github.com/xuebinqin/U-2-Net) (Apache 2.0), run with
+  [ONNX Runtime Web](https://onnxruntime.ai/) (MIT).

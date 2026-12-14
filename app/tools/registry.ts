@@ -17,7 +17,7 @@ export const categories: ToolCategory[] = [
   { id: 'text', label: 'Text', description: 'Counts, case conversion, line tools and Markdown', icon: 'i-lucide-type', accent: '#f9a8d4' },
   { id: 'time', label: 'Date & Time', description: 'Unix timestamps, date math and time zones', icon: 'i-lucide-calendar-clock', accent: '#fbbf24' },
   { id: 'calculators', label: 'Calculators & Converters', description: 'Units, percentages and VAT', icon: 'i-lucide-calculator', accent: '#fb923c' },
-  { id: 'files', label: 'File Converters', description: 'Images, PDFs, OCR and data formats', icon: 'i-lucide-file-cog', accent: '#a3e635' },
+  { id: 'files', label: 'File Converters', description: 'Images, PDFs, GIFs, OCR and data formats', icon: 'i-lucide-file-cog', accent: '#a3e635' },
   { id: 'geo', label: 'Geo', description: 'Coordinates, transformations and GPX/GeoJSON', icon: 'i-lucide-map', accent: '#f87171' }
 ]
 
@@ -361,6 +361,66 @@ export const tools: ToolDefinition[] = [
     icon: 'i-lucide-scan-text',
     keywords: ['ocr', 'text recognition', 'image to text', 'screenshot', 'tesseract', 'scan'],
     component: () => import('../components/tools/OcrTool.vue')
+  },
+  {
+    id: 'pdf-sign',
+    code: 'SIG',
+    name: 'Sign & Fill PDF',
+    description: 'Draw or upload your signature, add text, dates and check marks, and fill in PDF forms. No account, no limit.',
+    category: 'files',
+    icon: 'i-lucide-signature',
+    keywords: ['pdf', 'sign', 'signature', 'fill', 'form', 'esign', 'docusign', 'acroform', 'checkbox', 'date'],
+    component: () => import('../components/tools/PdfSignTool.vue')
+  },
+  {
+    id: 'pdf-compress',
+    code: 'PDZ',
+    name: 'Compress PDF',
+    description: 'Make PDFs smaller by shrinking the photos inside. Text stays sharp and selectable.',
+    category: 'files',
+    icon: 'i-lucide-file-archive',
+    keywords: ['pdf', 'compress', 'reduce', 'shrink', 'smaller', 'size', 'optimize', 'email'],
+    component: () => import('../components/tools/PdfCompressTool.vue')
+  },
+  {
+    id: 'images-to-pdf',
+    code: 'I2P',
+    name: 'Images to PDF',
+    description: 'Combine photos and scans into one PDF, one page per image, on A4, Letter or the image size.',
+    category: 'files',
+    icon: 'i-lucide-file-image',
+    keywords: ['jpg to pdf', 'png to pdf', 'image to pdf', 'photo', 'scan', 'convert', 'a4'],
+    component: () => import('../components/tools/ImagesToPdfTool.vue')
+  },
+  {
+    id: 'image-compressor',
+    code: 'PNG',
+    name: 'Image Compressor',
+    description: 'Shrink PNG, JPEG and WebP files by reducing colours or quality, with a before-and-after comparison.',
+    category: 'files',
+    icon: 'i-lucide-shrink',
+    keywords: ['compress', 'tinypng', 'optimize', 'png', 'jpeg', 'webp', 'quantize', 'palette', 'smaller', 'batch'],
+    component: () => import('../components/tools/ImageCompressTool.vue')
+  },
+  {
+    id: 'background-remover',
+    code: 'BG',
+    name: 'Background Remover',
+    description: 'Cut out the subject of a photo with a small AI model that runs on your device. Full resolution PNG.',
+    category: 'files',
+    icon: 'i-lucide-eraser',
+    keywords: ['remove background', 'remove.bg', 'cutout', 'transparent', 'ai', 'segmentation', 'product photo', 'png'],
+    component: () => import('../components/tools/BackgroundRemoverTool.vue')
+  },
+  {
+    id: 'video-to-gif',
+    code: 'GIF',
+    name: 'Video to GIF',
+    description: 'Turn a part of a video into an animated GIF, compressed or in full quality. No watermark, no upload.',
+    category: 'files',
+    icon: 'i-lucide-clapperboard',
+    keywords: ['gif', 'video', 'mp4', 'webm', 'mov', 'animation', 'convert', 'ezgif', 'clip'],
+    component: () => import('../components/tools/VideoToGifTool.vue')
   },
   {
     id: 'time-zones',

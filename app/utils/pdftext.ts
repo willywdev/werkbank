@@ -1,8 +1,4 @@
-/**
- * Text extraction with pdf.js. The parser runs in a module worker served
- * from this site; fonts are not loaded and no WebAssembly is used, because
- * only the text is needed.
- */
+/** Text extraction with pdf.js. No WebAssembly is used, because only the text is needed. */
 
 export interface PageText {
   page: number
@@ -15,12 +11,8 @@ interface TextItem {
 }
 
 export async function extractPdfText(data: Uint8Array, onPage?: (done: number, total: number) => void): Promise<PageText[]> {
-  const pdfjs = await import('pdfjs-dist')
-  if (!pdfjs.GlobalWorkerOptions.workerPort) {
-    pdfjs.GlobalWorkerOptions.workerPort = new Worker(new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url), { type: 'module' })
-  }
-  // pdf.js takes ownership of the buffer, so it gets a copy.
-  const task = pdfjs.getDocument({ data: data.slice(), useWasm: false, disableFontFace: true, enableXfa: false })
+  const { openPdf } = await import('./pdfjs')
+  const task = await openPdf(data, { render: false })
   const doc = await task.promise
   try {
     const pages: PageText[] = []

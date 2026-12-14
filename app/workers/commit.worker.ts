@@ -46,7 +46,7 @@ function load(base: string, model: string) {
   env.allowLocalModels = true
   // A path, not a full URL: transformers.js only looks up local files (and their sizes) for paths.
   env.localModelPath = `${base}models/`
-  env.backends.onnx.wasm!.wasmPaths = { mjs: `${base}ort/ort-wasm-simd-threaded.asyncify.mjs`, wasm: `${base}ort/ort-wasm-simd-threaded.asyncify.wasm` }
+  env.backends.onnx.wasm!.wasmPaths = { mjs: `${base}ort/ort-wasm-simd-threaded.jsep.mjs`, wasm: `${base}ort/ort-wasm-simd-threaded.jsep.wasm` }
   env.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input instanceof Request ? input.url : input)
     return url.endsWith('.onnx') ? joinedModel(url) : fetch(input, init)

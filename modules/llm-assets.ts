@@ -8,7 +8,7 @@ import { defineNuxtModule } from '@nuxt/kit'
  * Serves the small language model of the commit message tool from this site
  * under /llm/, so the browser never talks to Hugging Face or a CDN:
  *
- * - the WebGPU build of the ONNX runtime that transformers.js loads, and
+ * - the WebGPU (JSEP) build of the ONNX runtime that transformers.js loads, and
  * - Qwen2.5-Coder-0.5B-Instruct (4-bit, about 555 MB), downloaded once at
  *   build time from a pinned commit and checked against its SHA-256.
  *
@@ -29,7 +29,7 @@ const SMALL_FILES: Record<string, string> = {
   'tokenizer_config.json': '6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430'
 }
 const PART_BYTES = 64 * 1024 * 1024
-const ORT_FILES = ['ort-wasm-simd-threaded.asyncify.mjs', 'ort-wasm-simd-threaded.asyncify.wasm']
+const ORT_FILES = ['ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.jsep.wasm']
 
 async function download(url: string): Promise<Response> {
   const response = await fetch(url, { redirect: 'follow' })

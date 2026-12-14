@@ -115,3 +115,58 @@ export function createZip(entries: ZipEntry[]): Uint8Array<ArrayBuffer> {
   offset += 22
   return out.subarray(0, offset)
 }
+
+export interface StoredZipEntry {
+  name: string
+  /** Byte range of the uncompressed data inside the archive. */
+  start: number
+  size: number
+}
+
+/**
+ * Lists the files of an uncompressed ZIP without reading it into memory, so
+ * entries of a large archive can be sliced straight from the Blob. Archives
+ * with compressed entries or ZIP64 records are rejected.
+ */
+export async function listStoredZip(zip: Blob): Promise<StoredZipEntry[]> {
+  const read = async (start: number, length: number) => new DataView(await zip.slice(start, start + length).arrayBuffer())
+  const tailStart = Math.max(0, zip.size - 22 - 0xffff)
+  const tail = await read(tailStart, zip.size - tailStart)
+  let eocd = -1
+  for (let i = tail.byteLength - 22; i >= 0; i--) {
+    if (tail.getUint32(i, true) === 0x06054b50) {
+      eocd = i
+      break
+    }
+  }
+  if (eocd < 0) throw new Error('This is not a ZIP file.')
+  const count = tail.getUint16(eocd + 10, true)
+  const cdSize = tail.getUint32(eocd + 12, true)
+  const cdStart = tail.getUint32(eocd + 16, true)
+  if (count === 0xffff || cdStart === 0xffffffff || cdStart + cdSize > zip.size) throw new Error('ZIP64 archives are not supported.')
+  const cd = await read(cdStart, cdSize)
+  const decoder = new TextDecoder()
+  const entries: StoredZipEntry[] = []
+  let p = 0
+  for (let i = 0; i < count; i++) {
+    if (cd.getUint32(p, true) !== 0x02014b50) throw new Error('The ZIP directory is damaged.')
+    const method = cd.getUint16(p + 10, true)
+    const compressed = cd.getUint32(p + 20, true)
+    const size = cd.getUint32(p + 24, true)
+    const nameLength = cd.getUint16(p + 28, true)
+    const extraLength = cd.getUint16(p + 30, true)
+    const commentLength = cd.getUint16(p + 32, true)
+    const localOffset = cd.getUint32(p + 42, true)
+    const name = decoder.decode(new Uint8Array(cd.buffer, cd.byteOffset + p + 46, nameLength))
+    p += 46 + nameLength + extraLength + commentLength
+    if (name.endsWith('/')) continue
+    if (method !== 0 || compressed !== size) throw new Error(`${name} is compressed; only uncompressed archives can be read here.`)
+    if (size === 0xffffffff || localOffset === 0xffffffff) throw new Error('ZIP64 archives are not supported.')
+    const local = await read(localOffset, 30)
+    if (local.getUint32(0, true) !== 0x04034b50) throw new Error('The ZIP file is damaged.')
+    const start = localOffset + 30 + local.getUint16(26, true) + local.getUint16(28, true)
+    if (start + size > zip.size) throw new Error('The ZIP file is incomplete.')
+    entries.push({ name, start, size })
+  }
+  return entries
+}

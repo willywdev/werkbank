@@ -662,7 +662,7 @@ function words(name: string): string {
 export function ruleHeader(a: Analysis, note = ''): Header {
   const header = { type: a.type, scope: a.scope, breaking: a.breaking.length > 0 }
   const fromNote = cleanDescription(note.replace(/^\s*\w+(\([^)]*\))?!?:\s*/, '').split('\n')[0] ?? '')
-  if (fromNote.length >= 3) return fitDescription({ ...header, description: withVerb(fromNote, a.type) })
+  if (fromNote.length >= 3) return fitDescription({ ...header, description: fromNote })
 
   const files = a.relevant
   let description: string

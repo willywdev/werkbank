@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { categories, findCategory, tools, toolsInCategory } from '~/tools/registry'
+import { closestTools } from '~/utils/search'
 
 // The home page also answers /categories/<id>: an open category is part of
 // this page, so the same instance stays mounted and can animate between them.
@@ -38,6 +39,8 @@ const browse = useTemplateRef('browse')
 
 const searching = computed(() => query.value.trim().length > 0)
 const results = computed(() => searchTools(tools, query.value, categories))
+// Nothing matched every word: offer what comes closest instead of a dead end.
+const closest = computed(() => results.value.length === 0 ? closestTools(tools, query.value, categories) : [])
 
 useHead(() => ({
   title: active.value ? `${active.value.label} · werkbank` : 'werkbank'
@@ -94,6 +97,11 @@ async function show(id?: string) {
 function clearSearch() {
   query.value = ''
   search.value?.inputRef?.focus()
+}
+
+function openFromSearch(id: string) {
+  query.value = ''
+  show(id)
 }
 
 // Back and forward buttons change the route without show(): animate those too.
@@ -166,6 +174,10 @@ defineShortcuts({
             >/</kbd>
           </template>
         </UInput>
+        <PopularTasks
+          class="animate-rise max-w-3xl"
+          style="animation-delay: 160ms"
+        />
       </UContainer>
     </section>
 
@@ -191,12 +203,41 @@ defineShortcuts({
               @click="clearSearch"
             />
           </div>
-          <UEmpty
+          <div
             v-if="results.length === 0"
-            icon="i-pixelarticons-search"
-            title="No tool found"
-            description="Try a different search term"
-          />
+            class="flex flex-col gap-10"
+          >
+            <div class="flex flex-col gap-1">
+              <p class="font-display text-xl font-semibold text-highlighted">
+                No tool matches “{{ query.trim() }}”
+              </p>
+              <p class="text-muted">
+                {{ closest.length > 0 ? 'These come closest. Or browse by category below' : 'Try another word, or browse by category below' }}
+              </p>
+            </div>
+            <div
+              v-if="closest.length > 0"
+              class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              <ToolCard
+                v-for="tool in closest"
+                :key="tool.id"
+                :tool="tool"
+                :meta="findCategory(tool.category)?.label"
+                :accent="findCategory(tool.category)?.accent"
+              />
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <CategoryCard
+                v-for="category in categories"
+                :key="category.id"
+                :category="category"
+                :tools="toolsInCategory(category.id)"
+                compact
+                @open="openFromSearch"
+              />
+            </div>
+          </div>
           <TransitionGroup
             name="result"
             appear
@@ -260,6 +301,7 @@ defineShortcuts({
               v-for="(tool, index) in activeTools"
               :key="tool.id"
               :tool="tool"
+              :meta="tool.category === active.id ? undefined : findCategory(tool.category)?.label"
               class="animate-rise"
               :style="{ animationDelay: `${60 + Math.min(index, 5) * 40}ms` }"
             />
